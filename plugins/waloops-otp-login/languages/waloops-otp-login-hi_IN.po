@@ -1,0 +1,1324 @@
+# Translation of WALoops OTP Login in Hindi
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WALoops OTP Login\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/waloops-otp-"
+"login\n"
+"POT-Creation-Date: 2026-10-11T05:38:32+00:00\n"
+"Language: hi_IN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: waloops-otp-login\n"
+
+#. Plugin Name of the plugin
+#: waloops-otp-login.php
+msgid "WALoops OTP Login"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: waloops-otp-login.php
+msgid "https://waloops.com/wordpress-otp-login"
+msgstr ""
+
+#. Description of the plugin
+#: waloops-otp-login.php
+msgid ""
+"Add \"Login / Register with WhatsApp OTP\" (or an emailed one-time code) to "
+"your WordPress login, registration and WooCommerce checkout screens, plus "
+"phone verification for Contact Form 7, WPForms, Gravity Forms, and "
+"Formidable Forms, and native Elementor/WPBakery widgets. 100 OTP messages "
+"free every month."
+msgstr ""
+"अपनी WordPress लॉगिन, रजिस्ट्रेशन और WooCommerce चेकआउट स्क्रीन पर \"WhatsApp OTP "
+"से लॉगिन / रजिस्टर करें\" (या ईमेल से एक बार का कोड) जोड़ें, साथ ही Contact Form 7, "
+"WPForms, Gravity Forms और Formidable Forms के लिए फ़ोन वेरिफ़िकेशन और Elementor/"
+"WPBakery के नेटिव विजेट। हर महीने 100 OTP संदेश मुफ़्त।"
+
+#. Author of the plugin
+#: waloops-otp-login.php admin/views/settings-page.php:112
+msgid "WALoops"
+msgstr ""
+
+#. Author URI of the plugin
+#: waloops-otp-login.php
+msgid "https://waloops.com"
+msgstr ""
+
+#: admin/class-wa-otp-form-builder.php:26
+#: admin/class-wa-otp-form-builder.php:27 admin/views/form-builder-page.php:14
+msgid "Form Builder"
+msgstr "फ़ॉर्म बिल्डर"
+
+#: admin/class-wa-otp-form-builder.php:43 admin/class-wa-otp-settings.php:87
+msgid "You do not have permission to do this."
+msgstr "आपको यह करने की अनुमति नहीं है।"
+
+#: admin/class-wa-otp-settings.php:38 admin/views/settings-page.php:12
+#: includes/class-wa-otp-elementor.php:21
+#: includes/class-wa-otp-elementor.php:39 includes/class-wa-otp-wpbakery.php:16
+msgid "WhatsApp OTP Login"
+msgstr "WhatsApp OTP लॉगिन"
+
+#: admin/class-wa-otp-settings.php:39 admin/views/settings-page.php:138
+#: admin/views/settings-page.php:145
+msgid "WhatsApp OTP"
+msgstr "WhatsApp OTP"
+
+#: admin/class-wa-otp-settings.php:53
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: admin/class-wa-otp-settings.php:71
+msgid "Access Token and Phone Number ID are both required."
+msgstr "Access Token और Phone Number ID दोनों ज़रूरी हैं।"
+
+#: admin/class-wa-otp-settings.php:72
+msgid "Could not verify this number."
+msgstr "इस नंबर को वेरिफ़ाई नहीं किया जा सका।"
+
+#: admin/class-wa-otp-settings.php:73
+msgid "Could not reach the server. Try again."
+msgstr "सर्वर से कनेक्ट नहीं हो सका। फिर से कोशिश करें।"
+
+#: admin/class-wa-otp-settings.php:74
+msgid "Enter your email address."
+msgstr "अपना ईमेल पता डालें।"
+
+#: admin/class-wa-otp-settings.php:75 admin/class-wa-otp-settings.php:166
+#: includes/class-wa-otp-auth.php:118 includes/class-wa-otp-auth.php:321
+msgid "Enter a valid WhatsApp number with country code."
+msgstr "देश कोड के साथ एक सही WhatsApp नंबर डालें।"
+
+#: admin/class-wa-otp-settings.php:76
+msgid "Could not create your account."
+msgstr "आपका अकाउंट नहीं बनाया जा सका।"
+
+#: admin/class-wa-otp-settings.php:77
+msgid "Switched to shared number."
+msgstr "शेयर्ड नंबर पर बदल दिया गया।"
+
+#: admin/class-wa-otp-settings.php:78
+msgid "Could not switch."
+msgstr "बदला नहीं जा सका।"
+
+#: admin/class-wa-otp-settings.php:79
+msgid "Sent."
+msgstr "भेज दिया गया।"
+
+#: admin/class-wa-otp-settings.php:80
+msgid "The test failed."
+msgstr "टेस्ट फ़ेल हो गया।"
+
+#: admin/class-wa-otp-settings.php:126 admin/class-wa-otp-settings.php:156
+#: includes/class-wa-otp-mailer.php:386
+msgid "Permission denied."
+msgstr "अनुमति नहीं है।"
+
+#: admin/class-wa-otp-settings.php:141
+msgid "Could not save this number."
+msgstr "यह नंबर सेव नहीं किया जा सका।"
+
+#: admin/class-wa-otp-settings.php:163 includes/class-wa-otp-auth.php:123
+#: includes/class-wa-otp-email-auth.php:61
+msgid "Enter a valid email address."
+msgstr "एक सही ईमेल पता डालें।"
+
+#: admin/class-wa-otp-settings.php:177
+msgid "Could not create your account. Please try again."
+msgstr "आपका अकाउंट नहीं बनाया जा सका। कृपया फिर से कोशिश करें।"
+
+#: admin/views/form-builder-page.php:17
+msgid "Form fields saved."
+msgstr "फ़ॉर्म फ़ील्ड सेव हो गए।"
+
+#: admin/views/form-builder-page.php:21
+msgid "Login Form"
+msgstr "लॉगिन फ़ॉर्म"
+
+#: admin/views/form-builder-page.php:22 admin/views/form-builder-page.php:33
+msgid "Mobile Number (WhatsApp)"
+msgstr "मोबाइल नंबर (WhatsApp)"
+
+#: admin/views/form-builder-page.php:23
+msgid ""
+"The Login form only ever asks for a WhatsApp number — that's all OTP login "
+"needs, so this isn't configurable."
+msgstr ""
+"लॉगिन फ़ॉर्म सिर्फ़ WhatsApp नंबर माँगता है — OTP लॉगिन के लिए बस इतना ही चाहिए, "
+"इसलिए इसे बदला नहीं जा सकता।"
+
+#: admin/views/form-builder-page.php:30
+msgid "Register Form"
+msgstr "रजिस्टर फ़ॉर्म"
+
+#: admin/views/form-builder-page.php:31
+msgid ""
+"Mobile Number and Full Name are always collected at registration. Tick any "
+"other fields you'd like to add."
+msgstr ""
+"रजिस्ट्रेशन में मोबाइल नंबर और पूरा नाम हमेशा लिया जाता है। जो और फ़ील्ड जोड़ने हों, उन्हें "
+"टिक करें।"
+
+#: admin/views/form-builder-page.php:33 admin/views/form-builder-page.php:34
+msgid "always included"
+msgstr "हमेशा शामिल"
+
+#: admin/views/form-builder-page.php:34
+#: includes/class-wa-otp-form-fields.php:24
+msgid "Full Name"
+msgstr "पूरा नाम"
+
+#: admin/views/form-builder-page.php:46
+msgid "Save Form Fields"
+msgstr "फ़ॉर्म फ़ील्ड सेव करें"
+
+#: admin/views/settings-page.php:15
+msgid "Settings saved."
+msgstr "सेटिंग्स सेव हो गईं।"
+
+#: admin/views/settings-page.php:20
+msgid "Get your free API key"
+msgstr "अपनी मुफ़्त API key पाएँ"
+
+#: admin/views/settings-page.php:21
+msgid ""
+"100 WhatsApp OTP messages every month, free — sent from our shared WhatsApp "
+"number. No credit card required."
+msgstr ""
+"हर महीने 100 WhatsApp OTP संदेश मुफ़्त — हमारे शेयर्ड WhatsApp नंबर से भेजे जाते हैं। क्रेडिट "
+"कार्ड की ज़रूरत नहीं।"
+
+#: admin/views/settings-page.php:24
+msgid "Email"
+msgstr "ईमेल"
+
+#: admin/views/settings-page.php:28
+msgid "Your WhatsApp number"
+msgstr "आपका WhatsApp नंबर"
+
+#: admin/views/settings-page.php:31 templates/otp-form-card.php:35
+#: templates/otp-form-modern.php:34
+msgid "Mobile number"
+msgstr "मोबाइल नंबर"
+
+#: admin/views/settings-page.php:37
+msgid ""
+"Message me on WhatsApp to help me set this up (optional). I can reply STOP "
+"at any time."
+msgstr ""
+"इसे सेट अप करने में मदद के लिए मुझे WhatsApp पर मैसेज करें (वैकल्पिक)। मैं कभी भी STOP लिखकर "
+"जवाब दे सकता/सकती हूँ।"
+
+#: admin/views/settings-page.php:42
+msgid "Get Free API Key"
+msgstr "मुफ़्त API Key पाएँ"
+
+#: admin/views/settings-page.php:46
+msgid ""
+"This also creates your WALoops account — we'll email you the password so you "
+"can log in later to upgrade your plan."
+msgstr ""
+"इससे आपका WALoops अकाउंट भी बन जाता है — हम आपको पासवर्ड ईमेल करेंगे ताकि आप बाद में "
+"लॉगिन करके अपना प्लान अपग्रेड कर सकें।"
+
+#: admin/views/settings-page.php:47
+msgid "Already have an account?"
+msgstr "पहले से अकाउंट है?"
+
+#: admin/views/settings-page.php:52
+msgid "Usage"
+msgstr "उपयोग"
+
+#: admin/views/settings-page.php:58
+msgid "Plan"
+msgstr "प्लान"
+
+#: admin/views/settings-page.php:62
+msgid "Sent this month"
+msgstr "इस महीने भेजे गए"
+
+#. translators: %d: OTPs sent
+#: admin/views/settings-page.php:67
+#, php-format
+msgid "%d (unlimited plan)"
+msgstr "%d (अनलिमिटेड प्लान)"
+
+#: admin/views/settings-page.php:72
+msgid "Sender number"
+msgstr "भेजने वाला नंबर"
+
+#: admin/views/settings-page.php:73
+msgid "Your connected number"
+msgstr "आपका कनेक्टेड नंबर"
+
+#: admin/views/settings-page.php:73
+msgid "Shared WALoops number"
+msgstr "शेयर्ड WALoops नंबर"
+
+#: admin/views/settings-page.php:76
+msgid "Need more OTPs or your own number? View plans →"
+msgstr "और OTP या अपना नंबर चाहिए? प्लान देखें →"
+
+#: admin/views/settings-page.php:78
+msgid "Could not load usage."
+msgstr "उपयोग लोड नहीं हो सका।"
+
+#: admin/views/settings-page.php:83
+msgid "Your Store"
+msgstr "आपका स्टोर"
+
+#: admin/views/settings-page.php:86
+msgid "Introduction plan · $5/month"
+msgstr "Introduction प्लान · $5/महीना"
+
+#: admin/views/settings-page.php:87
+msgid "Send login codes from your own brand number"
+msgstr "लॉगिन कोड अपने ब्रांड नंबर से भेजें"
+
+#: admin/views/settings-page.php:88
+msgid ""
+"Right now your customers get codes from our shared WALoops number. Switch to "
+"your own WhatsApp Business number and they see your name and logo instead, "
+"so they trust the message and finish logging in."
+msgstr ""
+
+#: admin/views/settings-page.php:90
+msgid "Your business name and logo on every code"
+msgstr "हर कोड पर आपके बिज़नेस का नाम और लोगो"
+
+#: admin/views/settings-page.php:91
+msgid "Codes arrive in the same chat as your orders and support"
+msgstr "कोड उसी चैट में आते हैं जहां आपके ऑर्डर और सपोर्ट मैसेज आते हैं"
+
+#. translators: 1: OTPs sent this month, 2: Free plan monthly limit
+#: admin/views/settings-page.php:96
+#, php-format
+msgid "1,000 OTPs a month, 10× Free (you've used %1$d of %2$d this month)"
+msgstr "हर महीने 1,000 OTP, Free से 10 गुना (इस महीने %2$d में से %1$d इस्तेमाल हुए)"
+
+#: admin/views/settings-page.php:102
+msgid "Not sure how to connect your number? Our team sets it up with you."
+msgstr "अपना नंबर जोड़ना नहीं आता? हमारी टीम आपके साथ सेटअप करेगी।"
+
+#: admin/views/settings-page.php:105
+msgid "Upgrade for $5/month"
+msgstr "$5/महीना में अपग्रेड करें"
+
+#: admin/views/settings-page.php:106
+msgid "Compare plans"
+msgstr "प्लान की तुलना करें"
+
+#: admin/views/settings-page.php:112
+msgid "Now"
+msgstr "अभी"
+
+#: admin/views/settings-page.php:117
+msgid "With Introduction"
+msgstr "Introduction के साथ"
+
+#: admin/views/settings-page.php:119
+msgid "123456 is your verification code."
+msgstr "123456 आपका वेरिफिकेशन कोड है।"
+
+#: admin/views/settings-page.php:129
+msgid "Configuration"
+msgstr "कॉन्फ़िगरेशन"
+
+#: admin/views/settings-page.php:132
+msgid "API Key"
+msgstr "API Key"
+
+#: admin/views/settings-page.php:136
+msgid "Login methods"
+msgstr "लॉगिन के तरीके"
+
+#: admin/views/settings-page.php:139
+msgid "Needs an API key (above). Ignored until you add one."
+msgstr "API key ज़रूरी है (ऊपर)। जब तक आप key नहीं जोड़ते, इसे अनदेखा किया जाता है।"
+
+#: admin/views/settings-page.php:140
+msgid "Email code (OTP)"
+msgstr "ईमेल कोड (OTP)"
+
+#: admin/views/settings-page.php:141
+msgid ""
+"Emails a 6-digit code — no API key or WhatsApp needed. A new email address "
+"becomes a new account; an existing one is logged in. Choose how the email is "
+"sent under Email delivery below."
+msgstr ""
+"ईमेल पर 6 अंकों का कोड भेजता है — API key या WhatsApp की ज़रूरत नहीं। नए ईमेल पते से "
+"नया अकाउंट बनता है; मौजूदा पते से लॉगिन होता है। ईमेल कैसे भेजा जाए, यह नीचे ईमेल "
+"डिलीवरी में चुनें।"
+
+#: admin/views/settings-page.php:143
+msgid "Open on"
+msgstr "पहले खोलें"
+
+#: admin/views/settings-page.php:146 waloops-otp-login.php:209
+msgid "Email code"
+msgstr "ईमेल कोड"
+
+#: admin/views/settings-page.php:149
+msgid ""
+"When both are on, visitors get tabs to switch between them; this is the tab "
+"shown first."
+msgstr ""
+"दोनों चालू होने पर विज़िटर को बदलने के लिए टैब दिखते हैं; यह वह टैब है जो पहले दिखता है।"
+
+#: admin/views/settings-page.php:153
+msgid "Email delivery"
+msgstr "ईमेल डिलीवरी"
+
+#: admin/views/settings-page.php:157
+msgid "Message style"
+msgstr "संदेश की शैली"
+
+#: admin/views/settings-page.php:160
+msgid "Code + \"do not share\" security notice"
+msgstr "कोड + \"किसी से शेयर न करें\" सुरक्षा सूचना"
+
+#: admin/views/settings-page.php:161
+msgid "Code only (coming soon)"
+msgstr "सिर्फ़ कोड (जल्द आ रहा है)"
+
+#: admin/views/settings-page.php:162
+msgid "Code + expiry notice (coming soon)"
+msgstr "कोड + समाप्ति सूचना (जल्द आ रहा है)"
+
+#: admin/views/settings-page.php:164
+msgid ""
+"WhatsApp only allows pre-approved wording for one-time-passcode messages. "
+"Only one is approved right now; more styles appear here automatically once "
+"additional ones are approved."
+msgstr ""
+"WhatsApp वन-टाइम पासकोड संदेशों के लिए सिर्फ़ पहले से अप्रूव किए गए शब्दों की अनुमति देता "
+"है। अभी केवल एक अप्रूव है; और शैलियाँ अप्रूव होते ही यहाँ अपने-आप दिखेंगी।"
+
+#: admin/views/settings-page.php:168
+msgid "Form style"
+msgstr "फ़ॉर्म की शैली"
+
+#: admin/views/settings-page.php:170
+msgid "Modern"
+msgstr "मॉडर्न"
+
+#: admin/views/settings-page.php:171
+msgid "Minimal"
+msgstr "मिनिमल"
+
+#: admin/views/settings-page.php:172
+msgid "Card"
+msgstr "कार्ड"
+
+#: admin/views/settings-page.php:176
+msgid "Show on"
+msgstr "कहाँ दिखाएँ"
+
+#: admin/views/settings-page.php:179
+msgid "WooCommerce My Account — Login"
+msgstr "WooCommerce My Account — लॉगिन"
+
+#: admin/views/settings-page.php:180
+msgid "WooCommerce My Account — Register"
+msgstr "WooCommerce My Account — रजिस्टर"
+
+#: admin/views/settings-page.php:181
+msgid "WooCommerce checkout"
+msgstr "WooCommerce चेकआउट"
+
+#: admin/views/settings-page.php:183
+msgid "Login page"
+msgstr "लॉगिन पेज"
+
+#: admin/views/settings-page.php:184
+msgid "Registration page"
+msgstr "रजिस्ट्रेशन पेज"
+
+#: admin/views/settings-page.php:186
+msgid "Or place it anywhere with the [wa_otp_login] shortcode."
+msgstr "या [wa_otp_login] शॉर्टकोड से इसे कहीं भी लगाएँ।"
+
+#: admin/views/settings-page.php:191
+msgid "WordPress Login Page"
+msgstr "WordPress लॉगिन पेज"
+
+#: admin/views/settings-page.php:193
+msgid "Login (wp-login.php)"
+msgstr "लॉगिन (wp-login.php)"
+
+#: admin/views/settings-page.php:194
+msgid "Registration (wp-login.php)"
+msgstr "रजिस्ट्रेशन (wp-login.php)"
+
+#: admin/views/settings-page.php:195
+msgid ""
+"Off by default — wp-login.php is WordPress's own backend login, typically "
+"used by site staff and admins rather than customers. Turn these on only if "
+"you also want WhatsApp OTP there."
+msgstr ""
+"डिफ़ॉल्ट रूप से बंद — wp-login.php WordPress का अपना बैकएंड लॉगिन है, जिसे आमतौर पर "
+"ग्राहक नहीं बल्कि साइट का स्टाफ़ और एडमिन इस्तेमाल करते हैं। इन्हें तभी चालू करें जब आप वहाँ "
+"भी WhatsApp OTP चाहते हों।"
+
+#: admin/views/settings-page.php:201
+msgid "Abandoned Cart Reminder"
+msgstr "छोड़े गए कार्ट का रिमाइंडर"
+
+#: admin/views/settings-page.php:203
+msgid ""
+"Send a WhatsApp reminder when a shopper enters a phone number at checkout "
+"and leaves without ordering"
+msgstr ""
+"जब कोई ग्राहक चेकआउट पर फ़ोन नंबर डालकर बिना ऑर्डर किए चला जाए, तो WhatsApp "
+"रिमाइंडर भेजें"
+
+#: admin/views/settings-page.php:205
+msgid "Wait"
+msgstr "इंतज़ार"
+
+#: admin/views/settings-page.php:207
+msgid ""
+"minute(s) of inactivity before treating a cart as abandoned. Build the "
+"actual reminder message as a \"Checkout Abandoned\" Connection under "
+"Automation in your WALoops account — this only controls whether WordPress "
+"reports the cart to it."
+msgstr ""
+"मिनट तक कोई गतिविधि न होने पर कार्ट को छोड़ा गया माना जाएगा। असली रिमाइंडर संदेश "
+"अपने WALoops अकाउंट में Automation के अंदर \"Checkout Abandoned\" कनेक्शन के रूप में "
+"बनाएँ — यह सेटिंग सिर्फ़ यह तय करती है कि WordPress उसे कार्ट की जानकारी भेजे या नहीं।"
+
+#. translators: %s: the site's own wp-cron.php URL
+#: admin/views/settings-page.php:213
+#, php-format
+msgid ""
+"This timer relies on WordPress's own cron, which only runs when someone "
+"visits your site — on a low-traffic store, reminders can go out later than "
+"the wait time above. For reliable, on-time delivery, ask your host to add a "
+"real server cron job calling %s every minute or two (most hosts have a "
+"\"Cron Jobs\" section in their control panel)."
+msgstr ""
+"यह टाइमर WordPress के अपने cron पर चलता है, जो सिर्फ़ तब चलता है जब कोई आपकी साइट "
+"पर आता है — कम ट्रैफ़िक वाले स्टोर पर रिमाइंडर ऊपर दिए गए समय से देर से जा सकते हैं। "
+"भरोसेमंद और समय पर डिलीवरी के लिए अपने होस्ट से कहें कि वह एक असली सर्वर cron job जोड़े "
+"जो हर एक-दो मिनट में %s को कॉल करे (ज़्यादातर होस्ट के कंट्रोल पैनल में \"Cron Jobs\" "
+"सेक्शन होता है)।"
+
+#: admin/views/settings-page.php:222
+msgid "Username & password login"
+msgstr "यूज़रनेम और पासवर्ड से लॉगिन"
+
+#: admin/views/settings-page.php:224
+msgid "Let visitors switch back to the normal username & password fields"
+msgstr "विज़िटर को सामान्य यूज़रनेम और पासवर्ड फ़ील्ड पर वापस जाने दें"
+
+#: admin/views/settings-page.php:225
+msgid ""
+"WhatsApp OTP shows as the primary way to log in or register; the site's own "
+"username/password fields are tucked behind a small link. Turn this off to "
+"make WhatsApp OTP the only way in."
+msgstr ""
+"WhatsApp OTP लॉगिन या रजिस्टर करने का मुख्य तरीका दिखता है; साइट के यूज़रनेम/पासवर्ड "
+"फ़ील्ड एक छोटे लिंक के पीछे रहते हैं। WhatsApp OTP को अकेला तरीका बनाने के लिए इसे बंद करें।"
+
+#: admin/views/settings-page.php:229
+msgid "Save Settings"
+msgstr "सेटिंग्स सेव करें"
+
+#: admin/views/settings-page.php:233
+msgid "Your own WhatsApp number"
+msgstr "आपका अपना WhatsApp नंबर"
+
+#: admin/views/settings-page.php:235
+msgid "Get an API key first."
+msgstr "पहले API key पाएँ।"
+
+#: admin/views/settings-page.php:237
+msgid "The Free plan always sends from our shared WhatsApp number."
+msgstr "Free प्लान हमेशा हमारे शेयर्ड WhatsApp नंबर से भेजता है।"
+
+#: admin/views/settings-page.php:237
+msgid "Upgrade to connect your own number →"
+msgstr "अपना नंबर जोड़ने के लिए अपग्रेड करें →"
+
+#: admin/views/settings-page.php:241
+msgid ""
+"Your plan requires your own WhatsApp Business number — enter your Meta Cloud "
+"API credentials below."
+msgstr ""
+"आपके प्लान के लिए आपका अपना WhatsApp Business नंबर ज़रूरी है — नीचे अपने Meta Cloud "
+"API क्रेडेंशियल डालें।"
+
+#: admin/views/settings-page.php:242
+msgid ""
+"Optional on your plan: connect your own WhatsApp Business number, or keep "
+"using our shared number."
+msgstr ""
+"आपके प्लान में वैकल्पिक: अपना WhatsApp Business नंबर जोड़ें, या हमारा शेयर्ड नंबर इस्तेमाल "
+"करते रहें।"
+
+#: admin/views/settings-page.php:246
+msgid "Access Token"
+msgstr "Access Token"
+
+#: admin/views/settings-page.php:250
+msgid "Phone Number ID"
+msgstr "Phone Number ID"
+
+#: admin/views/settings-page.php:254
+msgid "WABA ID (optional)"
+msgstr "WABA ID (वैकल्पिक)"
+
+#: admin/views/settings-page.php:259
+msgid "Save & Verify"
+msgstr "सेव और वेरिफ़ाई करें"
+
+#: admin/views/settings-page.php:261
+msgid "Use shared number instead"
+msgstr "इसके बजाय शेयर्ड नंबर इस्तेमाल करें"
+
+#: includes/class-wa-otp-api-client.php:121
+msgid "The WhatsApp OTP service returned an unexpected response."
+msgstr "WhatsApp OTP सेवा ने अप्रत्याशित जवाब दिया।"
+
+#: includes/class-wa-otp-auth.php:91
+msgid "Log in with a one-time code instead"
+msgstr "इसके बजाय वन-टाइम कोड से लॉगिन करें"
+
+#: includes/class-wa-otp-auth.php:92
+msgid "Register with a one-time code instead"
+msgstr "इसके बजाय वन-टाइम कोड से रजिस्टर करें"
+
+#: includes/class-wa-otp-auth.php:94
+msgid "Log in with an email code instead"
+msgstr "इसके बजाय ईमेल कोड से लॉगिन करें"
+
+#: includes/class-wa-otp-auth.php:95
+msgid "Register with an email code instead"
+msgstr "इसके बजाय ईमेल कोड से रजिस्टर करें"
+
+#: includes/class-wa-otp-auth.php:97
+msgid "Log in with WhatsApp OTP instead"
+msgstr "इसके बजाय WhatsApp OTP से लॉगिन करें"
+
+#: includes/class-wa-otp-auth.php:98
+msgid "Register with WhatsApp OTP instead"
+msgstr "इसके बजाय WhatsApp OTP से रजिस्टर करें"
+
+#: includes/class-wa-otp-auth.php:115
+msgid "Sending code…"
+msgstr "कोड भेजा जा रहा है…"
+
+#: includes/class-wa-otp-auth.php:116
+msgid "Code sent! Check WhatsApp."
+msgstr "कोड भेज दिया गया! WhatsApp देखें।"
+
+#: includes/class-wa-otp-auth.php:117
+msgid "Verifying…"
+msgstr "वेरिफ़ाई हो रहा है…"
+
+#: includes/class-wa-otp-auth.php:119
+msgid "Please fill in all required fields."
+msgstr "कृपया सभी ज़रूरी फ़ील्ड भरें।"
+
+#: includes/class-wa-otp-auth.php:120
+msgid "Something went wrong. Please try again."
+msgstr "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।"
+
+#. translators: %d: seconds remaining before the resend button is enabled again. This string is a JS sprintf-style template — otp-frontend.js does the actual %d substitution.
+#: includes/class-wa-otp-auth.php:122
+#, php-format
+msgid "You can resend in %d s"
+msgstr "आप %d सेकंड में दोबारा भेज सकते हैं"
+
+#: includes/class-wa-otp-auth.php:124
+msgid "Code sent! Check your email (and spam folder)."
+msgstr "कोड भेज दिया गया! अपना ईमेल (और स्पैम फ़ोल्डर) देखें।"
+
+#: includes/class-wa-otp-auth.php:125
+msgid "Log in with username & password instead"
+msgstr "इसके बजाय यूज़रनेम और पासवर्ड से लॉगिन करें"
+
+#: includes/class-wa-otp-auth.php:126
+msgid "Register with username & email instead"
+msgstr "इसके बजाय यूज़रनेम और ईमेल से रजिस्टर करें"
+
+#: includes/class-wa-otp-auth.php:132
+msgid "WhatsApp number, e.g. +14155552671"
+msgstr "WhatsApp नंबर, जैसे +14155552671"
+
+#: includes/class-wa-otp-auth.php:133 templates/otp-form-field.php:20
+#: templates/otp-form-modern.php:48
+msgid "Send Code"
+msgstr "कोड भेजें"
+
+#: includes/class-wa-otp-auth.php:134 templates/otp-form-field.php:24
+msgid "Enter code"
+msgstr "कोड डालें"
+
+#: includes/class-wa-otp-auth.php:135 templates/otp-form-field.php:25
+#: templates/otp-form-minimal.php:42
+msgid "Verify"
+msgstr "वेरिफ़ाई करें"
+
+#: includes/class-wa-otp-auth.php:136 templates/otp-form-field.php:26
+#: templates/otp-form-minimal.php:43
+msgid "Resend"
+msgstr "दोबारा भेजें"
+
+#: includes/class-wa-otp-auth.php:137 templates/otp-form-field.php:32
+msgid "Change number"
+msgstr "नंबर बदलें"
+
+#: includes/class-wa-otp-auth.php:232 includes/class-wa-otp-elementor.php:50
+#: includes/class-wa-otp-wpbakery.php:27
+msgid "Register"
+msgstr "रजिस्टर करें"
+
+#: includes/class-wa-otp-auth.php:232 includes/class-wa-otp-elementor.php:49
+#: includes/class-wa-otp-wpbakery.php:26
+msgid "Login"
+msgstr "लॉगिन"
+
+#: includes/class-wa-otp-auth.php:234
+msgid ""
+"Create your account with a one-time code on WhatsApp or by email — no "
+"password needed."
+msgstr "WhatsApp या ईमेल पर वन-टाइम कोड से अपना अकाउंट बनाएँ — पासवर्ड की ज़रूरत नहीं।"
+
+#: includes/class-wa-otp-auth.php:235
+msgid "Get a one-time code on WhatsApp or by email — no password needed."
+msgstr "WhatsApp या ईमेल पर वन-टाइम कोड पाएँ — पासवर्ड की ज़रूरत नहीं।"
+
+#: includes/class-wa-otp-auth.php:237
+msgid "Register with Email"
+msgstr "ईमेल से रजिस्टर करें"
+
+#: includes/class-wa-otp-auth.php:237
+msgid "Login with Email"
+msgstr "ईमेल से लॉगिन करें"
+
+#: includes/class-wa-otp-auth.php:239
+msgid "Enter your email address to create your account — no password needed."
+msgstr "अपना अकाउंट बनाने के लिए अपना ईमेल पता डालें — पासवर्ड की ज़रूरत नहीं।"
+
+#: includes/class-wa-otp-auth.php:240
+msgid "Enter your email address and we'll send you a one-time code."
+msgstr "अपना ईमेल पता डालें और हम आपको वन-टाइम कोड भेजेंगे।"
+
+#: includes/class-wa-otp-auth.php:242
+msgid "Register with WhatsApp"
+msgstr "WhatsApp से रजिस्टर करें"
+
+#: includes/class-wa-otp-auth.php:242
+msgid "Login with WhatsApp"
+msgstr "WhatsApp से लॉगिन करें"
+
+#: includes/class-wa-otp-auth.php:244
+msgid "Enter your WhatsApp number to create your account — no password needed."
+msgstr "अपना अकाउंट बनाने के लिए अपना WhatsApp नंबर डालें — पासवर्ड की ज़रूरत नहीं।"
+
+#: includes/class-wa-otp-auth.php:245
+msgid "Enter your WhatsApp number and we'll send you a one-time code."
+msgstr "अपना WhatsApp नंबर डालें और हम आपको वन-टाइम कोड भेजेंगे।"
+
+#. translators: %s: the logged-in visitor's display name, wrapped in <strong>.
+#: includes/class-wa-otp-auth.php:300
+#, php-format
+msgid "You are already logged in as %s."
+msgstr "आप पहले से %s के रूप में लॉगिन हैं।"
+
+#: includes/class-wa-otp-auth.php:306
+msgid "Log out"
+msgstr "लॉग आउट"
+
+#: includes/class-wa-otp-auth.php:330
+msgid "Could not send the code. Please try again."
+msgstr "कोड नहीं भेजा जा सका। कृपया फिर से कोशिश करें।"
+
+#: includes/class-wa-otp-auth.php:345 includes/class-wa-otp-field-verify.php:76
+msgid "Missing phone or code."
+msgstr "फ़ोन या कोड नहीं मिला।"
+
+#. translators: %s: the missing field's label, e.g. "Full Name".
+#: includes/class-wa-otp-auth.php:363 includes/class-wa-otp-email-auth.php:129
+#, php-format
+msgid "%s is required."
+msgstr "%s ज़रूरी है।"
+
+#: includes/class-wa-otp-auth.php:377 includes/class-wa-otp-field-verify.php:85
+msgid "Incorrect or expired code."
+msgstr "गलत या एक्सपायर हो चुका कोड।"
+
+#: includes/class-wa-otp-cf7.php:53 includes/class-wa-otp-formidable.php:52
+#: includes/class-wa-otp-gravity-forms.php:55
+#: includes/class-wa-otp-wpforms.php:60 templates/otp-form-minimal.php:26
+#: templates/otp-form-modern.php:31
+msgid "WhatsApp number"
+msgstr "WhatsApp नंबर"
+
+#: includes/class-wa-otp-cf7.php:78 includes/class-wa-otp-formidable.php:73
+#: includes/class-wa-otp-gravity-forms.php:72
+#: includes/class-wa-otp-ninja-forms.php:88
+#: includes/class-wa-otp-wpforms.php:74
+msgid "Please verify your WhatsApp number."
+msgstr "कृपया अपना WhatsApp नंबर वेरिफ़ाई करें।"
+
+#: includes/class-wa-otp-country-codes.php:331
+msgid "Country code"
+msgstr "देश कोड"
+
+#: includes/class-wa-otp-elementor.php:45 includes/class-wa-otp-wpbakery.php:23
+msgid "Mode"
+msgstr "मोड"
+
+#: includes/class-wa-otp-email-auth.php:31
+msgid "Email login is not enabled."
+msgstr "ईमेल लॉगिन चालू नहीं है।"
+
+#: includes/class-wa-otp-email-auth.php:68
+msgid "Too many codes requested. Please try again in a while."
+msgstr "बहुत ज़्यादा कोड माँगे गए। कृपया थोड़ी देर बाद फिर से कोशिश करें।"
+
+#. translators: 1: verification code, 2: site name
+#: includes/class-wa-otp-email-auth.php:80
+#, php-format
+msgid "%1$s is your %2$s verification code"
+msgstr "%1$s आपका %2$s वेरिफ़िकेशन कोड है"
+
+#. translators: 1: verification code, 2: minutes valid, 3: site name
+#: includes/class-wa-otp-email-auth.php:86
+#, php-format
+msgid ""
+"Your verification code is %1$s.\n"
+"\n"
+"It is valid for %2$d minutes. If you didn't try to log in to %3$s, you can "
+"ignore this email."
+msgstr ""
+"आपका वेरिफ़िकेशन कोड %1$s है।\n"
+"\n"
+"यह %2$d मिनट तक मान्य है। अगर आपने %3$s में लॉगिन करने की कोशिश नहीं की, तो आप इस "
+"ईमेल को अनदेखा कर सकते हैं।"
+
+#: includes/class-wa-otp-email-auth.php:93
+msgid "We could not send the email. Please try again."
+msgstr "हम ईमेल नहीं भेज सके। कृपया फिर से कोशिश करें।"
+
+#: includes/class-wa-otp-email-auth.php:106
+msgid "Enter the 6-digit code from your email."
+msgstr "अपने ईमेल में आया 6 अंकों का कोड डालें।"
+
+#: includes/class-wa-otp-email-auth.php:140
+msgid "That code has expired. Please request a new one."
+msgstr "यह कोड एक्सपायर हो गया है। कृपया नया कोड माँगें।"
+
+#: includes/class-wa-otp-email-auth.php:144
+msgid "Too many wrong attempts. Please request a new code."
+msgstr "बहुत ज़्यादा गलत कोशिशें। कृपया नया कोड माँगें।"
+
+#: includes/class-wa-otp-email-auth.php:149
+msgid "Incorrect code. Please try again."
+msgstr "गलत कोड। कृपया फिर से कोशिश करें।"
+
+#: includes/class-wa-otp-email-auth.php:167
+msgid "This account can't log in with an email code. Please use your password."
+msgstr "यह अकाउंट ईमेल कोड से लॉगिन नहीं कर सकता। कृपया अपना पासवर्ड इस्तेमाल करें।"
+
+#: includes/class-wa-otp-form-fields.php:30
+msgid "Email Address"
+msgstr "ईमेल पता"
+
+#: includes/class-wa-otp-form-fields.php:36
+msgid "Company Name"
+msgstr "कंपनी का नाम"
+
+#: includes/class-wa-otp-form-fields.php:42
+msgid "Address"
+msgstr "पता"
+
+#: includes/class-wa-otp-form-fields.php:48
+msgid "City"
+msgstr "शहर"
+
+#: includes/class-wa-otp-form-fields.php:54
+msgid "Date of Birth"
+msgstr "जन्म तिथि"
+
+#: includes/class-wa-otp-formidable.php:32
+#: includes/class-wa-otp-gravity-forms.php:28
+#: includes/class-wa-otp-ninja-forms.php:40
+#: includes/class-wa-otp-wpforms.php:30
+msgid "WhatsApp OTP Verify"
+msgstr "WhatsApp OTP वेरिफ़िकेशन"
+
+#: includes/class-wa-otp-gravity-forms.php:32
+msgid ""
+"Visitor verifies a WhatsApp number via OTP before the form can be submitted."
+msgstr "फ़ॉर्म सबमिट करने से पहले विज़िटर OTP से WhatsApp नंबर वेरिफ़ाई करता है।"
+
+#: includes/class-wa-otp-mailer.php:60
+msgid "WordPress default (wp_mail)"
+msgstr "WordPress डिफ़ॉल्ट (wp_mail)"
+
+#: includes/class-wa-otp-mailer.php:62
+msgid ""
+"Uses your site's normal email, including any SMTP plugin you already run (WP "
+"Mail SMTP, FluentSMTP, Post SMTP...). Pick this if your store emails already "
+"arrive reliably."
+msgstr ""
+"आपकी साइट का सामान्य ईमेल इस्तेमाल करता है, जिसमें आपका पहले से चल रहा कोई भी SMTP "
+"प्लगइन शामिल है (WP Mail SMTP, FluentSMTP, Post SMTP...)। अगर आपके स्टोर के ईमेल "
+"पहले से ठीक से पहुँचते हैं, तो इसे चुनें।"
+
+#: includes/class-wa-otp-mailer.php:65
+msgid "PHP mail()"
+msgstr "PHP mail()"
+
+#: includes/class-wa-otp-mailer.php:67
+msgid ""
+"Sends straight from your web server with PHP's mail() function and skips any "
+"SMTP plugin. Nothing to set up, but many hosts' mail lands in spam. Use a "
+"From email on your own domain."
+msgstr ""
+"PHP के mail() फ़ंक्शन से सीधे आपके वेब सर्वर से भेजता है और किसी भी SMTP प्लगइन को छोड़ "
+"देता है। कुछ सेट अप नहीं करना पड़ता, लेकिन कई होस्ट के ईमेल स्पैम में चले जाते हैं। अपने डोमेन "
+"का From ईमेल इस्तेमाल करें।"
+
+#: includes/class-wa-otp-mailer.php:70
+msgid "Gmail / Google Workspace"
+msgstr "Gmail / Google Workspace"
+
+#: includes/class-wa-otp-mailer.php:76
+msgid "Gmail address"
+msgstr "Gmail पता"
+
+#: includes/class-wa-otp-mailer.php:78 includes/class-wa-otp-mailer.php:117
+msgid "App password"
+msgstr "ऐप पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:79
+msgid "16-character app password"
+msgstr "16 अक्षरों का ऐप पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:80
+msgid ""
+"Turn on 2-Step Verification, then create an <a href=\"https://"
+"myaccount.google.com/apppasswords\" target=\"_blank\" rel=\"noopener\">App "
+"Password</a> and paste it below. Your normal Gmail password will not work. "
+"Gmail allows about 500 emails a day (2,000 on Workspace)."
+msgstr ""
+"2-Step Verification चालू करें, फिर एक <a href=\"https://myaccount.google.com/"
+"apppasswords\" target=\"_blank\" rel=\"noopener\">App Password</a> बनाएँ और "
+"उसे नीचे पेस्ट करें। आपका सामान्य Gmail पासवर्ड काम नहीं करेगा। Gmail रोज़ लगभग 500 ईमेल "
+"भेजने देता है (Workspace पर 2,000)।"
+
+#: includes/class-wa-otp-mailer.php:83
+msgid "Outlook / Microsoft 365"
+msgstr "Outlook / Microsoft 365"
+
+#: includes/class-wa-otp-mailer.php:89
+msgid "Microsoft 365 email address"
+msgstr "Microsoft 365 ईमेल पता"
+
+#: includes/class-wa-otp-mailer.php:91
+msgid "Password or app password"
+msgstr "पासवर्ड या ऐप पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:92
+msgid "Mailbox password"
+msgstr "मेलबॉक्स पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:93
+msgid ""
+"Authenticated SMTP must be allowed for this mailbox (Microsoft 365 admin "
+"center, then Users, Mail, Manage email apps). With multi-factor sign-in, use "
+"an app password."
+msgstr ""
+"इस मेलबॉक्स के लिए Authenticated SMTP की अनुमति होनी चाहिए (Microsoft 365 admin "
+"center, फिर Users, Mail, Manage email apps)। मल्टी-फ़ैक्टर साइन-इन होने पर ऐप "
+"पासवर्ड इस्तेमाल करें।"
+
+#: includes/class-wa-otp-mailer.php:96
+msgid "Zoho Mail"
+msgstr "Zoho Mail"
+
+#: includes/class-wa-otp-mailer.php:102
+msgid "Zoho email address"
+msgstr "Zoho ईमेल पता"
+
+#: includes/class-wa-otp-mailer.php:104
+msgid "App-specific password"
+msgstr "ऐप-स्पेसिफ़िक पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:105
+msgid "Zoho app password"
+msgstr "Zoho ऐप पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:106
+msgid ""
+"Create an app-specific password in Zoho Accounts, then Security. Accounts in "
+"India or Europe use <code>smtp.zoho.in</code> or <code>smtp.zoho.eu</code>. "
+"Change the host under Server settings."
+msgstr ""
+"Zoho Accounts में, फिर Security में एक ऐप-स्पेसिफ़िक पासवर्ड बनाएँ। भारत या यूरोप के "
+"अकाउंट <code>smtp.zoho.in</code> या <code>smtp.zoho.eu</code> इस्तेमाल करते हैं। "
+"सर्वर सेटिंग्स में होस्ट बदलें।"
+
+#: includes/class-wa-otp-mailer.php:109
+msgid "Yahoo Mail"
+msgstr "Yahoo Mail"
+
+#: includes/class-wa-otp-mailer.php:115
+msgid "Yahoo email address"
+msgstr "Yahoo ईमेल पता"
+
+#: includes/class-wa-otp-mailer.php:118
+msgid "Yahoo app password"
+msgstr "Yahoo ऐप पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:119
+msgid ""
+"Generate an app password in Yahoo Account Security and use it instead of "
+"your normal password."
+msgstr ""
+"Yahoo Account Security में एक ऐप पासवर्ड बनाएँ और अपने सामान्य पासवर्ड की जगह उसे "
+"इस्तेमाल करें।"
+
+#: includes/class-wa-otp-mailer.php:130
+msgid "Username"
+msgstr "यूज़रनेम"
+
+#: includes/class-wa-otp-mailer.php:132
+msgid "API key"
+msgstr "API key"
+
+#: includes/class-wa-otp-mailer.php:134
+msgid ""
+"Create an API key with <em>Mail Send</em> access in SendGrid, then Settings, "
+"API Keys. The From email must be a verified sender or on an authenticated "
+"domain."
+msgstr ""
+"SendGrid में Settings, API Keys पर जाकर <em>Mail Send</em> एक्सेस वाली API key "
+"बनाएँ। From ईमेल एक वेरिफ़ाइड सेंडर होना चाहिए या ऑथेंटिकेटेड डोमेन पर होना चाहिए।"
+
+#: includes/class-wa-otp-mailer.php:137
+msgid "Brevo (Sendinblue)"
+msgstr "Brevo (Sendinblue)"
+
+#: includes/class-wa-otp-mailer.php:144
+msgid "SMTP login"
+msgstr "SMTP लॉगिन"
+
+#: includes/class-wa-otp-mailer.php:146
+msgid "SMTP key"
+msgstr "SMTP key"
+
+#: includes/class-wa-otp-mailer.php:147
+msgid "Brevo SMTP key"
+msgstr "Brevo SMTP key"
+
+#: includes/class-wa-otp-mailer.php:148
+msgid ""
+"Find the SMTP login and generate an SMTP key in Brevo, then SMTP &amp; API. "
+"The From email must be a verified sender in Brevo."
+msgstr ""
+"Brevo में SMTP &amp; API पर जाकर SMTP लॉगिन देखें और एक SMTP key बनाएँ। From ईमेल "
+"Brevo में वेरिफ़ाइड सेंडर होना चाहिए।"
+
+#: includes/class-wa-otp-mailer.php:157 includes/class-wa-otp-mailer.php:171
+msgid "SMTP username"
+msgstr "SMTP यूज़रनेम"
+
+#: includes/class-wa-otp-mailer.php:159 includes/class-wa-otp-mailer.php:173
+#: includes/class-wa-otp-mailer.php:201
+msgid "SMTP password"
+msgstr "SMTP पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:160
+msgid "Mailgun SMTP password"
+msgstr "Mailgun SMTP पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:161
+msgid ""
+"Use the SMTP credentials from Mailgun, then Sending, Domain settings. For an "
+"EU domain, change the host to <code>smtp.eu.mailgun.org</code> under Server "
+"settings."
+msgstr ""
+"Mailgun में Sending, Domain settings से SMTP क्रेडेंशियल इस्तेमाल करें। EU डोमेन के लिए "
+"सर्वर सेटिंग्स में होस्ट को <code>smtp.eu.mailgun.org</code> करें।"
+
+#: includes/class-wa-otp-mailer.php:174
+msgid "SES SMTP password"
+msgstr "SES SMTP पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:175
+msgid ""
+"Create SMTP credentials in the SES console under SMTP settings. These are "
+"not your IAM access keys. Change the host to your SES region under Server "
+"settings. The From email must be a verified identity."
+msgstr ""
+"SES कंसोल में SMTP settings के अंदर SMTP क्रेडेंशियल बनाएँ। ये आपकी IAM access keys नहीं "
+"हैं। सर्वर सेटिंग्स में होस्ट को अपने SES रीजन पर बदलें। From ईमेल एक वेरिफ़ाइड आइडेंटिटी "
+"होना चाहिए।"
+
+#: includes/class-wa-otp-mailer.php:185 includes/class-wa-otp-mailer.php:186
+msgid "Server API token"
+msgstr "Server API token"
+
+#: includes/class-wa-otp-mailer.php:187
+msgid "Server API token (again)"
+msgstr "Server API token (फिर से)"
+
+#: includes/class-wa-otp-mailer.php:188
+msgid "Same token as the username"
+msgstr "यूज़रनेम वाला ही token"
+
+#: includes/class-wa-otp-mailer.php:189
+msgid ""
+"Use your Postmark Server API token as both the username and the password. "
+"The From email must be a confirmed Sender Signature."
+msgstr ""
+"अपने Postmark Server API token को यूज़रनेम और पासवर्ड दोनों के रूप में इस्तेमाल करें। From "
+"ईमेल एक कन्फ़र्म्ड Sender Signature होना चाहिए।"
+
+#: includes/class-wa-otp-mailer.php:192
+msgid "Other SMTP server"
+msgstr "अन्य SMTP सर्वर"
+
+#: includes/class-wa-otp-mailer.php:198
+msgid "Username / email address"
+msgstr "यूज़रनेम / ईमेल पता"
+
+#: includes/class-wa-otp-mailer.php:200
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: includes/class-wa-otp-mailer.php:202
+msgid ""
+"Enter the outgoing mail (SMTP) settings from your email host. Look for "
+"\"SMTP\" or \"Outgoing mail\" in their help pages."
+msgstr ""
+"अपने ईमेल होस्ट की आउटगोइंग मेल (SMTP) सेटिंग्स डालें। उनके हेल्प पेज में \"SMTP\" या "
+"\"Outgoing mail\" खोजें।"
+
+#: includes/class-wa-otp-mailer.php:229
+msgid ""
+"Email delivery is not set up: fill in the SMTP login and password, or re-"
+"enter the password."
+msgstr "ईमेल डिलीवरी सेट नहीं है: SMTP लॉगिन और पासवर्ड भरें, या पासवर्ड फिर से डालें।"
+
+#: includes/class-wa-otp-mailer.php:264
+msgid "The email could not be sent."
+msgstr "ईमेल नहीं भेजा जा सका।"
+
+#: includes/class-wa-otp-mailer.php:285
+msgid ""
+"PHP mail() refused the message. Your host may have it turned off; pick an "
+"SMTP provider instead."
+msgstr ""
+"PHP mail() ने संदेश अस्वीकार कर दिया। हो सकता है आपके होस्ट ने इसे बंद किया हो; इसके "
+"बजाय कोई SMTP प्रोवाइडर चुनें।"
+
+#: includes/class-wa-otp-mailer.php:375
+msgid "Fill in the SMTP login and password."
+msgstr "SMTP लॉगिन और पासवर्ड भरें।"
+
+#: includes/class-wa-otp-mailer.php:378
+msgid "Fill in the From email address."
+msgstr "From ईमेल पता भरें।"
+
+#: includes/class-wa-otp-mailer.php:390
+msgid "Enter a valid email address to send the test to."
+msgstr "टेस्ट भेजने के लिए एक सही ईमेल पता डालें।"
+
+#. translators: %s: site name
+#: includes/class-wa-otp-mailer.php:404
+#, php-format
+msgid "Test email from %s"
+msgstr "%s से टेस्ट ईमेल"
+
+#: includes/class-wa-otp-mailer.php:405
+msgid ""
+"This is a test from WALoops OTP Login.\n"
+"\n"
+"Your email settings work. Visitors will get their 6-digit login codes the "
+"same way."
+msgstr ""
+"यह WALoops OTP Login का एक टेस्ट है।\n"
+"\n"
+"आपकी ईमेल सेटिंग्स काम कर रही हैं। विज़िटर को उनके 6 अंकों वाले लॉगिन कोड इसी तरह मिलेंगे।"
+
+#. translators: %s: email address
+#: includes/class-wa-otp-mailer.php:412
+#, php-format
+msgid "Sent to %s. Check the inbox and the spam folder."
+msgstr "%s पर भेजा गया। इनबॉक्स और स्पैम फ़ोल्डर देखें।"
+
+#: includes/class-wa-otp-mailer.php:450
+msgid "Send emails through"
+msgstr "ईमेल किसके ज़रिए भेजें"
+
+#: includes/class-wa-otp-mailer.php:461
+msgid "Server settings"
+msgstr "सर्वर सेटिंग्स"
+
+#: includes/class-wa-otp-mailer.php:464
+msgid "SMTP host"
+msgstr "SMTP होस्ट"
+
+#: includes/class-wa-otp-mailer.php:468
+msgid "Port"
+msgstr "पोर्ट"
+
+#: includes/class-wa-otp-mailer.php:472
+msgid "Security"
+msgstr "सुरक्षा"
+
+#: includes/class-wa-otp-mailer.php:474
+msgid "STARTTLS (port 587)"
+msgstr "STARTTLS (पोर्ट 587)"
+
+#: includes/class-wa-otp-mailer.php:475
+msgid "SSL/TLS (port 465)"
+msgstr "SSL/TLS (पोर्ट 465)"
+
+#: includes/class-wa-otp-mailer.php:476
+msgid "None (port 25)"
+msgstr "कोई नहीं (पोर्ट 25)"
+
+#: includes/class-wa-otp-mailer.php:488
+msgid "Saved. Leave blank to keep it."
+msgstr "सेव है। इसे रखने के लिए खाली छोड़ दें।"
+
+#: includes/class-wa-otp-mailer.php:495
+msgid "From email"
+msgstr "From ईमेल"
+
+#: includes/class-wa-otp-mailer.php:499
+msgid "Sender name (optional)"
+msgstr "भेजने वाले का नाम (वैकल्पिक)"
+
+#: includes/class-wa-otp-mailer.php:505
+msgid "Send a test email to"
+msgstr "टेस्ट ईमेल यहाँ भेजें"
+
+#: includes/class-wa-otp-mailer.php:507
+msgid "Send test"
+msgstr "टेस्ट भेजें"
+
+#: includes/class-wa-otp-mailer.php:510
+msgid ""
+"The test uses what is in the form now, so you can try settings before saving."
+msgstr ""
+"टेस्ट फ़ॉर्म में अभी भरी जानकारी इस्तेमाल करता है, इसलिए आप सेव करने से पहले सेटिंग्स आज़मा "
+"सकते हैं।"
+
+#: includes/class-wa-otp-review-notice.php:89
+msgid "Your visitors are signing in with WhatsApp OTP Login."
+msgstr "आपके विज़िटर WhatsApp OTP Login से साइन इन कर रहे हैं।"
+
+#: includes/class-wa-otp-review-notice.php:90
+msgid ""
+"If it is working well for your store, would you leave a short review on "
+"WordPress.org? It takes a minute and helps other site owners find the plugin."
+msgstr ""
+"अगर यह आपके स्टोर के लिए अच्छा काम कर रहा है, तो क्या आप WordPress.org पर एक छोटा "
+"रिव्यू देंगे? इसमें एक मिनट लगता है और इससे दूसरे साइट मालिकों को प्लगइन ढूँढने में मदद मिलती "
+"है।"
+
+#: includes/class-wa-otp-review-notice.php:92
+msgid "Leave a review"
+msgstr "रिव्यू दें"
+
+#: includes/class-wa-otp-review-notice.php:93
+msgid "Maybe later"
+msgstr "शायद बाद में"
+
+#: includes/class-wa-otp-review-notice.php:94
+msgid "I already did"
+msgstr "मैं पहले ही दे चुका/चुकी हूँ"
+
+#: includes/class-wa-otp-review-notice.php:103
+msgid "Sorry, you are not allowed to do that."
+msgstr "माफ़ करें, आपको यह करने की अनुमति नहीं है।"
+
+#: includes/class-wa-otp-user.php:47
+msgid ""
+"No account is linked to this WhatsApp number yet. Please register first."
+msgstr "इस WhatsApp नंबर से अभी कोई अकाउंट जुड़ा नहीं है। कृपया पहले रजिस्टर करें।"
+
+#: includes/class-wa-otp-wpbakery.php:18
+msgid "WhatsApp OTP login/registration form."
+msgstr "WhatsApp OTP लॉगिन/रजिस्ट्रेशन फ़ॉर्म।"
+
+#: includes/class-wa-otp-wpbakery.php:19
+msgid "Content"
+msgstr "कंटेंट"
+
+#: includes/class-wa-otp-wpforms.php:52
+msgid ""
+"Visitors verify their WhatsApp number here via OTP before they can submit "
+"the form."
+msgstr "फ़ॉर्म सबमिट करने से पहले विज़िटर यहाँ OTP से अपना WhatsApp नंबर वेरिफ़ाई करते हैं।"
+
+#: templates/otp-form-card.php:32
+msgid "WhatsApp Number"
+msgstr "WhatsApp नंबर"
+
+#: templates/otp-form-card.php:49
+msgid "Send OTP"
+msgstr "OTP भेजें"
+
+#: templates/otp-form-card.php:52
+msgid "Verification Code"
+msgstr "वेरिफ़िकेशन कोड"
+
+#: templates/otp-form-card.php:54
+msgid "Verify OTP"
+msgstr "OTP वेरिफ़ाई करें"
+
+#: templates/otp-form-card.php:55
+msgid "Didn't get it? Resend"
+msgstr "नहीं मिला? दोबारा भेजें"
+
+#: templates/otp-form-email-panel.php:18
+msgid "Email address"
+msgstr "ईमेल पता"
+
+#: templates/otp-form-email-panel.php:20
+msgid "you@email.com"
+msgstr "you@email.com"
+
+#: templates/otp-form-email-panel.php:35 templates/otp-form-minimal.php:38
+msgid "Send code"
+msgstr "कोड भेजें"
+
+#: templates/otp-form-email-panel.php:40
+msgid "Enter the 6-digit code from your email"
+msgstr "अपने ईमेल में आया 6 अंकों का कोड डालें"
+
+#: templates/otp-form-email-panel.php:42 templates/otp-form-minimal.php:41
+msgid "6-digit code"
+msgstr "6 अंकों का कोड"
+
+#: templates/otp-form-email-panel.php:43 templates/otp-form-modern.php:56
+msgid "Verify & Continue"
+msgstr "वेरिफ़ाई करें और आगे बढ़ें"
+
+#: templates/otp-form-email-panel.php:44 templates/otp-form-modern.php:57
+msgid "Resend code"
+msgstr "कोड दोबारा भेजें"
+
+#: templates/otp-form-email-panel.php:45
+msgid "Use a different email"
+msgstr "दूसरा ईमेल इस्तेमाल करें"
+
+#: templates/otp-form-modern.php:52
+msgid "Enter the 6-digit code"
+msgstr "6 अंकों का कोड डालें"
+
+#: waloops-otp-login.php:206
+msgid "WhatsApp"
+msgstr ""

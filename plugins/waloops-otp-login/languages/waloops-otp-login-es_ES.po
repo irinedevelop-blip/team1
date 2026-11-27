@@ -1,0 +1,1353 @@
+# Translation of WALoops OTP Login in Spanish (Spain)
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WALoops OTP Login\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/waloops-otp-"
+"login\n"
+"POT-Creation-Date: 2026-10-11T05:38:32+00:00\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: waloops-otp-login\n"
+
+#. Plugin Name of the plugin
+#: waloops-otp-login.php
+msgid "WALoops OTP Login"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: waloops-otp-login.php
+msgid "https://waloops.com/wordpress-otp-login"
+msgstr ""
+
+#. Description of the plugin
+#: waloops-otp-login.php
+msgid ""
+"Add \"Login / Register with WhatsApp OTP\" (or an emailed one-time code) to "
+"your WordPress login, registration and WooCommerce checkout screens, plus "
+"phone verification for Contact Form 7, WPForms, Gravity Forms, and "
+"Formidable Forms, and native Elementor/WPBakery widgets. 100 OTP messages "
+"free every month."
+msgstr ""
+"Añade «Iniciar sesión / Registrarse con OTP de WhatsApp» (o un código de un "
+"solo uso por email) a las pantallas de inicio de sesión, registro y pago de "
+"WooCommerce de WordPress, además de verificación del teléfono para Contact "
+"Form 7, WPForms, Gravity Forms y Formidable Forms, y widgets nativos de "
+"Elementor/WPBakery. 100 mensajes OTP gratis cada mes."
+
+#. Author of the plugin
+#: waloops-otp-login.php admin/views/settings-page.php:112
+msgid "WALoops"
+msgstr ""
+
+#. Author URI of the plugin
+#: waloops-otp-login.php
+msgid "https://waloops.com"
+msgstr ""
+
+#: admin/class-wa-otp-form-builder.php:26
+#: admin/class-wa-otp-form-builder.php:27 admin/views/form-builder-page.php:14
+msgid "Form Builder"
+msgstr "Constructor de formularios"
+
+#: admin/class-wa-otp-form-builder.php:43 admin/class-wa-otp-settings.php:87
+msgid "You do not have permission to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#: admin/class-wa-otp-settings.php:38 admin/views/settings-page.php:12
+#: includes/class-wa-otp-elementor.php:21
+#: includes/class-wa-otp-elementor.php:39 includes/class-wa-otp-wpbakery.php:16
+msgid "WhatsApp OTP Login"
+msgstr "Inicio de sesión con OTP de WhatsApp"
+
+#: admin/class-wa-otp-settings.php:39 admin/views/settings-page.php:138
+#: admin/views/settings-page.php:145
+msgid "WhatsApp OTP"
+msgstr "OTP de WhatsApp"
+
+#: admin/class-wa-otp-settings.php:53
+msgid "Settings"
+msgstr "Ajustes"
+
+#: admin/class-wa-otp-settings.php:71
+msgid "Access Token and Phone Number ID are both required."
+msgstr "El token de acceso y el ID del número de teléfono son obligatorios."
+
+#: admin/class-wa-otp-settings.php:72
+msgid "Could not verify this number."
+msgstr "No se pudo verificar este número."
+
+#: admin/class-wa-otp-settings.php:73
+msgid "Could not reach the server. Try again."
+msgstr "No se pudo conectar con el servidor. Inténtalo de nuevo."
+
+#: admin/class-wa-otp-settings.php:74
+msgid "Enter your email address."
+msgstr "Introduce tu dirección de email."
+
+#: admin/class-wa-otp-settings.php:75 admin/class-wa-otp-settings.php:166
+#: includes/class-wa-otp-auth.php:118 includes/class-wa-otp-auth.php:321
+msgid "Enter a valid WhatsApp number with country code."
+msgstr "Introduce un número de WhatsApp válido con el código de país."
+
+#: admin/class-wa-otp-settings.php:76
+msgid "Could not create your account."
+msgstr "No se pudo crear tu cuenta."
+
+#: admin/class-wa-otp-settings.php:77
+msgid "Switched to shared number."
+msgstr "Cambiado al número compartido."
+
+#: admin/class-wa-otp-settings.php:78
+msgid "Could not switch."
+msgstr "No se pudo cambiar."
+
+#: admin/class-wa-otp-settings.php:79
+msgid "Sent."
+msgstr "Enviado."
+
+#: admin/class-wa-otp-settings.php:80
+msgid "The test failed."
+msgstr "La prueba ha fallado."
+
+#: admin/class-wa-otp-settings.php:126 admin/class-wa-otp-settings.php:156
+#: includes/class-wa-otp-mailer.php:386
+msgid "Permission denied."
+msgstr "Permiso denegado."
+
+#: admin/class-wa-otp-settings.php:141
+msgid "Could not save this number."
+msgstr "No se pudo guardar este número."
+
+#: admin/class-wa-otp-settings.php:163 includes/class-wa-otp-auth.php:123
+#: includes/class-wa-otp-email-auth.php:61
+msgid "Enter a valid email address."
+msgstr "Introduce una dirección de email válida."
+
+#: admin/class-wa-otp-settings.php:177
+msgid "Could not create your account. Please try again."
+msgstr "No se pudo crear tu cuenta. Inténtalo de nuevo."
+
+#: admin/views/form-builder-page.php:17
+msgid "Form fields saved."
+msgstr "Campos del formulario guardados."
+
+#: admin/views/form-builder-page.php:21
+msgid "Login Form"
+msgstr "Formulario de inicio de sesión"
+
+#: admin/views/form-builder-page.php:22 admin/views/form-builder-page.php:33
+msgid "Mobile Number (WhatsApp)"
+msgstr "Número de móvil (WhatsApp)"
+
+#: admin/views/form-builder-page.php:23
+msgid ""
+"The Login form only ever asks for a WhatsApp number — that's all OTP login "
+"needs, so this isn't configurable."
+msgstr ""
+"El formulario de inicio de sesión solo pide un número de WhatsApp: es todo "
+"lo que necesita el inicio de sesión con OTP, así que no es configurable."
+
+#: admin/views/form-builder-page.php:30
+msgid "Register Form"
+msgstr "Formulario de registro"
+
+#: admin/views/form-builder-page.php:31
+msgid ""
+"Mobile Number and Full Name are always collected at registration. Tick any "
+"other fields you'd like to add."
+msgstr ""
+"El número de móvil y el nombre completo siempre se piden en el registro. "
+"Marca los demás campos que quieras añadir."
+
+#: admin/views/form-builder-page.php:33 admin/views/form-builder-page.php:34
+msgid "always included"
+msgstr "siempre incluido"
+
+#: admin/views/form-builder-page.php:34
+#: includes/class-wa-otp-form-fields.php:24
+msgid "Full Name"
+msgstr "Nombre completo"
+
+#: admin/views/form-builder-page.php:46
+msgid "Save Form Fields"
+msgstr "Guardar campos del formulario"
+
+#: admin/views/settings-page.php:15
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+#: admin/views/settings-page.php:20
+msgid "Get your free API key"
+msgstr "Obtén tu clave API gratuita"
+
+#: admin/views/settings-page.php:21
+msgid ""
+"100 WhatsApp OTP messages every month, free — sent from our shared WhatsApp "
+"number. No credit card required."
+msgstr ""
+"100 mensajes OTP de WhatsApp gratis cada mes, enviados desde nuestro número "
+"de WhatsApp compartido. Sin tarjeta de crédito."
+
+#: admin/views/settings-page.php:24
+msgid "Email"
+msgstr "Email"
+
+#: admin/views/settings-page.php:28
+msgid "Your WhatsApp number"
+msgstr "Tu número de WhatsApp"
+
+#: admin/views/settings-page.php:31 templates/otp-form-card.php:35
+#: templates/otp-form-modern.php:34
+msgid "Mobile number"
+msgstr "Número de móvil"
+
+#: admin/views/settings-page.php:37
+msgid ""
+"Message me on WhatsApp to help me set this up (optional). I can reply STOP "
+"at any time."
+msgstr ""
+"Escríbeme por WhatsApp para ayudarme a configurarlo (opcional). Puedo "
+"responder STOP en cualquier momento."
+
+#: admin/views/settings-page.php:42
+msgid "Get Free API Key"
+msgstr "Obtener clave API gratis"
+
+#: admin/views/settings-page.php:46
+msgid ""
+"This also creates your WALoops account — we'll email you the password so you "
+"can log in later to upgrade your plan."
+msgstr ""
+"Esto también crea tu cuenta de WALoops: te enviaremos la contraseña por "
+"email para que puedas iniciar sesión más tarde y mejorar tu plan."
+
+#: admin/views/settings-page.php:47
+msgid "Already have an account?"
+msgstr "¿Ya tienes una cuenta?"
+
+#: admin/views/settings-page.php:52
+msgid "Usage"
+msgstr "Uso"
+
+#: admin/views/settings-page.php:58
+msgid "Plan"
+msgstr "Plan"
+
+#: admin/views/settings-page.php:62
+msgid "Sent this month"
+msgstr "Enviados este mes"
+
+#. translators: %d: OTPs sent
+#: admin/views/settings-page.php:67
+#, php-format
+msgid "%d (unlimited plan)"
+msgstr "%d (plan ilimitado)"
+
+#: admin/views/settings-page.php:72
+msgid "Sender number"
+msgstr "Número remitente"
+
+#: admin/views/settings-page.php:73
+msgid "Your connected number"
+msgstr "Tu número conectado"
+
+#: admin/views/settings-page.php:73
+msgid "Shared WALoops number"
+msgstr "Número compartido de WALoops"
+
+#: admin/views/settings-page.php:76
+msgid "Need more OTPs or your own number? View plans →"
+msgstr "¿Necesitas más OTP o tu propio número? Ver planes →"
+
+#: admin/views/settings-page.php:78
+msgid "Could not load usage."
+msgstr "No se pudo cargar el uso."
+
+#: admin/views/settings-page.php:83
+msgid "Your Store"
+msgstr "Tu tienda"
+
+#: admin/views/settings-page.php:86
+msgid "Introduction plan · $5/month"
+msgstr "Plan Introduction · 5 USD/mes"
+
+#: admin/views/settings-page.php:87
+msgid "Send login codes from your own brand number"
+msgstr "Envía los códigos de acceso desde el número de tu marca"
+
+#: admin/views/settings-page.php:88
+msgid ""
+"Right now your customers get codes from our shared WALoops number. Switch to "
+"your own WhatsApp Business number and they see your name and logo instead, "
+"so they trust the message and finish logging in."
+msgstr ""
+
+#: admin/views/settings-page.php:90
+msgid "Your business name and logo on every code"
+msgstr "El nombre y el logo de tu negocio en cada código"
+
+#: admin/views/settings-page.php:91
+msgid "Codes arrive in the same chat as your orders and support"
+msgstr "Los códigos llegan al mismo chat que tus pedidos y tu atención al cliente"
+
+#. translators: 1: OTPs sent this month, 2: Free plan monthly limit
+#: admin/views/settings-page.php:96
+#, php-format
+msgid "1,000 OTPs a month, 10× Free (you've used %1$d of %2$d this month)"
+msgstr "1.000 OTP al mes, 10 veces más que Free (llevas %1$d de %2$d este mes)"
+
+#: admin/views/settings-page.php:102
+msgid "Not sure how to connect your number? Our team sets it up with you."
+msgstr "¿No sabes cómo conectar tu número? Nuestro equipo lo configura contigo."
+
+#: admin/views/settings-page.php:105
+msgid "Upgrade for $5/month"
+msgstr "Mejora por 5 USD/mes"
+
+#: admin/views/settings-page.php:106
+msgid "Compare plans"
+msgstr "Comparar planes"
+
+#: admin/views/settings-page.php:112
+msgid "Now"
+msgstr "Ahora"
+
+#: admin/views/settings-page.php:117
+msgid "With Introduction"
+msgstr "Con Introduction"
+
+#: admin/views/settings-page.php:119
+msgid "123456 is your verification code."
+msgstr "123456 es tu código de verificación."
+
+#: admin/views/settings-page.php:129
+msgid "Configuration"
+msgstr "Configuración"
+
+#: admin/views/settings-page.php:132
+msgid "API Key"
+msgstr "Clave API"
+
+#: admin/views/settings-page.php:136
+msgid "Login methods"
+msgstr "Métodos de inicio de sesión"
+
+#: admin/views/settings-page.php:139
+msgid "Needs an API key (above). Ignored until you add one."
+msgstr "Necesita una clave API (arriba). Se ignora hasta que añadas una."
+
+#: admin/views/settings-page.php:140
+msgid "Email code (OTP)"
+msgstr "Código por email (OTP)"
+
+#: admin/views/settings-page.php:141
+msgid ""
+"Emails a 6-digit code — no API key or WhatsApp needed. A new email address "
+"becomes a new account; an existing one is logged in. Choose how the email is "
+"sent under Email delivery below."
+msgstr ""
+"Envía un código de 6 dígitos por email, sin clave API ni WhatsApp. Un email "
+"nuevo crea una cuenta nueva; uno existente inicia sesión. Elige cómo se "
+"envía el email en «Envío de email» más abajo."
+
+#: admin/views/settings-page.php:143
+msgid "Open on"
+msgstr "Abrir en"
+
+#: admin/views/settings-page.php:146 waloops-otp-login.php:209
+msgid "Email code"
+msgstr "Código por email"
+
+#: admin/views/settings-page.php:149
+msgid ""
+"When both are on, visitors get tabs to switch between them; this is the tab "
+"shown first."
+msgstr ""
+"Si ambos están activados, los visitantes ven pestañas para cambiar entre "
+"ellos; esta es la pestaña que se muestra primero."
+
+#: admin/views/settings-page.php:153
+msgid "Email delivery"
+msgstr "Envío de email"
+
+#: admin/views/settings-page.php:157
+msgid "Message style"
+msgstr "Estilo del mensaje"
+
+#: admin/views/settings-page.php:160
+msgid "Code + \"do not share\" security notice"
+msgstr "Código + aviso de seguridad «no lo compartas»"
+
+#: admin/views/settings-page.php:161
+msgid "Code only (coming soon)"
+msgstr "Solo el código (próximamente)"
+
+#: admin/views/settings-page.php:162
+msgid "Code + expiry notice (coming soon)"
+msgstr "Código + aviso de caducidad (próximamente)"
+
+#: admin/views/settings-page.php:164
+msgid ""
+"WhatsApp only allows pre-approved wording for one-time-passcode messages. "
+"Only one is approved right now; more styles appear here automatically once "
+"additional ones are approved."
+msgstr ""
+"WhatsApp solo permite textos aprobados previamente para los mensajes con "
+"códigos de un solo uso. Ahora mismo solo hay uno aprobado; aparecerán más "
+"estilos aquí automáticamente cuando se aprueben."
+
+#: admin/views/settings-page.php:168
+msgid "Form style"
+msgstr "Estilo del formulario"
+
+#: admin/views/settings-page.php:170
+msgid "Modern"
+msgstr "Moderno"
+
+#: admin/views/settings-page.php:171
+msgid "Minimal"
+msgstr "Minimalista"
+
+#: admin/views/settings-page.php:172
+msgid "Card"
+msgstr "Tarjeta"
+
+#: admin/views/settings-page.php:176
+msgid "Show on"
+msgstr "Mostrar en"
+
+#: admin/views/settings-page.php:179
+msgid "WooCommerce My Account — Login"
+msgstr "Mi cuenta de WooCommerce: inicio de sesión"
+
+#: admin/views/settings-page.php:180
+msgid "WooCommerce My Account — Register"
+msgstr "Mi cuenta de WooCommerce: registro"
+
+#: admin/views/settings-page.php:181
+msgid "WooCommerce checkout"
+msgstr "Pago de WooCommerce"
+
+#: admin/views/settings-page.php:183
+msgid "Login page"
+msgstr "Página de inicio de sesión"
+
+#: admin/views/settings-page.php:184
+msgid "Registration page"
+msgstr "Página de registro"
+
+#: admin/views/settings-page.php:186
+msgid "Or place it anywhere with the [wa_otp_login] shortcode."
+msgstr "O colócalo donde quieras con el shortcode [wa_otp_login]."
+
+#: admin/views/settings-page.php:191
+msgid "WordPress Login Page"
+msgstr "Página de inicio de sesión de WordPress"
+
+#: admin/views/settings-page.php:193
+msgid "Login (wp-login.php)"
+msgstr "Inicio de sesión (wp-login.php)"
+
+#: admin/views/settings-page.php:194
+msgid "Registration (wp-login.php)"
+msgstr "Registro (wp-login.php)"
+
+#: admin/views/settings-page.php:195
+msgid ""
+"Off by default — wp-login.php is WordPress's own backend login, typically "
+"used by site staff and admins rather than customers. Turn these on only if "
+"you also want WhatsApp OTP there."
+msgstr ""
+"Desactivado por defecto: wp-login.php es el inicio de sesión interno de "
+"WordPress, que suele usar el personal y los administradores del sitio, no "
+"los clientes. Actívalo solo si también quieres el OTP de WhatsApp ahí."
+
+#: admin/views/settings-page.php:201
+msgid "Abandoned Cart Reminder"
+msgstr "Recordatorio de carrito abandonado"
+
+#: admin/views/settings-page.php:203
+msgid ""
+"Send a WhatsApp reminder when a shopper enters a phone number at checkout "
+"and leaves without ordering"
+msgstr ""
+"Enviar un recordatorio por WhatsApp cuando un comprador introduce un "
+"teléfono en el pago y se va sin hacer el pedido"
+
+#: admin/views/settings-page.php:205
+msgid "Wait"
+msgstr "Esperar"
+
+#: admin/views/settings-page.php:207
+msgid ""
+"minute(s) of inactivity before treating a cart as abandoned. Build the "
+"actual reminder message as a \"Checkout Abandoned\" Connection under "
+"Automation in your WALoops account — this only controls whether WordPress "
+"reports the cart to it."
+msgstr ""
+"minuto(s) de inactividad antes de considerar un carrito como abandonado. "
+"Crea el mensaje de recordatorio como una conexión «Checkout Abandoned» en "
+"Automation en tu cuenta de WALoops; esto solo controla si WordPress le "
+"informa del carrito."
+
+#. translators: %s: the site's own wp-cron.php URL
+#: admin/views/settings-page.php:213
+#, php-format
+msgid ""
+"This timer relies on WordPress's own cron, which only runs when someone "
+"visits your site — on a low-traffic store, reminders can go out later than "
+"the wait time above. For reliable, on-time delivery, ask your host to add a "
+"real server cron job calling %s every minute or two (most hosts have a "
+"\"Cron Jobs\" section in their control panel)."
+msgstr ""
+"Este temporizador depende del cron propio de WordPress, que solo se ejecuta "
+"cuando alguien visita tu sitio: en una tienda con poco tráfico, los "
+"recordatorios pueden salir más tarde que el tiempo de espera indicado. Para "
+"un envío fiable y puntual, pide a tu proveedor de hosting que añada un cron "
+"real del servidor que llame a %s cada uno o dos minutos (la mayoría de los "
+"hostings tienen una sección «Cron Jobs» en su panel de control)."
+
+#: admin/views/settings-page.php:222
+msgid "Username & password login"
+msgstr "Inicio de sesión con usuario y contraseña"
+
+#: admin/views/settings-page.php:224
+msgid "Let visitors switch back to the normal username & password fields"
+msgstr ""
+"Permitir que los visitantes vuelvan a los campos normales de usuario y "
+"contraseña"
+
+#: admin/views/settings-page.php:225
+msgid ""
+"WhatsApp OTP shows as the primary way to log in or register; the site's own "
+"username/password fields are tucked behind a small link. Turn this off to "
+"make WhatsApp OTP the only way in."
+msgstr ""
+"El OTP de WhatsApp se muestra como la forma principal de iniciar sesión o "
+"registrarse; los campos de usuario y contraseña del sitio quedan detrás de "
+"un pequeño enlace. Desactívalo para que el OTP de WhatsApp sea la única "
+"forma de acceder."
+
+#: admin/views/settings-page.php:229
+msgid "Save Settings"
+msgstr "Guardar ajustes"
+
+#: admin/views/settings-page.php:233
+msgid "Your own WhatsApp number"
+msgstr "Tu propio número de WhatsApp"
+
+#: admin/views/settings-page.php:235
+msgid "Get an API key first."
+msgstr "Primero obtén una clave API."
+
+#: admin/views/settings-page.php:237
+msgid "The Free plan always sends from our shared WhatsApp number."
+msgstr ""
+"El plan gratuito siempre envía desde nuestro número de WhatsApp compartido."
+
+#: admin/views/settings-page.php:237
+msgid "Upgrade to connect your own number →"
+msgstr "Mejora tu plan para conectar tu propio número →"
+
+#: admin/views/settings-page.php:241
+msgid ""
+"Your plan requires your own WhatsApp Business number — enter your Meta Cloud "
+"API credentials below."
+msgstr ""
+"Tu plan requiere tu propio número de WhatsApp Business: introduce abajo tus "
+"credenciales de la API de Meta Cloud."
+
+#: admin/views/settings-page.php:242
+msgid ""
+"Optional on your plan: connect your own WhatsApp Business number, or keep "
+"using our shared number."
+msgstr ""
+"Opcional en tu plan: conecta tu propio número de WhatsApp Business o sigue "
+"usando nuestro número compartido."
+
+#: admin/views/settings-page.php:246
+msgid "Access Token"
+msgstr "Token de acceso"
+
+#: admin/views/settings-page.php:250
+msgid "Phone Number ID"
+msgstr "ID del número de teléfono"
+
+#: admin/views/settings-page.php:254
+msgid "WABA ID (optional)"
+msgstr "ID de WABA (opcional)"
+
+#: admin/views/settings-page.php:259
+msgid "Save & Verify"
+msgstr "Guardar y verificar"
+
+#: admin/views/settings-page.php:261
+msgid "Use shared number instead"
+msgstr "Usar el número compartido"
+
+#: includes/class-wa-otp-api-client.php:121
+msgid "The WhatsApp OTP service returned an unexpected response."
+msgstr "El servicio de OTP de WhatsApp devolvió una respuesta inesperada."
+
+#: includes/class-wa-otp-auth.php:91
+msgid "Log in with a one-time code instead"
+msgstr "Iniciar sesión con un código de un solo uso"
+
+#: includes/class-wa-otp-auth.php:92
+msgid "Register with a one-time code instead"
+msgstr "Registrarse con un código de un solo uso"
+
+#: includes/class-wa-otp-auth.php:94
+msgid "Log in with an email code instead"
+msgstr "Iniciar sesión con un código por email"
+
+#: includes/class-wa-otp-auth.php:95
+msgid "Register with an email code instead"
+msgstr "Registrarse con un código por email"
+
+#: includes/class-wa-otp-auth.php:97
+msgid "Log in with WhatsApp OTP instead"
+msgstr "Iniciar sesión con OTP de WhatsApp"
+
+#: includes/class-wa-otp-auth.php:98
+msgid "Register with WhatsApp OTP instead"
+msgstr "Registrarse con OTP de WhatsApp"
+
+#: includes/class-wa-otp-auth.php:115
+msgid "Sending code…"
+msgstr "Enviando código…"
+
+#: includes/class-wa-otp-auth.php:116
+msgid "Code sent! Check WhatsApp."
+msgstr "¡Código enviado! Revisa WhatsApp."
+
+#: includes/class-wa-otp-auth.php:117
+msgid "Verifying…"
+msgstr "Verificando…"
+
+#: includes/class-wa-otp-auth.php:119
+msgid "Please fill in all required fields."
+msgstr "Rellena todos los campos obligatorios."
+
+#: includes/class-wa-otp-auth.php:120
+msgid "Something went wrong. Please try again."
+msgstr "Algo ha fallado. Inténtalo de nuevo."
+
+#. translators: %d: seconds remaining before the resend button is enabled again. This string is a JS sprintf-style template — otp-frontend.js does the actual %d substitution.
+#: includes/class-wa-otp-auth.php:122
+#, php-format
+msgid "You can resend in %d s"
+msgstr "Puedes reenviar en %d s"
+
+#: includes/class-wa-otp-auth.php:124
+msgid "Code sent! Check your email (and spam folder)."
+msgstr "¡Código enviado! Revisa tu email (y la carpeta de spam)."
+
+#: includes/class-wa-otp-auth.php:125
+msgid "Log in with username & password instead"
+msgstr "Iniciar sesión con usuario y contraseña"
+
+#: includes/class-wa-otp-auth.php:126
+msgid "Register with username & email instead"
+msgstr "Registrarse con usuario y email"
+
+#: includes/class-wa-otp-auth.php:132
+msgid "WhatsApp number, e.g. +14155552671"
+msgstr "Número de WhatsApp, p. ej. +14155552671"
+
+#: includes/class-wa-otp-auth.php:133 templates/otp-form-field.php:20
+#: templates/otp-form-modern.php:48
+msgid "Send Code"
+msgstr "Enviar código"
+
+#: includes/class-wa-otp-auth.php:134 templates/otp-form-field.php:24
+msgid "Enter code"
+msgstr "Introduce el código"
+
+#: includes/class-wa-otp-auth.php:135 templates/otp-form-field.php:25
+#: templates/otp-form-minimal.php:42
+msgid "Verify"
+msgstr "Verificar"
+
+#: includes/class-wa-otp-auth.php:136 templates/otp-form-field.php:26
+#: templates/otp-form-minimal.php:43
+msgid "Resend"
+msgstr "Reenviar"
+
+#: includes/class-wa-otp-auth.php:137 templates/otp-form-field.php:32
+msgid "Change number"
+msgstr "Cambiar número"
+
+#: includes/class-wa-otp-auth.php:232 includes/class-wa-otp-elementor.php:50
+#: includes/class-wa-otp-wpbakery.php:27
+msgid "Register"
+msgstr "Registrarse"
+
+#: includes/class-wa-otp-auth.php:232 includes/class-wa-otp-elementor.php:49
+#: includes/class-wa-otp-wpbakery.php:26
+msgid "Login"
+msgstr "Iniciar sesión"
+
+#: includes/class-wa-otp-auth.php:234
+msgid ""
+"Create your account with a one-time code on WhatsApp or by email — no "
+"password needed."
+msgstr ""
+"Crea tu cuenta con un código de un solo uso por WhatsApp o email, sin "
+"contraseña."
+
+#: includes/class-wa-otp-auth.php:235
+msgid "Get a one-time code on WhatsApp or by email — no password needed."
+msgstr "Recibe un código de un solo uso por WhatsApp o email, sin contraseña."
+
+#: includes/class-wa-otp-auth.php:237
+msgid "Register with Email"
+msgstr "Registrarse con email"
+
+#: includes/class-wa-otp-auth.php:237
+msgid "Login with Email"
+msgstr "Iniciar sesión con email"
+
+#: includes/class-wa-otp-auth.php:239
+msgid "Enter your email address to create your account — no password needed."
+msgstr "Introduce tu email para crear tu cuenta, sin contraseña."
+
+#: includes/class-wa-otp-auth.php:240
+msgid "Enter your email address and we'll send you a one-time code."
+msgstr "Introduce tu email y te enviaremos un código de un solo uso."
+
+#: includes/class-wa-otp-auth.php:242
+msgid "Register with WhatsApp"
+msgstr "Registrarse con WhatsApp"
+
+#: includes/class-wa-otp-auth.php:242
+msgid "Login with WhatsApp"
+msgstr "Iniciar sesión con WhatsApp"
+
+#: includes/class-wa-otp-auth.php:244
+msgid "Enter your WhatsApp number to create your account — no password needed."
+msgstr "Introduce tu número de WhatsApp para crear tu cuenta, sin contraseña."
+
+#: includes/class-wa-otp-auth.php:245
+msgid "Enter your WhatsApp number and we'll send you a one-time code."
+msgstr ""
+"Introduce tu número de WhatsApp y te enviaremos un código de un solo uso."
+
+#. translators: %s: the logged-in visitor's display name, wrapped in <strong>.
+#: includes/class-wa-otp-auth.php:300
+#, php-format
+msgid "You are already logged in as %s."
+msgstr "Ya has iniciado sesión como %s."
+
+#: includes/class-wa-otp-auth.php:306
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+#: includes/class-wa-otp-auth.php:330
+msgid "Could not send the code. Please try again."
+msgstr "No se pudo enviar el código. Inténtalo de nuevo."
+
+#: includes/class-wa-otp-auth.php:345 includes/class-wa-otp-field-verify.php:76
+msgid "Missing phone or code."
+msgstr "Falta el teléfono o el código."
+
+#. translators: %s: the missing field's label, e.g. "Full Name".
+#: includes/class-wa-otp-auth.php:363 includes/class-wa-otp-email-auth.php:129
+#, php-format
+msgid "%s is required."
+msgstr "%s es obligatorio."
+
+#: includes/class-wa-otp-auth.php:377 includes/class-wa-otp-field-verify.php:85
+msgid "Incorrect or expired code."
+msgstr "Código incorrecto o caducado."
+
+#: includes/class-wa-otp-cf7.php:53 includes/class-wa-otp-formidable.php:52
+#: includes/class-wa-otp-gravity-forms.php:55
+#: includes/class-wa-otp-wpforms.php:60 templates/otp-form-minimal.php:26
+#: templates/otp-form-modern.php:31
+msgid "WhatsApp number"
+msgstr "Número de WhatsApp"
+
+#: includes/class-wa-otp-cf7.php:78 includes/class-wa-otp-formidable.php:73
+#: includes/class-wa-otp-gravity-forms.php:72
+#: includes/class-wa-otp-ninja-forms.php:88
+#: includes/class-wa-otp-wpforms.php:74
+msgid "Please verify your WhatsApp number."
+msgstr "Verifica tu número de WhatsApp."
+
+#: includes/class-wa-otp-country-codes.php:331
+msgid "Country code"
+msgstr "Código de país"
+
+#: includes/class-wa-otp-elementor.php:45 includes/class-wa-otp-wpbakery.php:23
+msgid "Mode"
+msgstr "Modo"
+
+#: includes/class-wa-otp-email-auth.php:31
+msgid "Email login is not enabled."
+msgstr "El inicio de sesión por email no está activado."
+
+#: includes/class-wa-otp-email-auth.php:68
+msgid "Too many codes requested. Please try again in a while."
+msgstr ""
+"Se han solicitado demasiados códigos. Inténtalo de nuevo dentro de un rato."
+
+#. translators: 1: verification code, 2: site name
+#: includes/class-wa-otp-email-auth.php:80
+#, php-format
+msgid "%1$s is your %2$s verification code"
+msgstr "%1$s es tu código de verificación de %2$s"
+
+#. translators: 1: verification code, 2: minutes valid, 3: site name
+#: includes/class-wa-otp-email-auth.php:86
+#, php-format
+msgid ""
+"Your verification code is %1$s.\n"
+"\n"
+"It is valid for %2$d minutes. If you didn't try to log in to %3$s, you can "
+"ignore this email."
+msgstr ""
+"Tu código de verificación es %1$s.\n"
+"\n"
+"Es válido durante %2$d minutos. Si no has intentado iniciar sesión en %3$s, "
+"puedes ignorar este email."
+
+#: includes/class-wa-otp-email-auth.php:93
+msgid "We could not send the email. Please try again."
+msgstr "No pudimos enviar el email. Inténtalo de nuevo."
+
+#: includes/class-wa-otp-email-auth.php:106
+msgid "Enter the 6-digit code from your email."
+msgstr "Introduce el código de 6 dígitos de tu email."
+
+#: includes/class-wa-otp-email-auth.php:140
+msgid "That code has expired. Please request a new one."
+msgstr "Ese código ha caducado. Solicita uno nuevo."
+
+#: includes/class-wa-otp-email-auth.php:144
+msgid "Too many wrong attempts. Please request a new code."
+msgstr "Demasiados intentos fallidos. Solicita un código nuevo."
+
+#: includes/class-wa-otp-email-auth.php:149
+msgid "Incorrect code. Please try again."
+msgstr "Código incorrecto. Inténtalo de nuevo."
+
+#: includes/class-wa-otp-email-auth.php:167
+msgid "This account can't log in with an email code. Please use your password."
+msgstr ""
+"Esta cuenta no puede iniciar sesión con un código por email. Usa tu "
+"contraseña."
+
+#: includes/class-wa-otp-form-fields.php:30
+msgid "Email Address"
+msgstr "Dirección de email"
+
+#: includes/class-wa-otp-form-fields.php:36
+msgid "Company Name"
+msgstr "Nombre de la empresa"
+
+#: includes/class-wa-otp-form-fields.php:42
+msgid "Address"
+msgstr "Dirección"
+
+#: includes/class-wa-otp-form-fields.php:48
+msgid "City"
+msgstr "Ciudad"
+
+#: includes/class-wa-otp-form-fields.php:54
+msgid "Date of Birth"
+msgstr "Fecha de nacimiento"
+
+#: includes/class-wa-otp-formidable.php:32
+#: includes/class-wa-otp-gravity-forms.php:28
+#: includes/class-wa-otp-ninja-forms.php:40
+#: includes/class-wa-otp-wpforms.php:30
+msgid "WhatsApp OTP Verify"
+msgstr "Verificación OTP de WhatsApp"
+
+#: includes/class-wa-otp-gravity-forms.php:32
+msgid ""
+"Visitor verifies a WhatsApp number via OTP before the form can be submitted."
+msgstr ""
+"El visitante verifica un número de WhatsApp mediante OTP antes de poder "
+"enviar el formulario."
+
+#: includes/class-wa-otp-mailer.php:60
+msgid "WordPress default (wp_mail)"
+msgstr "Predeterminado de WordPress (wp_mail)"
+
+#: includes/class-wa-otp-mailer.php:62
+msgid ""
+"Uses your site's normal email, including any SMTP plugin you already run (WP "
+"Mail SMTP, FluentSMTP, Post SMTP...). Pick this if your store emails already "
+"arrive reliably."
+msgstr ""
+"Usa el email normal de tu sitio, incluido cualquier plugin SMTP que ya "
+"tengas (WP Mail SMTP, FluentSMTP, Post SMTP...). Elige esta opción si los "
+"emails de tu tienda ya llegan bien."
+
+#: includes/class-wa-otp-mailer.php:65
+msgid "PHP mail()"
+msgstr "PHP mail()"
+
+#: includes/class-wa-otp-mailer.php:67
+msgid ""
+"Sends straight from your web server with PHP's mail() function and skips any "
+"SMTP plugin. Nothing to set up, but many hosts' mail lands in spam. Use a "
+"From email on your own domain."
+msgstr ""
+"Envía directamente desde tu servidor web con la función mail() de PHP y "
+"omite cualquier plugin SMTP. No hay nada que configurar, pero el correo de "
+"muchos hostings acaba en spam. Usa un email remitente de tu propio dominio."
+
+#: includes/class-wa-otp-mailer.php:70
+msgid "Gmail / Google Workspace"
+msgstr "Gmail / Google Workspace"
+
+#: includes/class-wa-otp-mailer.php:76
+msgid "Gmail address"
+msgstr "Dirección de Gmail"
+
+#: includes/class-wa-otp-mailer.php:78 includes/class-wa-otp-mailer.php:117
+msgid "App password"
+msgstr "Contraseña de aplicación"
+
+#: includes/class-wa-otp-mailer.php:79
+msgid "16-character app password"
+msgstr "Contraseña de aplicación de 16 caracteres"
+
+#: includes/class-wa-otp-mailer.php:80
+msgid ""
+"Turn on 2-Step Verification, then create an <a href=\"https://"
+"myaccount.google.com/apppasswords\" target=\"_blank\" rel=\"noopener\">App "
+"Password</a> and paste it below. Your normal Gmail password will not work. "
+"Gmail allows about 500 emails a day (2,000 on Workspace)."
+msgstr ""
+"Activa la verificación en dos pasos, luego crea una <a href=\"https://"
+"myaccount.google.com/apppasswords\" target=\"_blank\" "
+"rel=\"noopener\">contraseña de aplicación</a> y pégala abajo. Tu contraseña "
+"normal de Gmail no funcionará. Gmail permite unos 500 emails al día (2.000 "
+"en Workspace)."
+
+#: includes/class-wa-otp-mailer.php:83
+msgid "Outlook / Microsoft 365"
+msgstr "Outlook / Microsoft 365"
+
+#: includes/class-wa-otp-mailer.php:89
+msgid "Microsoft 365 email address"
+msgstr "Dirección de email de Microsoft 365"
+
+#: includes/class-wa-otp-mailer.php:91
+msgid "Password or app password"
+msgstr "Contraseña o contraseña de aplicación"
+
+#: includes/class-wa-otp-mailer.php:92
+msgid "Mailbox password"
+msgstr "Contraseña del buzón"
+
+#: includes/class-wa-otp-mailer.php:93
+msgid ""
+"Authenticated SMTP must be allowed for this mailbox (Microsoft 365 admin "
+"center, then Users, Mail, Manage email apps). With multi-factor sign-in, use "
+"an app password."
+msgstr ""
+"El SMTP autenticado debe estar permitido para este buzón (Centro de "
+"administración de Microsoft 365, luego Usuarios, Correo, Administrar "
+"aplicaciones de correo). Con inicio de sesión multifactor, usa una "
+"contraseña de aplicación."
+
+#: includes/class-wa-otp-mailer.php:96
+msgid "Zoho Mail"
+msgstr "Zoho Mail"
+
+#: includes/class-wa-otp-mailer.php:102
+msgid "Zoho email address"
+msgstr "Dirección de email de Zoho"
+
+#: includes/class-wa-otp-mailer.php:104
+msgid "App-specific password"
+msgstr "Contraseña específica de aplicación"
+
+#: includes/class-wa-otp-mailer.php:105
+msgid "Zoho app password"
+msgstr "Contraseña de aplicación de Zoho"
+
+#: includes/class-wa-otp-mailer.php:106
+msgid ""
+"Create an app-specific password in Zoho Accounts, then Security. Accounts in "
+"India or Europe use <code>smtp.zoho.in</code> or <code>smtp.zoho.eu</code>. "
+"Change the host under Server settings."
+msgstr ""
+"Crea una contraseña específica de aplicación en Zoho Accounts, luego "
+"Seguridad. Las cuentas de India o Europa usan <code>smtp.zoho.in</code> o "
+"<code>smtp.zoho.eu</code>. Cambia el host en Ajustes del servidor."
+
+#: includes/class-wa-otp-mailer.php:109
+msgid "Yahoo Mail"
+msgstr "Yahoo Mail"
+
+#: includes/class-wa-otp-mailer.php:115
+msgid "Yahoo email address"
+msgstr "Dirección de email de Yahoo"
+
+#: includes/class-wa-otp-mailer.php:118
+msgid "Yahoo app password"
+msgstr "Contraseña de aplicación de Yahoo"
+
+#: includes/class-wa-otp-mailer.php:119
+msgid ""
+"Generate an app password in Yahoo Account Security and use it instead of "
+"your normal password."
+msgstr ""
+"Genera una contraseña de aplicación en la seguridad de tu cuenta de Yahoo y "
+"úsala en lugar de tu contraseña normal."
+
+#: includes/class-wa-otp-mailer.php:130
+msgid "Username"
+msgstr "Nombre de usuario"
+
+#: includes/class-wa-otp-mailer.php:132
+msgid "API key"
+msgstr "Clave API"
+
+#: includes/class-wa-otp-mailer.php:134
+msgid ""
+"Create an API key with <em>Mail Send</em> access in SendGrid, then Settings, "
+"API Keys. The From email must be a verified sender or on an authenticated "
+"domain."
+msgstr ""
+"Crea una clave API con acceso <em>Mail Send</em> en SendGrid, luego "
+"Settings, API Keys. El email remitente debe ser un remitente verificado o "
+"estar en un dominio autenticado."
+
+#: includes/class-wa-otp-mailer.php:137
+msgid "Brevo (Sendinblue)"
+msgstr "Brevo (Sendinblue)"
+
+#: includes/class-wa-otp-mailer.php:144
+msgid "SMTP login"
+msgstr "Usuario SMTP"
+
+#: includes/class-wa-otp-mailer.php:146
+msgid "SMTP key"
+msgstr "Clave SMTP"
+
+#: includes/class-wa-otp-mailer.php:147
+msgid "Brevo SMTP key"
+msgstr "Clave SMTP de Brevo"
+
+#: includes/class-wa-otp-mailer.php:148
+msgid ""
+"Find the SMTP login and generate an SMTP key in Brevo, then SMTP &amp; API. "
+"The From email must be a verified sender in Brevo."
+msgstr ""
+"Busca el usuario SMTP y genera una clave SMTP en Brevo, luego SMTP &amp; "
+"API. El email remitente debe ser un remitente verificado en Brevo."
+
+#: includes/class-wa-otp-mailer.php:157 includes/class-wa-otp-mailer.php:171
+msgid "SMTP username"
+msgstr "Usuario SMTP"
+
+#: includes/class-wa-otp-mailer.php:159 includes/class-wa-otp-mailer.php:173
+#: includes/class-wa-otp-mailer.php:201
+msgid "SMTP password"
+msgstr "Contraseña SMTP"
+
+#: includes/class-wa-otp-mailer.php:160
+msgid "Mailgun SMTP password"
+msgstr "Contraseña SMTP de Mailgun"
+
+#: includes/class-wa-otp-mailer.php:161
+msgid ""
+"Use the SMTP credentials from Mailgun, then Sending, Domain settings. For an "
+"EU domain, change the host to <code>smtp.eu.mailgun.org</code> under Server "
+"settings."
+msgstr ""
+"Usa las credenciales SMTP de Mailgun, luego Sending, Domain settings. Para "
+"un dominio de la UE, cambia el host a <code>smtp.eu.mailgun.org</code> en "
+"Ajustes del servidor."
+
+#: includes/class-wa-otp-mailer.php:174
+msgid "SES SMTP password"
+msgstr "Contraseña SMTP de SES"
+
+#: includes/class-wa-otp-mailer.php:175
+msgid ""
+"Create SMTP credentials in the SES console under SMTP settings. These are "
+"not your IAM access keys. Change the host to your SES region under Server "
+"settings. The From email must be a verified identity."
+msgstr ""
+"Crea credenciales SMTP en la consola de SES, en SMTP settings. No son tus "
+"claves de acceso de IAM. Cambia el host a tu región de SES en Ajustes del "
+"servidor. El email remitente debe ser una identidad verificada."
+
+#: includes/class-wa-otp-mailer.php:185 includes/class-wa-otp-mailer.php:186
+msgid "Server API token"
+msgstr "Token de la API del servidor"
+
+#: includes/class-wa-otp-mailer.php:187
+msgid "Server API token (again)"
+msgstr "Token de la API del servidor (otra vez)"
+
+#: includes/class-wa-otp-mailer.php:188
+msgid "Same token as the username"
+msgstr "El mismo token que el usuario"
+
+#: includes/class-wa-otp-mailer.php:189
+msgid ""
+"Use your Postmark Server API token as both the username and the password. "
+"The From email must be a confirmed Sender Signature."
+msgstr ""
+"Usa el token de la API del servidor de Postmark como usuario y como "
+"contraseña. El email remitente debe ser una Sender Signature confirmada."
+
+#: includes/class-wa-otp-mailer.php:192
+msgid "Other SMTP server"
+msgstr "Otro servidor SMTP"
+
+#: includes/class-wa-otp-mailer.php:198
+msgid "Username / email address"
+msgstr "Usuario / dirección de email"
+
+#: includes/class-wa-otp-mailer.php:200
+msgid "Password"
+msgstr "Contraseña"
+
+#: includes/class-wa-otp-mailer.php:202
+msgid ""
+"Enter the outgoing mail (SMTP) settings from your email host. Look for "
+"\"SMTP\" or \"Outgoing mail\" in their help pages."
+msgstr ""
+"Introduce los ajustes de correo saliente (SMTP) de tu proveedor de email. "
+"Busca «SMTP» o «Correo saliente» en sus páginas de ayuda."
+
+#: includes/class-wa-otp-mailer.php:229
+msgid ""
+"Email delivery is not set up: fill in the SMTP login and password, or re-"
+"enter the password."
+msgstr ""
+"El envío de email no está configurado: rellena el usuario y la contraseña "
+"SMTP, o vuelve a introducir la contraseña."
+
+#: includes/class-wa-otp-mailer.php:264
+msgid "The email could not be sent."
+msgstr "No se pudo enviar el email."
+
+#: includes/class-wa-otp-mailer.php:285
+msgid ""
+"PHP mail() refused the message. Your host may have it turned off; pick an "
+"SMTP provider instead."
+msgstr ""
+"PHP mail() rechazó el mensaje. Puede que tu hosting lo tenga desactivado; "
+"elige un proveedor SMTP."
+
+#: includes/class-wa-otp-mailer.php:375
+msgid "Fill in the SMTP login and password."
+msgstr "Rellena el usuario y la contraseña SMTP."
+
+#: includes/class-wa-otp-mailer.php:378
+msgid "Fill in the From email address."
+msgstr "Rellena la dirección de email remitente."
+
+#: includes/class-wa-otp-mailer.php:390
+msgid "Enter a valid email address to send the test to."
+msgstr "Introduce una dirección de email válida a la que enviar la prueba."
+
+#. translators: %s: site name
+#: includes/class-wa-otp-mailer.php:404
+#, php-format
+msgid "Test email from %s"
+msgstr "Email de prueba de %s"
+
+#: includes/class-wa-otp-mailer.php:405
+msgid ""
+"This is a test from WALoops OTP Login.\n"
+"\n"
+"Your email settings work. Visitors will get their 6-digit login codes the "
+"same way."
+msgstr ""
+"Esto es una prueba de WALoops OTP Login.\n"
+"\n"
+"Tus ajustes de email funcionan. Los visitantes recibirán sus códigos de "
+"inicio de sesión de 6 dígitos de la misma forma."
+
+#. translators: %s: email address
+#: includes/class-wa-otp-mailer.php:412
+#, php-format
+msgid "Sent to %s. Check the inbox and the spam folder."
+msgstr "Enviado a %s. Revisa la bandeja de entrada y la carpeta de spam."
+
+#: includes/class-wa-otp-mailer.php:450
+msgid "Send emails through"
+msgstr "Enviar emails mediante"
+
+#: includes/class-wa-otp-mailer.php:461
+msgid "Server settings"
+msgstr "Ajustes del servidor"
+
+#: includes/class-wa-otp-mailer.php:464
+msgid "SMTP host"
+msgstr "Host SMTP"
+
+#: includes/class-wa-otp-mailer.php:468
+msgid "Port"
+msgstr "Puerto"
+
+#: includes/class-wa-otp-mailer.php:472
+msgid "Security"
+msgstr "Seguridad"
+
+#: includes/class-wa-otp-mailer.php:474
+msgid "STARTTLS (port 587)"
+msgstr "STARTTLS (puerto 587)"
+
+#: includes/class-wa-otp-mailer.php:475
+msgid "SSL/TLS (port 465)"
+msgstr "SSL/TLS (puerto 465)"
+
+#: includes/class-wa-otp-mailer.php:476
+msgid "None (port 25)"
+msgstr "Ninguna (puerto 25)"
+
+#: includes/class-wa-otp-mailer.php:488
+msgid "Saved. Leave blank to keep it."
+msgstr "Guardada. Déjala en blanco para conservarla."
+
+#: includes/class-wa-otp-mailer.php:495
+msgid "From email"
+msgstr "Email remitente"
+
+#: includes/class-wa-otp-mailer.php:499
+msgid "Sender name (optional)"
+msgstr "Nombre del remitente (opcional)"
+
+#: includes/class-wa-otp-mailer.php:505
+msgid "Send a test email to"
+msgstr "Enviar un email de prueba a"
+
+#: includes/class-wa-otp-mailer.php:507
+msgid "Send test"
+msgstr "Enviar prueba"
+
+#: includes/class-wa-otp-mailer.php:510
+msgid ""
+"The test uses what is in the form now, so you can try settings before saving."
+msgstr ""
+"La prueba usa lo que hay ahora en el formulario, así que puedes probar los "
+"ajustes antes de guardarlos."
+
+#: includes/class-wa-otp-review-notice.php:89
+msgid "Your visitors are signing in with WhatsApp OTP Login."
+msgstr "Tus visitantes inician sesión con WhatsApp OTP Login."
+
+#: includes/class-wa-otp-review-notice.php:90
+msgid ""
+"If it is working well for your store, would you leave a short review on "
+"WordPress.org? It takes a minute and helps other site owners find the plugin."
+msgstr ""
+"Si funciona bien en tu tienda, ¿dejarías una breve reseña en WordPress.org? "
+"Solo lleva un minuto y ayuda a otros propietarios de sitios a encontrar el "
+"plugin."
+
+#: includes/class-wa-otp-review-notice.php:92
+msgid "Leave a review"
+msgstr "Dejar una reseña"
+
+#: includes/class-wa-otp-review-notice.php:93
+msgid "Maybe later"
+msgstr "Quizás más tarde"
+
+#: includes/class-wa-otp-review-notice.php:94
+msgid "I already did"
+msgstr "Ya lo hice"
+
+#: includes/class-wa-otp-review-notice.php:103
+msgid "Sorry, you are not allowed to do that."
+msgstr "Lo siento, no tienes permiso para hacer eso."
+
+#: includes/class-wa-otp-user.php:47
+msgid ""
+"No account is linked to this WhatsApp number yet. Please register first."
+msgstr ""
+"Todavía no hay ninguna cuenta vinculada a este número de WhatsApp. "
+"Regístrate primero."
+
+#: includes/class-wa-otp-wpbakery.php:18
+msgid "WhatsApp OTP login/registration form."
+msgstr "Formulario de inicio de sesión/registro con OTP de WhatsApp."
+
+#: includes/class-wa-otp-wpbakery.php:19
+msgid "Content"
+msgstr "Contenido"
+
+#: includes/class-wa-otp-wpforms.php:52
+msgid ""
+"Visitors verify their WhatsApp number here via OTP before they can submit "
+"the form."
+msgstr ""
+"Los visitantes verifican aquí su número de WhatsApp mediante OTP antes de "
+"poder enviar el formulario."
+
+#: templates/otp-form-card.php:32
+msgid "WhatsApp Number"
+msgstr "Número de WhatsApp"
+
+#: templates/otp-form-card.php:49
+msgid "Send OTP"
+msgstr "Enviar OTP"
+
+#: templates/otp-form-card.php:52
+msgid "Verification Code"
+msgstr "Código de verificación"
+
+#: templates/otp-form-card.php:54
+msgid "Verify OTP"
+msgstr "Verificar OTP"
+
+#: templates/otp-form-card.php:55
+msgid "Didn't get it? Resend"
+msgstr "¿No lo has recibido? Reenviar"
+
+#: templates/otp-form-email-panel.php:18
+msgid "Email address"
+msgstr "Dirección de email"
+
+#: templates/otp-form-email-panel.php:20
+msgid "you@email.com"
+msgstr "tu@email.com"
+
+#: templates/otp-form-email-panel.php:35 templates/otp-form-minimal.php:38
+msgid "Send code"
+msgstr "Enviar código"
+
+#: templates/otp-form-email-panel.php:40
+msgid "Enter the 6-digit code from your email"
+msgstr "Introduce el código de 6 dígitos de tu email"
+
+#: templates/otp-form-email-panel.php:42 templates/otp-form-minimal.php:41
+msgid "6-digit code"
+msgstr "Código de 6 dígitos"
+
+#: templates/otp-form-email-panel.php:43 templates/otp-form-modern.php:56
+msgid "Verify & Continue"
+msgstr "Verificar y continuar"
+
+#: templates/otp-form-email-panel.php:44 templates/otp-form-modern.php:57
+msgid "Resend code"
+msgstr "Reenviar código"
+
+#: templates/otp-form-email-panel.php:45
+msgid "Use a different email"
+msgstr "Usar otro email"
+
+#: templates/otp-form-modern.php:52
+msgid "Enter the 6-digit code"
+msgstr "Introduce el código de 6 dígitos"
+
+#: waloops-otp-login.php:206
+msgid "WhatsApp"
+msgstr ""

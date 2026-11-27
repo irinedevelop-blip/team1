@@ -1,0 +1,22 @@
+<div class="wa-otp-field wa-otp-field-nf" data-nf-field-id="<%= id %>">
+	<div class="wa-otp-step" data-step="phone">
+		<input type="tel" class="wa-otp-phone" placeholder="WhatsApp number, e.g. +14155552671" />
+		<button type="button" class="wa-otp-send-btn">Send Code</button>
+	</div>
+
+	<div class="wa-otp-step" data-step="code" hidden>
+		<input type="text" inputmode="numeric" maxlength="6" class="wa-otp-code" placeholder="Enter code" />
+		<button type="button" class="wa-otp-verify-btn">Verify</button>
+		<button type="button" class="wa-otp-resend-btn">Resend</button>
+	</div>
+
+	<div class="wa-otp-step wa-otp-field__verified" data-step="verified" hidden>
+		<span class="wa-otp-field__check" aria-hidden="true">&#10003;</span>
+		<span class="wa-otp-field__verified-number"></span>
+		<button type="button" class="wa-otp-field__change-btn">Change number</button>
+	</div>
+
+	<p class="wa-otp-status" role="status" aria-live="polite"></p>
+
+	<input type="hidden" id="nf-field-<%= id %>" name="<%= id %>" class="wa-otp-field-nf__combined-input" value="" />
+</div>

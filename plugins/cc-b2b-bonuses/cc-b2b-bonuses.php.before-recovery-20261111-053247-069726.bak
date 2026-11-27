@@ -1,0 +1,2521 @@
+<?php
+/**
+ * Plugin Name: CSS Cable — Счета на оплату
+ * Description: Формирование, хранение и скачивание PDF-счетов по заказам WooCommerce.
+ * Version: 1.1.0
+ * Requires at least: 6.5
+ * Requires PHP: 8.1
+ * WC requires at least: 8.0
+ * Author: CSS Cable
+ * Text Domain: cc-b2b-invoices
+ */
+
+defined('ABSPATH') || exit;
+
+final class CC_B2B_Invoices
+{
+    const VERSION  = '1.1.0';
+    const ENDPOINT = 'documents';
+    const OPTION   = 'cc_b2b_invoice_settings';
+
+    private static ?self $instance = null;
+
+    private string $table;
+
+    public static function instance(): self
+    {
+        if (null === self::$instance) {
+            self::$instance = new self();
+        }
+
+        return self::$instance;
+    }
+
+    private function __construct()
+    {
+        global $wpdb;
+
+        $this->table = $wpdb->prefix . 'cc_b2b_invoices';
+
+        add_action('init', [$this, 'register_endpoint']);
+        add_action('init', [$this, 'maybe_install'], 5);
+
+        add_filter('query_vars', [$this, 'register_query_var']);
+
+        add_filter(
+            'woocommerce_account_menu_items',
+            [$this, 'account_menu_items'],
+            90
+        );
+
+        add_action(
+            'woocommerce_account_' . self::ENDPOINT . '_endpoint',
+            [$this, 'documents_page']
+        );
+
+        add_filter(
+            'woocommerce_my_account_my_orders_actions',
+            [$this, 'order_actions'],
+            20,
+            2
+        );
+
+        add_action(
+            'woocommerce_order_details_after_order_table',
+            [$this, 'order_invoice_button'],
+            20
+        );
+
+        add_action(
+            'template_redirect',
+            [$this, 'handle_frontend_action'],
+            5
+        );
+
+        add_action(
+            'wp_enqueue_scripts',
+            [$this, 'enqueue_assets']
+        );
+
+        add_action(
+            'admin_menu',
+            [$this, 'register_settings_page']
+        );
+
+        add_action(
+            'admin_post_cc_save_invoice_settings',
+            [$this, 'save_settings']
+        );
+
+        add_action(
+            'admin_notices',
+            [$this, 'dependency_notice']
+        );
+    }
+
+    /*
+     * Установка
+     */
+
+    public static function activate(): void
+    {
+        self::create_tables();
+        self::create_storage_directory();
+
+        update_option(
+            'cc_b2b_invoice_schema_version',
+            self::VERSION,
+            false
+        );
+
+        add_rewrite_endpoint(
+            self::ENDPOINT,
+            EP_ROOT | EP_PAGES
+        );
+
+        flush_rewrite_rules();
+    }
+
+    public static function deactivate(): void
+    {
+        flush_rewrite_rules();
+    }
+
+    private static function create_tables(): void
+    {
+        global $wpdb;
+
+        $table   = $wpdb->prefix . 'cc_b2b_invoices';
+        $charset = $wpdb->get_charset_collate();
+
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+
+        $sql = "CREATE TABLE {$table} (
+            id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            order_id bigint(20) unsigned NOT NULL,
+            user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+            invoice_number varchar(64) NOT NULL,
+            invoice_year smallint(4) unsigned NOT NULL,
+            sequence_number bigint(20) unsigned NOT NULL,
+            document_status varchar(32) NOT NULL DEFAULT 'created',
+            order_status varchar(32) NOT NULL DEFAULT '',
+            total decimal(20,2) NOT NULL DEFAULT 0.00,
+            currency varchar(8) NOT NULL DEFAULT 'KZT',
+            file_path text NOT NULL,
+            created_at datetime NOT NULL,
+            updated_at datetime NOT NULL,
+            PRIMARY KEY (id),
+            UNIQUE KEY order_id (order_id),
+            UNIQUE KEY invoice_number (invoice_number),
+            UNIQUE KEY year_sequence (invoice_year, sequence_number),
+            KEY user_id (user_id)
+        ) {$charset};";
+
+        dbDelta($sql);
+    }
+
+    public function maybe_install(): void
+    {
+        if (
+            get_option('cc_b2b_invoice_schema_version')
+            === self::VERSION
+        ) {
+            return;
+        }
+
+        self::create_tables();
+
+        global $wpdb;
+
+        $exists = $wpdb->get_var(
+            $wpdb->prepare(
+                'SHOW TABLES LIKE %s',
+                $wpdb->esc_like($this->table)
+            )
+        );
+
+        if ($exists === $this->table) {
+            update_option(
+                'cc_b2b_invoice_schema_version',
+                self::VERSION,
+                false
+            );
+        }
+    }
+
+    public function register_endpoint(): void
+    {
+        add_rewrite_endpoint(
+            self::ENDPOINT,
+            EP_ROOT | EP_PAGES
+        );
+    }
+
+    public function register_query_var(array $vars): array
+    {
+        $vars[] = self::ENDPOINT;
+
+        return $vars;
+    }
+
+    private static function load_dompdf(): bool
+    {
+        if (!class_exists('\Dompdf\Dompdf')) {
+            $autoload = plugin_dir_path(__FILE__)
+                . 'vendor/autoload.php';
+
+            if (is_file($autoload)) {
+                require_once $autoload;
+            }
+        }
+
+        return class_exists('\Dompdf\Dompdf');
+    }
+
+    public function dependency_notice(): void
+    {
+        if (
+            !current_user_can('manage_woocommerce')
+            && !current_user_can('manage_options')
+        ) {
+            return;
+        }
+
+        if (!class_exists('WooCommerce')) {
+            echo '<div class="notice notice-error"><p>'
+                . '<strong>Счета на оплату:</strong> '
+                . 'для работы плагина нужен WooCommerce.'
+                . '</p></div>';
+
+            return;
+        }
+
+        if (!self::load_dompdf()) {
+            echo '<div class="notice notice-error"><p>'
+                . '<strong>Счета на оплату:</strong> '
+                . 'Dompdf не найден. Установите зависимости '
+                . 'из composer.json и сохраните папку vendor '
+                . 'в каталоге плагина.'
+                . '</p></div>';
+        }
+
+        $validation = $this->validate_seller(
+            $this->settings()
+        );
+
+        if (is_wp_error($validation)) {
+            echo '<div class="notice notice-warning"><p>'
+                . '<strong>Счета на оплату:</strong> '
+                . esc_html($validation->get_error_message())
+                . ' <a href="'
+                . esc_url(
+                    admin_url(
+                        'admin.php?page=cc-b2b-invoices'
+                    )
+                )
+                . '">Проверить реквизиты</a>'
+                . '</p></div>';
+        }
+    }
+
+    /*
+     * Личный кабинет
+     */
+
+    public function account_menu_items(array $items): array
+    {
+        unset($items['downloads']);
+
+        $result = [];
+        $inserted = false;
+
+        foreach ($items as $endpoint => $label) {
+            $result[$endpoint] = $label;
+
+            if ('orders' === $endpoint) {
+                $result[self::ENDPOINT] = 'Документы';
+                $inserted = true;
+            }
+        }
+
+        if (!$inserted) {
+            $result[self::ENDPOINT] = 'Документы';
+        }
+
+        return $result;
+    }
+
+    public function enqueue_assets(): void
+    {
+        if (
+            !function_exists('is_account_page')
+            || !is_account_page()
+        ) {
+            return;
+        }
+
+        $file = plugin_dir_path(__FILE__)
+            . 'assets/invoices.css';
+
+        if (is_file($file)) {
+            wp_enqueue_style(
+                'cc-b2b-invoices',
+                plugin_dir_url(__FILE__)
+                    . 'assets/invoices.css',
+                [],
+                self::VERSION
+            );
+        }
+    }
+
+    private function can_access_order(WC_Order $order): bool
+    {
+        if (!is_user_logged_in()) {
+            return false;
+        }
+
+        if (
+            current_user_can('manage_woocommerce')
+            || current_user_can('manage_options')
+        ) {
+            return true;
+        }
+
+        return get_current_user_id() > 0
+            && get_current_user_id()
+                === (int) $order->get_customer_id();
+    }
+
+    private function action_url(
+        string $action,
+        int $order_id
+    ): string {
+        return add_query_arg(
+            [
+                'cc_invoice_action' => $action,
+                'order_id' => $order_id,
+                'cc_invoice_nonce' => wp_create_nonce(
+                    'cc_invoice_' . $action . '_' . $order_id
+                ),
+            ],
+            wc_get_account_endpoint_url(self::ENDPOINT)
+        );
+    }
+
+    public function order_actions(
+        array $actions,
+        WC_Order $order
+    ): array {
+        if (!$this->can_access_order($order)) {
+            return $actions;
+        }
+
+        $invoice = $this->get_invoice_by_order(
+            $order->get_id()
+        );
+
+        $actions['cc-invoice'] = [
+            'url' => $this->action_url(
+                $invoice ? 'download' : 'generate',
+                $order->get_id()
+            ),
+            'name' => $invoice
+                ? 'Скачать счёт'
+                : 'Сформировать счёт',
+        ];
+
+        return $actions;
+    }
+
+    public function order_invoice_button(WC_Order $order): void
+    {
+        if (!$this->can_access_order($order)) {
+            return;
+        }
+
+        $invoice = $this->get_invoice_by_order(
+            $order->get_id()
+        );
+        ?>
+        <section class="cc-order-invoice-action">
+            <div>
+                <strong>Счёт на оплату</strong>
+
+                <p>
+                    <?php echo $invoice
+                        ? 'Счёт сформирован и доступен для скачивания.'
+                        : 'Сформируйте PDF-счёт по данным заказа.'; ?>
+                </p>
+            </div>
+
+            <a
+                class="button cc-invoice-button"
+                href="<?php echo esc_url(
+                    $this->action_url(
+                        $invoice ? 'download' : 'generate',
+                        $order->get_id()
+                    )
+                ); ?>"
+            >
+                <?php echo $invoice
+                    ? 'Скачать счёт на оплату PDF'
+                    : 'Сформировать счёт на оплату'; ?>
+            </a>
+        </section>
+        <?php
+    }
+
+    public function handle_frontend_action(): void
+    {
+        if (empty($_GET['cc_invoice_action'])) {
+            return;
+        }
+
+        if (
+            !function_exists('wc_get_order')
+            || !function_exists('wc_get_account_endpoint_url')
+        ) {
+            wp_die(
+                'WooCommerce недоступен.',
+                'Ошибка',
+                ['response' => 503]
+            );
+        }
+
+        if (!is_user_logged_in()) {
+            auth_redirect();
+            exit;
+        }
+
+        $action = isset($_GET['cc_invoice_action'])
+            && is_string($_GET['cc_invoice_action'])
+                ? sanitize_key(
+                    wp_unslash($_GET['cc_invoice_action'])
+                )
+                : '';
+
+        $order_id = isset($_GET['order_id'])
+            && is_scalar($_GET['order_id'])
+                ? absint($_GET['order_id'])
+                : 0;
+
+        $nonce = isset($_GET['cc_invoice_nonce'])
+            && is_string($_GET['cc_invoice_nonce'])
+                ? sanitize_text_field(
+                    wp_unslash($_GET['cc_invoice_nonce'])
+                )
+                : '';
+
+        if (
+            !$order_id
+            || !in_array(
+                $action,
+                ['generate', 'download'],
+                true
+            )
+            || !wp_verify_nonce(
+                $nonce,
+                'cc_invoice_' . $action . '_' . $order_id
+            )
+        ) {
+            wp_die(
+                'Ссылка недействительна или устарела.',
+                'Ошибка',
+                ['response' => 403]
+            );
+        }
+
+        $order = wc_get_order($order_id);
+
+        if (
+            !$order instanceof WC_Order
+            || !$this->can_access_order($order)
+        ) {
+            wp_die(
+                'У вас нет доступа к этому заказу.',
+                'Доступ запрещён',
+                ['response' => 403]
+            );
+        }
+
+        if ('generate' === $action) {
+            $result = $this->generate_invoice($order);
+
+            if (is_wp_error($result)) {
+                wp_die(
+                    esc_html($result->get_error_message()),
+                    'Не удалось сформировать счёт',
+                    ['response' => 500]
+                );
+            }
+
+            wp_safe_redirect(
+                $this->action_url('download', $order_id)
+            );
+            exit;
+        }
+
+        $this->download_invoice($order);
+    }
+
+    /*
+     * Формирование PDF
+     */
+
+    private function generate_invoice(WC_Order $order)
+    {
+        global $wpdb;
+
+        /*
+         * Блокировка исключает одновременное формирование
+         * двух PDF по одному заказу.
+         */
+        $lock_name = 'cc_invoice_'
+            . md5(
+                DB_NAME
+                . '|'
+                . $this->table
+                . '|'
+                . $order->get_id()
+            );
+
+        $locked = $wpdb->get_var(
+            $wpdb->prepare(
+                'SELECT GET_LOCK(%s, 5)',
+                $lock_name
+            )
+        );
+
+        if ('1' !== (string) $locked) {
+            return new WP_Error(
+                'invoice_busy',
+                'Счёт сейчас формируется. Повторите попытку через несколько секунд.'
+            );
+        }
+
+        $invoice = null;
+        $new_invoice = false;
+        $file_path = '';
+
+        try {
+            $invoice = $this->get_invoice_by_order(
+                $order->get_id()
+            );
+
+            /*
+             * Ранее выданные документы не пересоздаём.
+             */
+            if ($invoice) {
+                if (
+                    $invoice->file_path
+                    && is_file($invoice->file_path)
+                ) {
+                    return $invoice;
+                }
+
+                return new WP_Error(
+                    'invoice_file_missing',
+                    'Запись счёта существует, но PDF отсутствует. '
+                    . 'Обратитесь к администратору для восстановления документа.'
+                );
+            }
+
+            if ('KZT' !== $order->get_currency()) {
+                return new WP_Error(
+                    'unsupported_currency',
+                    'Шаблон предназначен для заказов в KZT.'
+                );
+            }
+
+            if (
+                $order->has_status(
+                    ['cancelled', 'failed', 'refunded']
+                )
+            ) {
+                return new WP_Error(
+                    'invalid_order_status',
+                    'Нельзя сформировать новый счёт по отменённому, '
+                    . 'неуспешному или полностью возвращённому заказу.'
+                );
+            }
+
+            if ((float) $order->get_total() <= 0) {
+                return new WP_Error(
+                    'invalid_order_total',
+                    'Для формирования счёта сумма заказа должна быть больше нуля.'
+                );
+            }
+
+            $validation = $this->validate_seller(
+                $this->settings()
+            );
+
+            if (is_wp_error($validation)) {
+                return $validation;
+            }
+
+            if (!self::load_dompdf()) {
+                return new WP_Error(
+                    'missing_dompdf',
+                    'Библиотека Dompdf не установлена.'
+                );
+            }
+
+            $invoice = $this->reserve_invoice_number($order);
+
+            if (is_wp_error($invoice)) {
+                return $invoice;
+            }
+
+            $new_invoice = true;
+
+            $data = $this->invoice_data($order, $invoice);
+            $html = $this->render_pdf_template($data);
+
+            $options = new \Dompdf\Options();
+            $options->set('defaultFont', 'DejaVu Sans');
+            $options->set('isRemoteEnabled', false);
+            $options->set('isPhpEnabled', false);
+            $options->set('isJavascriptEnabled', false);
+            $options->set('isHtml5ParserEnabled', true);
+
+            $dompdf = new \Dompdf\Dompdf($options);
+            $dompdf->setPaper('A4', 'portrait');
+            $dompdf->loadHtml($html, 'UTF-8');
+            $dompdf->render();
+
+            $file_path = $this->invoice_file_path(
+                $invoice->invoice_number,
+                (int) $invoice->invoice_year
+            );
+
+            $written = file_put_contents(
+                $file_path,
+                $dompdf->output(),
+                LOCK_EX
+            );
+
+            if (false === $written || $written <= 0) {
+                throw new RuntimeException(
+                    'Не удалось сохранить PDF-файл.'
+                );
+            }
+
+            $updated = $wpdb->update(
+                $this->table,
+                [
+                    'file_path' => $file_path,
+                    'updated_at' => current_time('mysql'),
+                ],
+                ['id' => (int) $invoice->id],
+                ['%s', '%s'],
+                ['%d']
+            );
+
+            if (false === $updated) {
+                throw new RuntimeException(
+                    'Не удалось сохранить данные счёта.'
+                );
+            }
+
+            $result = $this->get_invoice_by_order(
+                $order->get_id()
+            );
+
+            if (!$result || !$result->file_path) {
+                throw new RuntimeException(
+                    'Не удалось подтвердить сохранение счёта.'
+                );
+            }
+
+            return $result;
+        } catch (Throwable $exception) {
+            if ($file_path && is_file($file_path)) {
+                wp_delete_file($file_path);
+            }
+
+            if ($new_invoice && is_object($invoice)) {
+                $wpdb->delete(
+                    $this->table,
+                    ['id' => (int) $invoice->id],
+                    ['%d']
+                );
+            }
+
+            return new WP_Error(
+                'invoice_generation_failed',
+                $exception->getMessage()
+            );
+        } finally {
+            $wpdb->get_var(
+                $wpdb->prepare(
+                    'SELECT RELEASE_LOCK(%s)',
+                    $lock_name
+                )
+            );
+        }
+    }
+
+    private function reserve_invoice_number(WC_Order $order)
+    {
+        global $wpdb;
+
+        $year = (int) wp_date('Y');
+
+        for ($attempt = 0; $attempt < 10; $attempt++) {
+            $last = (int) $wpdb->get_var(
+                $wpdb->prepare(
+                    "SELECT MAX(sequence_number)
+                     FROM {$this->table}
+                     WHERE invoice_year=%d",
+                    $year
+                )
+            );
+
+            $sequence = $last + 1;
+
+            /*
+             * Существующую нумерацию сохраняем.
+             */
+            $number = sprintf(
+                'S-Onl-%d-%06d',
+                $year,
+                $sequence
+            );
+
+            $now = current_time('mysql');
+
+            $inserted = $wpdb->insert(
+                $this->table,
+                [
+                    'order_id' => $order->get_id(),
+                    'user_id' => $order->get_customer_id(),
+                    'invoice_number' => $number,
+                    'invoice_year' => $year,
+                    'sequence_number' => $sequence,
+                    'document_status' => $this->document_status($order),
+                    'order_status' => $order->get_status(),
+                    'total' => $order->get_total(),
+                    'currency' => $order->get_currency(),
+                    'file_path' => '',
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+                [
+                    '%d', '%d', '%s', '%d',
+                    '%d', '%s', '%s', '%f',
+                    '%s', '%s', '%s', '%s',
+                ]
+            );
+
+            if (false !== $inserted) {
+                $invoice = $this->get_invoice_by_order(
+                    $order->get_id()
+                );
+
+                if ($invoice) {
+                    return $invoice;
+                }
+            }
+
+            /*
+             * При неожиданной внешней записи не считаем
+             * чужой документ новым документом этого процесса.
+             */
+            if ($this->get_invoice_by_order($order->get_id())) {
+                return new WP_Error(
+                    'invoice_already_reserved',
+                    'Счёт по заказу уже зарезервирован. Обновите страницу.'
+                );
+            }
+        }
+
+        return new WP_Error(
+            'invoice_number_failed',
+            'Не удалось зарезервировать номер счёта.'
+        );
+    }
+
+    private function invoice_data(
+        WC_Order $order,
+        object $invoice
+    ): array {
+        $settings = $this->settings();
+        $rows = [];
+        $tax_rates = [];
+        $used_rates = [];
+
+        /*
+         * Проценты берём из сохранённых налоговых строк
+         * заказа, а не из текущих настроек каталога.
+         */
+        foreach ($order->get_items('tax') as $tax_item) {
+            $percent = $tax_item->get_rate_percent('edit');
+
+            $tax_rates[(int) $tax_item->get_rate_id()] = [
+                'percent' => null === $percent
+                    ? null
+                    : (float) $percent,
+                'compound' => (bool) $tax_item->get_compound(),
+            ];
+        }
+
+        $format_rate = static function (float $value): string {
+            return rtrim(
+                rtrim(
+                    number_format($value, 4, ',', ''),
+                    '0'
+                ),
+                ','
+            ) . '%';
+        };
+
+        $rate_label = static function ($item) use (
+            $tax_rates,
+            $format_rate,
+            &$used_rates
+        ): string {
+            $taxes = $item->get_taxes();
+            $labels = [];
+
+            foreach (
+                (array) ($taxes['total'] ?? [])
+                as $rate_id => $amount
+            ) {
+                if ('' === $amount || null === $amount) {
+                    continue;
+                }
+
+                $amount = (float) $amount;
+                $rate = $tax_rates[(int) $rate_id] ?? null;
+
+                if (!$rate || null === $rate['percent']) {
+                    if (abs($amount) > 0.00001) {
+                        throw new RuntimeException(
+                            'В заказе есть налог без сохранённой ставки. '
+                            . 'Проверьте налоговые данные заказа.'
+                        );
+                    }
+
+                    continue;
+                }
+
+                if ($rate['compound']) {
+                    throw new RuntimeException(
+                        'Составные налоги не поддерживаются этим шаблоном.'
+                    );
+                }
+
+                $label = $format_rate($rate['percent']);
+
+                $labels[$label] = $label;
+                $used_rates[$label] = $label;
+            }
+
+            if (
+                !$labels
+                && abs((float) $item->get_total_tax()) > 0.00001
+            ) {
+                throw new RuntimeException(
+                    'Не удалось определить ставку налога строки заказа.'
+                );
+            }
+
+            return $labels
+                ? implode(' + ', $labels)
+                : 'Без НДС';
+        };
+
+        foreach ($order->get_items('line_item') as $item) {
+            $product = $item->get_product();
+            $quantity = (float) $item->get_quantity();
+
+            $vat = (float) $item->get_total_tax();
+            $total = (float) $item->get_total() + $vat;
+
+            $unit = 'шт.';
+
+            if (
+                $product
+                && function_exists('csscable_b2b_product_unit')
+            ) {
+                $unit = csscable_b2b_product_unit($product);
+            }
+
+            $rows[] = [
+                'name' => $item->get_name(),
+                'unit' => $unit ?: 'шт.',
+                'quantity' => $quantity,
+                'unit_price' => $quantity != 0
+                    ? $total / $quantity
+                    : $total,
+                'vat_rate' => $rate_label($item),
+                'vat' => $vat,
+                'total' => $total,
+            ];
+        }
+
+        foreach ($order->get_items('shipping') as $item) {
+            $vat = (float) $item->get_total_tax();
+            $total = (float) $item->get_total() + $vat;
+
+            if (abs($total) < 0.00001) {
+                continue;
+            }
+
+            $rows[] = [
+                'name' => 'Доставка: ' . $item->get_name(),
+                'unit' => 'усл.',
+                'quantity' => 1,
+                'unit_price' => $total,
+                'vat_rate' => $rate_label($item),
+                'vat' => $vat,
+                'total' => $total,
+            ];
+        }
+
+        /*
+         * В том числе отрицательные сборы,
+         * используемые текущей бонусной системой.
+         */
+        foreach ($order->get_items('fee') as $item) {
+            $vat = (float) $item->get_total_tax();
+            $total = (float) $item->get_total() + $vat;
+
+            $rows[] = [
+                'name' => $item->get_name(),
+                'unit' => 'усл.',
+                'quantity' => 1,
+                'unit_price' => $total,
+                'vat_rate' => $rate_label($item),
+                'vat' => $vat,
+                'total' => $total,
+            ];
+        }
+
+        if (!$rows) {
+            throw new RuntimeException(
+                'В заказе нет строк для формирования счёта.'
+            );
+        }
+
+        $total = (float) $order->get_total();
+        $vat = (float) $order->get_total_tax();
+
+        /*
+         * Сверяем именно суммы, которые будут напечатаны
+         * с точностью до двух знаков.
+         */
+        $printed_total = 0.0;
+        $printed_vat = 0.0;
+
+        foreach ($rows as $row) {
+            $printed_total += round((float) $row['total'], 2);
+            $printed_vat += round((float) $row['vat'], 2);
+        }
+
+        if (
+            abs(round($printed_total, 2) - round($total, 2)) > 0.009
+            || abs(round($printed_vat, 2) - round($vat, 2)) > 0.009
+        ) {
+            throw new RuntimeException(
+                'Суммы строк или НДС не совпадают с итогами заказа. '
+                . 'Проверьте расчёт и округление заказа.'
+            );
+        }
+
+        $buyer_name = trim(
+            (string) $order->get_billing_company()
+        );
+
+        if ('' === $buyer_name) {
+            $buyer_name = trim(
+                $order->get_formatted_billing_full_name()
+            );
+        }
+
+        $buyer_bin = $this->buyer_bin($order);
+
+        $address = $order->get_address('billing');
+
+        unset(
+            $address['first_name'],
+            $address['last_name'],
+            $address['company'],
+            $address['email'],
+            $address['phone']
+        );
+
+        $buyer_address = wp_strip_all_tags(
+            WC()->countries->get_formatted_address(
+                $address,
+                ', '
+            )
+        );
+
+        if (
+            '' === $buyer_name
+            || !preg_match('/^\d{12}$/', $buyer_bin)
+            || empty($address['address_1'])
+        ) {
+            throw new RuntimeException(
+                'Заполните наименование покупателя, БИН/ИИН '
+                . 'из 12 цифр и платёжный адрес заказа.'
+            );
+        }
+
+        $contract = trim(
+            (string) $order->get_meta('_cc_invoice_contract')
+        );
+
+        /*
+         * Необязательная конечная дата конкретного счёта.
+         * Формат хранения: YYYY-MM-DD.
+         *
+         * Если не задана — печатается срок в банковских днях
+         * из настроек без выдуманного календарного расчёта.
+         */
+        $valid_until = trim(
+            (string) $order->get_meta('_cc_invoice_valid_until')
+        );
+
+        if ('' !== $valid_until) {
+            $date = DateTimeImmutable::createFromFormat(
+                '!Y-m-d',
+                $valid_until,
+                wp_timezone()
+            );
+
+            if (
+                !$date
+                || $date->format('Y-m-d') !== $valid_until
+            ) {
+                throw new RuntimeException(
+                    'Дата действия счёта должна иметь формат YYYY-MM-DD.'
+                );
+            }
+
+            $valid_until = $date->format('d.m.Y');
+        }
+
+        return [
+            'invoice' => $invoice,
+            'order' => $order,
+            'seller' => $settings,
+            'rows' => $rows,
+            'total' => $total,
+            'vat' => $vat,
+            'has_tax' => !empty($used_rates),
+            'vat_label' => $used_rates
+                ? 'В т.ч. НДС (' . implode(', ', $used_rates) . '):'
+                : 'НДС:',
+            'buyer_name' => $buyer_name,
+            'buyer_bin' => $buyer_bin,
+            'buyer_address' => $buyer_address,
+            'buyer_phone' => $order->get_billing_phone(),
+            'contract' => $contract,
+            'valid_until' => $valid_until,
+            'total_words' => $this->amount_in_words($total),
+        ];
+    }
+
+    private function buyer_bin(WC_Order $order): string
+    {
+        $keys = [
+            '_billing_bin',
+            'billing_bin',
+            '_cc_b2b_bin',
+            'cc_b2b_bin',
+            '_cc_company_bin',
+            'billing_company_id',
+        ];
+
+        foreach ($keys as $key) {
+            $value = trim(
+                (string) $order->get_meta($key)
+            );
+
+            if ('' !== $value) {
+                return $value;
+            }
+        }
+
+        $user_id = $order->get_customer_id();
+
+        if ($user_id) {
+            foreach ($keys as $key) {
+                $value = trim(
+                    (string) get_user_meta(
+                        $user_id,
+                        $key,
+                        true
+                    )
+                );
+
+                if ('' !== $value) {
+                    return $value;
+                }
+            }
+        }
+
+        return '';
+    }
+
+    /*
+     * Встроенный PDF-шаблон.
+     * templates/invoice-pdf.php больше не используется.
+     */
+
+    private function render_pdf_template(array $data): string
+    {
+        $invoice = $data['invoice'];
+        $order = $data['order'];
+        $seller = $data['seller'];
+
+        $money = static function ($value): string {
+            return number_format(
+                (float) $value,
+                2,
+                ',',
+                ' '
+            );
+        };
+
+        $quantity = static function ($value): string {
+            return rtrim(
+                rtrim(
+                    number_format(
+                        (float) $value,
+                        6,
+                        ',',
+                        ' '
+                    ),
+                    '0'
+                ),
+                ','
+            );
+        };
+
+        $created = new DateTimeImmutable(
+            (string) $invoice->created_at,
+            wp_timezone()
+        );
+
+        $months = [
+            1 => 'января',
+            2 => 'февраля',
+            3 => 'марта',
+            4 => 'апреля',
+            5 => 'мая',
+            6 => 'июня',
+            7 => 'июля',
+            8 => 'августа',
+            9 => 'сентября',
+            10 => 'октября',
+            11 => 'ноября',
+            12 => 'декабря',
+        ];
+
+        $invoice_date = $created->format('j')
+            . ' '
+            . $months[(int) $created->format('n')]
+            . ' '
+            . $created->format('Y')
+            . ' г.';
+
+        $purpose = 'Оплата по заказу клиента №'
+            . $order->get_order_number();
+
+        $words = (string) $data['total_words'];
+
+        if (
+            '' !== $words
+            && function_exists('mb_substr')
+            && function_exists('mb_strtoupper')
+        ) {
+            $words = mb_strtoupper(
+                mb_substr($words, 0, 1, 'UTF-8'),
+                'UTF-8'
+            ) . mb_substr($words, 1, null, 'UTF-8');
+        }
+
+        ob_start();
+        ?>
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <style>
+        @page {
+            margin: 12mm 10mm;
+        }
+
+        body {
+            margin: 0;
+            color: #000;
+            font-family: "DejaVu Sans", sans-serif;
+            font-size: 10px;
+            line-height: 1.35;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        .warning {
+            margin-bottom: 12px;
+            font-size: 9px;
+            text-align: justify;
+        }
+
+        .payment-title {
+            margin: 8px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .bank {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .bank td {
+            padding: 5px;
+            border: 1px solid #000;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        .caption {
+            margin-top: 5px;
+            font-size: 8px;
+            font-weight: normal;
+        }
+
+        h1 {
+            margin: 18px 0 10px;
+            padding-bottom: 7px;
+            border-bottom: 2px solid #000;
+            font-size: 15px;
+            line-height: 1.3;
+        }
+
+        .parties {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .parties td {
+            padding: 4px 0;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        .party-label {
+            width: 80px;
+            font-weight: bold;
+        }
+
+        .items {
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .items th,
+        .items td {
+            padding: 4px;
+            border: 1px solid #000;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        .items th {
+            font-size: 9px;
+            text-align: center;
+        }
+
+        .items thead {
+            display: table-header-group;
+        }
+
+        .items tr {
+            page-break-inside: avoid;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .number {
+            text-align: right;
+        }
+
+        .totals {
+            width: 55%;
+            margin: 10px 0 12px auto;
+            page-break-inside: avoid;
+        }
+
+        .totals td {
+            padding: 3px 0 3px 8px;
+        }
+
+        .totals .main {
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .summary {
+            padding-top: 8px;
+            border-top: 1px solid #000;
+            page-break-inside: avoid;
+        }
+
+        .words {
+            margin-top: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="warning">
+        <strong>Внимание!</strong>
+
+        <?php if (!empty($data['valid_until'])) : ?>
+            Счет действителен до
+            <?php echo esc_html($data['valid_until']); ?>.
+        <?php else : ?>
+            Счет действителен в течение
+            <?php echo esc_html($seller['valid_days']); ?>
+            банковских дней.
+        <?php endif; ?>
+
+        Оплата данного счета означает согласие с условиями
+        поставки товара. Уведомление об оплате обязательно,
+        в противном случае не гарантируется наличие товара
+        на складе. Товар отпускается по факту прихода денег
+        на р/с Поставщика, DDP или самовывоз, при наличии
+        доверенности и документов, удостоверяющих личность.
+    </div>
+
+    <div class="payment-title">
+        Образец заполнения платежного поручения
+    </div>
+
+    <table class="bank">
+        <colgroup>
+            <col style="width: 49%;">
+            <col style="width: 14%;">
+            <col style="width: 28%;">
+            <col style="width: 9%;">
+        </colgroup>
+
+        <tr>
+            <td rowspan="2">
+                <strong>
+                    <?php echo esc_html($seller['bank']); ?>
+                </strong>
+
+                <div class="caption">Банк получателя</div>
+            </td>
+
+            <td>
+                БИК
+                <br>
+                <strong>
+                    <?php echo esc_html($seller['bic']); ?>
+                </strong>
+            </td>
+
+            <td colspan="2">
+                Сч. №
+                <br>
+                <?php echo esc_html($seller['iban']); ?>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Код наз. пл.</td>
+
+            <td colspan="2">
+                <?php echo esc_html($seller['knp']); ?>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="3">
+                ИИН/БИН
+                <?php echo esc_html($seller['bin']); ?>
+
+                <br>
+
+                <strong>
+                    <?php echo esc_html($seller['seller_name']); ?>
+                </strong>
+
+                <div class="caption">Получатель</div>
+            </td>
+
+            <td>
+                КБе
+                <br>
+                <?php echo esc_html($seller['kbe']); ?>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="4">
+                <?php echo esc_html($purpose); ?>
+
+                <div class="caption">
+                    Назначение платежа
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <h1>
+        Счет на оплату №
+        <?php echo esc_html($invoice->invoice_number); ?>
+        от
+        <?php echo esc_html($invoice_date); ?>
+    </h1>
+
+    <table class="parties">
+        <tr>
+            <td class="party-label">Поставщик:</td>
+
+            <td>
+                <?php echo esc_html($seller['seller_name']); ?>,
+                БИН / ИИН
+                <?php echo esc_html($seller['bin']); ?>,
+                <?php echo esc_html($seller['address']); ?>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="party-label">Покупатель:</td>
+
+            <td>
+                <?php echo esc_html($data['buyer_name']); ?>,
+                БИН / ИИН
+                <?php echo esc_html($data['buyer_bin']); ?>,
+                <?php echo esc_html($data['buyer_address']); ?>
+
+                <?php if (!empty($data['buyer_phone'])) : ?>
+                    , тел.:
+                    <?php echo esc_html($data['buyer_phone']); ?>
+                <?php endif; ?>
+            </td>
+        </tr>
+
+        <?php if (!empty($data['contract'])) : ?>
+            <tr>
+                <td class="party-label">Основание:</td>
+
+                <td>
+                    <?php echo esc_html($data['contract']); ?>
+                </td>
+            </tr>
+        <?php endif; ?>
+    </table>
+
+    <table class="items">
+        <colgroup>
+            <col style="width: 4%;">
+            <col style="width: 32%;">
+            <col style="width: 8%;">
+            <col style="width: 6%;">
+            <col style="width: 13%;">
+            <col style="width: 10%;">
+            <col style="width: 13%;">
+            <col style="width: 14%;">
+        </colgroup>
+
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Товары (работы, услуги)</th>
+                <th colspan="2">Количество</th>
+                <th>Цена</th>
+                <th>Ставка НДС</th>
+                <th>Сумма НДС</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <?php foreach ($data['rows'] as $index => $row) : ?>
+                <tr>
+                    <td class="center">
+                        <?php echo esc_html($index + 1); ?>
+                    </td>
+
+                    <td>
+                        <?php echo esc_html($row['name']); ?>
+                    </td>
+
+                    <td class="number">
+                        <?php echo esc_html(
+                            $quantity($row['quantity'])
+                        ); ?>
+                    </td>
+
+                    <td class="center">
+                        <?php echo esc_html($row['unit']); ?>
+                    </td>
+
+                    <td class="number">
+                        <?php echo esc_html(
+                            $money($row['unit_price'])
+                        ); ?>
+                    </td>
+
+                    <td class="center">
+                        <?php echo esc_html($row['vat_rate']); ?>
+                    </td>
+
+                    <td class="number">
+                        <?php echo esc_html($money($row['vat'])); ?>
+                    </td>
+
+                    <td class="number">
+                        <?php echo esc_html($money($row['total'])); ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <table class="totals">
+        <tr>
+            <td>Итого:</td>
+
+            <td class="number">
+                <?php echo esc_html($money($data['total'])); ?>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <?php echo esc_html($data['vat_label']); ?>
+            </td>
+
+            <td class="number">
+                <?php echo esc_html($money($data['vat'])); ?>
+            </td>
+        </tr>
+
+        <tr class="main">
+            <td>
+                <?php echo !empty($data['has_tax'])
+                    ? 'Итого с НДС:'
+                    : 'Итого к оплате:'; ?>
+            </td>
+
+            <td class="number">
+                <?php echo esc_html($money($data['total'])); ?>
+            </td>
+        </tr>
+    </table>
+
+    <div class="summary">
+        Всего наименований
+        <?php echo esc_html(count($data['rows'])); ?>,
+        на сумму
+        <?php echo esc_html($money($data['total'])); ?>
+        KZT
+
+        <div class="words">
+            <?php echo esc_html($words); ?>
+        </div>
+    </div>
+</body>
+</html>
+        <?php
+
+        return (string) ob_get_clean();
+    }
+
+    /*
+     * Скачивание и хранение
+     */
+
+    private function download_invoice(WC_Order $order): void
+    {
+        $invoice = $this->get_invoice_by_order(
+            $order->get_id()
+        );
+
+        if (
+            !$invoice
+            || !$invoice->file_path
+            || !is_file($invoice->file_path)
+            || !is_readable($invoice->file_path)
+        ) {
+            wp_die(
+                'PDF-счёт не найден.',
+                'Документ не найден',
+                ['response' => 404]
+            );
+        }
+
+        $storage = realpath(self::storage_directory());
+        $file = realpath($invoice->file_path);
+
+        if (
+            !$storage
+            || !$file
+            || 0 !== strpos(
+                $file,
+                rtrim($storage, '/\\') . DIRECTORY_SEPARATOR
+            )
+        ) {
+            wp_die(
+                'Некорректный путь к документу.',
+                'Ошибка безопасности',
+                ['response' => 403]
+            );
+        }
+
+        if (headers_sent()) {
+            wp_die(
+                'Не удалось отправить PDF: вывод страницы уже начат.',
+                'Ошибка',
+                ['response' => 500]
+            );
+        }
+
+        nocache_headers();
+
+        header('Content-Type: application/pdf');
+        header(
+            'Content-Disposition: attachment; filename="'
+            . sanitize_file_name($invoice->invoice_number)
+            . '.pdf"'
+        );
+        header('Content-Length: ' . filesize($file));
+        header('X-Content-Type-Options: nosniff');
+
+        readfile($file);
+        exit;
+    }
+
+    private static function storage_directory(): string
+    {
+        /*
+         * При необходимости задайте закрытый каталог:
+         *
+         * define(
+         *     'CC_B2B_INVOICES_STORAGE_DIR',
+         *     '/absolute/private/path/invoices'
+         * );
+         *
+         * При смене каталога ранее созданные файлы
+         * потребуют отдельного переноса и обновления путей.
+         */
+        if (
+            defined('CC_B2B_INVOICES_STORAGE_DIR')
+            && is_string(CC_B2B_INVOICES_STORAGE_DIR)
+            && '' !== CC_B2B_INVOICES_STORAGE_DIR
+        ) {
+            return untrailingslashit(
+                CC_B2B_INVOICES_STORAGE_DIR
+            );
+        }
+
+        $uploads = wp_upload_dir();
+
+        return trailingslashit($uploads['basedir'])
+            . 'cc-b2b-invoices';
+    }
+
+    private static function create_storage_directory(): void
+    {
+        $directory = self::storage_directory();
+
+        wp_mkdir_p($directory);
+
+        if (!is_dir($directory)) {
+            return;
+        }
+
+        if (!is_file($directory . '/index.php')) {
+            file_put_contents(
+                $directory . '/index.php',
+                "<?php\n// Silence is golden.\n"
+            );
+        }
+
+        /*
+         * Защита для Apache.
+         * Nginx должен запрещать прямой доступ
+         * отдельным правилом конфигурации.
+         */
+        if (!is_file($directory . '/.htaccess')) {
+            file_put_contents(
+                $directory . '/.htaccess',
+                "<IfModule mod_authz_core.c>\n"
+                . "Require all denied\n"
+                . "</IfModule>\n"
+                . "<IfModule !mod_authz_core.c>\n"
+                . "Deny from all\n"
+                . "</IfModule>\n"
+            );
+        }
+    }
+
+    private function invoice_file_path(
+        string $invoice_number,
+        int $year
+    ): string {
+        self::create_storage_directory();
+
+        $directory = trailingslashit(
+            self::storage_directory()
+        ) . $year;
+
+        if (
+            !wp_mkdir_p($directory)
+            || !is_writable($directory)
+        ) {
+            throw new RuntimeException(
+                'Каталог счетов недоступен для записи.'
+            );
+        }
+
+        return trailingslashit($directory)
+            . sanitize_file_name(
+                $invoice_number
+                . '-'
+                . wp_generate_password(24, false, false)
+                . '.pdf'
+            );
+    }
+
+    private function get_invoice_by_order(int $order_id): ?object
+    {
+        global $wpdb;
+
+        $invoice = $wpdb->get_row(
+            $wpdb->prepare(
+                "SELECT *
+                 FROM {$this->table}
+                 WHERE order_id=%d
+                 LIMIT 1",
+                $order_id
+            )
+        );
+
+        return $invoice ?: null;
+    }
+
+    public function documents_page(): void
+    {
+        if (!is_user_logged_in()) {
+            echo '<p>Войдите в личный кабинет.</p>';
+            return;
+        }
+
+        global $wpdb;
+
+        $page = isset($_GET['cc_documents_page'])
+            && is_scalar($_GET['cc_documents_page'])
+                ? max(1, absint($_GET['cc_documents_page']))
+                : 1;
+
+        $per_page = 30;
+        $offset = ($page - 1) * $per_page;
+
+        $admin = current_user_can('manage_woocommerce')
+            || current_user_can('manage_options');
+
+        if ($admin) {
+            $total = (int) $wpdb->get_var(
+                "SELECT COUNT(*) FROM {$this->table}"
+            );
+
+            $documents = $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT *
+                     FROM {$this->table}
+                     ORDER BY created_at DESC, id DESC
+                     LIMIT %d OFFSET %d",
+                    $per_page,
+                    $offset
+                )
+            );
+        } else {
+            $user_id = get_current_user_id();
+
+            $total = (int) $wpdb->get_var(
+                $wpdb->prepare(
+                    "SELECT COUNT(*)
+                     FROM {$this->table}
+                     WHERE user_id=%d",
+                    $user_id
+                )
+            );
+
+            $documents = $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT *
+                     FROM {$this->table}
+                     WHERE user_id=%d
+                     ORDER BY created_at DESC, id DESC
+                     LIMIT %d OFFSET %d",
+                    $user_id,
+                    $per_page,
+                    $offset
+                )
+            );
+        }
+        ?>
+        <div class="cc-documents-page">
+            <header class="cc-documents-header">
+                <div>
+                    <span>Личный кабинет</span>
+                    <h1>Документы</h1>
+                    <p>Счета на оплату по вашим заказам.</p>
+                </div>
+            </header>
+
+            <?php if (!$documents) : ?>
+                <div class="cc-documents-empty">
+                    <strong>Документов пока нет</strong>
+
+                    <p>
+                        Откройте заказ и нажмите
+                        «Сформировать счёт на оплату».
+                    </p>
+
+                    <a href="<?php echo esc_url(
+                        wc_get_account_endpoint_url('orders')
+                    ); ?>">
+                        Перейти к заказам
+                    </a>
+                </div>
+            <?php else : ?>
+                <div class="cc-documents-table-wrap">
+                    <table class="cc-documents-table">
+                        <thead>
+                            <tr>
+                                <th>Документ</th>
+                                <th>Заказ</th>
+                                <th>Дата</th>
+                                <th>Сумма</th>
+                                <th>Статус</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <?php foreach ($documents as $document) : ?>
+                                <?php
+                                $order = wc_get_order(
+                                    (int) $document->order_id
+                                );
+
+                                if (
+                                    !$order instanceof WC_Order
+                                    || !$this->can_access_order($order)
+                                ) {
+                                    continue;
+                                }
+
+                                $status = $this->document_status($order);
+
+                                $date = new DateTimeImmutable(
+                                    $document->created_at,
+                                    wp_timezone()
+                                );
+                                ?>
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            <?php echo esc_html(
+                                                $document->invoice_number
+                                            ); ?>
+                                        </strong>
+                                        <span>Счёт на оплату</span>
+                                    </td>
+
+                                    <td>
+                                        <a href="<?php echo esc_url(
+                                            $order->get_view_order_url()
+                                        ); ?>">
+                                            №<?php echo esc_html(
+                                                $order->get_order_number()
+                                            ); ?>
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        <?php echo esc_html(
+                                            $date->format('d.m.Y')
+                                        ); ?>
+                                    </td>
+
+                                    <td>
+                                        <?php echo wp_kses_post(
+                                            wc_price(
+                                                (float) $document->total,
+                                                [
+                                                    'currency' =>
+                                                        $document->currency,
+                                                ]
+                                            )
+                                        ); ?>
+                                    </td>
+
+                                    <td>
+                                        <span class="cc-document-status cc-document-status--<?php echo esc_attr($status); ?>">
+                                            <?php echo esc_html(
+                                                $this->document_status_label(
+                                                    $status
+                                                )
+                                            ); ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a
+                                            class="cc-document-download"
+                                            href="<?php echo esc_url(
+                                                $this->action_url(
+                                                    'download',
+                                                    $order->get_id()
+                                                )
+                                            ); ?>"
+                                        >
+                                            Скачать PDF
+                                        </a>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+
+                <?php if ($total > $per_page) : ?>
+                    <nav class="woocommerce-pagination">
+                        <?php if ($page > 1) : ?>
+                            <a class="button" href="<?php echo esc_url(
+                                add_query_arg(
+                                    'cc_documents_page',
+                                    $page - 1,
+                                    wc_get_account_endpoint_url(
+                                        self::ENDPOINT
+                                    )
+                                )
+                            ); ?>">
+                                Назад
+                            </a>
+                        <?php endif; ?>
+
+                        <?php if ($page * $per_page < $total) : ?>
+                            <a class="button" href="<?php echo esc_url(
+                                add_query_arg(
+                                    'cc_documents_page',
+                                    $page + 1,
+                                    wc_get_account_endpoint_url(
+                                        self::ENDPOINT
+                                    )
+                                )
+                            ); ?>">
+                                Далее
+                            </a>
+                        <?php endif; ?>
+                    </nav>
+                <?php endif; ?>
+            <?php endif; ?>
+        </div>
+        <?php
+    }
+
+    private function document_status(WC_Order $order): string
+    {
+        if (
+            $order->has_status(
+                ['cancelled', 'refunded', 'failed']
+            )
+        ) {
+            return 'cancelled';
+        }
+
+        if ($order->is_paid()) {
+            return 'paid';
+        }
+
+        return 'created';
+    }
+
+    private function document_status_label(string $status): string
+    {
+        return [
+            'paid' => 'Оплачен',
+            'cancelled' => 'Аннулирован',
+            'created' => 'Сформирован',
+        ][$status] ?? 'Сформирован';
+    }
+
+    /*
+     * Реквизиты и настройки
+     */
+
+    private function settings(): array
+    {
+        $defaults = [
+            'seller_name' => 'ТОО "ЦСС КАБЕЛЬНЫЙ ЦЕНТР"',
+            'bin' => '261040006251',
+            'address' => 'Казахстан, Карагандинская область, '
+                . 'город Караганда, район имени Казыбек Би, '
+                . 'улица Молокова, строение 112',
+            'bank' => 'АО "Народный Банк Казахстана"',
+            'iban' => 'KZ24601A191033628771',
+            'bic' => 'HSBKKZKX',
+            'kbe' => '17',
+            'knp' => '',
+            'valid_days' => '3',
+
+            // Сохранение совместимости старых настроек.
+            'director' => '',
+            'accountant' => '',
+            'phone' => '',
+            'email' => '',
+            'vat_number' => '',
+        ];
+
+        $saved = get_option(self::OPTION, []);
+
+        return wp_parse_args(
+            is_array($saved) ? $saved : [],
+            $defaults
+        );
+    }
+
+    private function validate_seller(array $settings)
+    {
+        $names = [
+            'seller_name' => 'Наименование поставщика',
+            'bin' => 'БИН поставщика',
+            'address' => 'Юридический адрес',
+            'bank' => 'Банк',
+            'iban' => 'ИИК / IBAN',
+            'bic' => 'БИК',
+            'kbe' => 'КБе',
+            'knp' => 'КНП',
+        ];
+
+        foreach ($names as $key => $label) {
+            $value = trim(
+                (string) ($settings[$key] ?? '')
+            );
+
+            if (
+                '' === $value
+                || 'НЕ ЗАПОЛНЕНО' === $value
+            ) {
+                return new WP_Error(
+                    'seller_incomplete',
+                    'Заполните поле «' . $label . '».'
+                );
+            }
+        }
+
+        if (!preg_match('/^\d{12}$/', $settings['bin'])) {
+            return new WP_Error(
+                'invalid_seller_bin',
+                'БИН поставщика должен содержать 12 цифр.'
+            );
+        }
+
+        $iban = strtoupper(
+            preg_replace(
+                '/\s+/',
+                '',
+                (string) $settings['iban']
+            )
+        );
+
+        if (!preg_match('/^KZ\d{2}[A-Z0-9]{16}$/', $iban)) {
+            return new WP_Error(
+                'invalid_seller_iban',
+                'Проверьте ИИК / IBAN: ожидается казахстанский счёт из 20 символов.'
+            );
+        }
+
+        if (
+            !preg_match(
+                '/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/',
+                strtoupper(trim($settings['bic']))
+            )
+        ) {
+            return new WP_Error(
+                'invalid_seller_bic',
+                'Проверьте БИК банка.'
+            );
+        }
+
+        if (!preg_match('/^\d{2}$/', $settings['kbe'])) {
+            return new WP_Error(
+                'invalid_seller_kbe',
+                'КБе должен содержать 2 цифры.'
+            );
+        }
+
+        if (!preg_match('/^\d{3}$/', $settings['knp'])) {
+            return new WP_Error(
+                'invalid_seller_knp',
+                'КНП должен содержать 3 цифры.'
+            );
+        }
+
+        $days = (string) ($settings['valid_days'] ?? '');
+
+        if (
+            !ctype_digit($days)
+            || (int) $days < 1
+            || (int) $days > 365
+        ) {
+            return new WP_Error(
+                'invalid_valid_days',
+                'Укажите срок действия от 1 до 365 банковских дней.'
+            );
+        }
+
+        return true;
+    }
+
+    public function register_settings_page(): void
+    {
+        add_submenu_page(
+            'woocommerce',
+            'Настройки счетов',
+            'Счета на оплату',
+            'manage_woocommerce',
+            'cc-b2b-invoices',
+            [$this, 'settings_page']
+        );
+    }
+
+    public function settings_page(): void
+    {
+        if (!current_user_can('manage_woocommerce')) {
+            return;
+        }
+
+        $settings = $this->settings();
+
+        $fields = [
+            'seller_name' => 'Полное наименование поставщика',
+            'bin' => 'БИН поставщика',
+            'address' => 'Юридический адрес',
+            'bank' => 'Банк',
+            'iban' => 'ИИК / IBAN',
+            'bic' => 'БИК',
+            'kbe' => 'КБе',
+            'knp' => 'КНП',
+            'valid_days' => 'Срок действия, банковских дней',
+        ];
+        ?>
+        <div class="wrap">
+            <h1>Настройки счетов на оплату</h1>
+
+            <?php if (isset($_GET['updated'])) : ?>
+                <div class="notice notice-success is-dismissible">
+                    <p>Реквизиты сохранены.</p>
+                </div>
+            <?php endif; ?>
+
+            <p>
+                Реквизиты используются для новых счетов.
+                Ранее созданные PDF автоматически не изменяются.
+            </p>
+
+            <p>
+                Проверьте данные юридического лица и банковские
+                реквизиты перед отправкой первого рабочего счёта.
+            </p>
+
+            <form
+                action="<?php echo esc_url(
+                    admin_url('admin-post.php')
+                ); ?>"
+                method="post"
+            >
+                <input
+                    type="hidden"
+                    name="action"
+                    value="cc_save_invoice_settings"
+                >
+
+                <?php wp_nonce_field('cc_save_invoice_settings'); ?>
+
+                <table class="form-table">
+                    <?php foreach ($fields as $key => $label) : ?>
+                        <tr>
+                            <th>
+                                <label for="cc-invoice-<?php echo esc_attr($key); ?>">
+                                    <?php echo esc_html($label); ?>
+                                </label>
+                            </th>
+
+                            <td>
+                                <?php if ('address' === $key) : ?>
+                                    <textarea
+                                        class="large-text"
+                                        id="cc-invoice-<?php echo esc_attr($key); ?>"
+                                        name="settings[<?php echo esc_attr($key); ?>]"
+                                        rows="3"
+                                        required
+                                    ><?php echo esc_textarea(
+                                        $settings[$key]
+                                    ); ?></textarea>
+                                <?php else : ?>
+                                    <input
+                                        class="regular-text"
+                                        id="cc-invoice-<?php echo esc_attr($key); ?>"
+                                        type="<?php echo 'valid_days' === $key
+                                            ? 'number'
+                                            : 'text'; ?>"
+                                        name="settings[<?php echo esc_attr($key); ?>]"
+                                        value="<?php echo esc_attr(
+                                            $settings[$key]
+                                        ); ?>"
+                                        <?php if ('valid_days' === $key) : ?>
+                                            min="1"
+                                            max="365"
+                                            step="1"
+                                        <?php endif; ?>
+                                        required
+                                    >
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </table>
+
+                <?php submit_button('Сохранить реквизиты'); ?>
+            </form>
+
+            <hr>
+
+            <p>
+                Если конечная дата счёта задана в метаполе заказа
+                <code>_cc_invoice_valid_until</code>
+                в формате <code>YYYY-MM-DD</code>,
+                PDF показывает «Счет действителен до …».
+                Иначе печатается срок в банковских днях.
+            </p>
+
+            <p>
+                Основание или договор можно передать в метаполе
+                заказа <code>_cc_invoice_contract</code>.
+                При отсутствии поле не печатается.
+            </p>
+        </div>
+        <?php
+    }
+
+    public function save_settings(): void
+    {
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die('Недостаточно прав.');
+        }
+
+        check_admin_referer('cc_save_invoice_settings');
+
+        $raw = isset($_POST['settings'])
+            && is_array($_POST['settings'])
+                ? wp_unslash($_POST['settings'])
+                : [];
+
+        $settings = $this->settings();
+
+        $allowed = [
+            'seller_name',
+            'bin',
+            'address',
+            'bank',
+            'iban',
+            'bic',
+            'kbe',
+            'knp',
+            'valid_days',
+        ];
+
+        foreach ($allowed as $key) {
+            $value = isset($raw[$key]) && is_string($raw[$key])
+                ? $raw[$key]
+                : '';
+
+            $settings[$key] = trim(
+                'address' === $key
+                    ? sanitize_textarea_field($value)
+                    : sanitize_text_field($value)
+            );
+        }
+
+        $settings['iban'] = strtoupper(
+            preg_replace('/\s+/', '', $settings['iban'])
+        );
+
+        $settings['bic'] = strtoupper($settings['bic']);
+
+        $validation = $this->validate_seller($settings);
+
+        if (is_wp_error($validation)) {
+            wp_die(
+                esc_html($validation->get_error_message()),
+                'Проверьте реквизиты',
+                ['back_link' => true, 'response' => 400]
+            );
+        }
+
+        update_option(
+            self::OPTION,
+            $settings,
+            false
+        );
+
+        wp_safe_redirect(
+            add_query_arg(
+                [
+                    'page' => 'cc-b2b-invoices',
+                    'updated' => '1',
+                ],
+                admin_url('admin.php')
+            )
+        );
+        exit;
+    }
+
+    /*
+     * Сумма прописью
+     */
+
+    private function amount_in_words(float $amount): string
+    {
+        if ($amount < 0 || $amount >= 1000000000000000) {
+            throw new RuntimeException(
+                'Сумма выходит за поддерживаемый диапазон.'
+            );
+        }
+
+        $amount = round($amount, 2);
+        $integer = (int) floor($amount);
+        $coins = (int) round(($amount - $integer) * 100);
+
+        if ($coins >= 100) {
+            $integer++;
+            $coins = 0;
+        }
+
+        return $this->integer_in_words($integer)
+            . ' теңге '
+            . str_pad((string) $coins, 2, '0', STR_PAD_LEFT)
+            . ' тиын';
+    }
+
+    private function integer_in_words(int $number): string
+    {
+        if (0 === $number) {
+            return 'ноль';
+        }
+
+        $male = [
+            '', 'один', 'два', 'три', 'четыре',
+            'пять', 'шесть', 'семь', 'восемь', 'девять',
+        ];
+
+        $female = [
+            '', 'одна', 'две', 'три', 'четыре',
+            'пять', 'шесть', 'семь', 'восемь', 'девять',
+        ];
+
+        $teens = [
+            10 => 'десять',
+            11 => 'одиннадцать',
+            12 => 'двенадцать',
+            13 => 'тринадцать',
+            14 => 'четырнадцать',
+            15 => 'пятнадцать',
+            16 => 'шестнадцать',
+            17 => 'семнадцать',
+            18 => 'восемнадцать',
+            19 => 'девятнадцать',
+        ];
+
+        $tens = [
+            2 => 'двадцать',
+            3 => 'тридцать',
+            4 => 'сорок',
+            5 => 'пятьдесят',
+            6 => 'шестьдесят',
+            7 => 'семьдесят',
+            8 => 'восемьдесят',
+            9 => 'девяносто',
+        ];
+
+        $hundreds = [
+            1 => 'сто',
+            2 => 'двести',
+            3 => 'триста',
+            4 => 'четыреста',
+            5 => 'пятьсот',
+            6 => 'шестьсот',
+            7 => 'семьсот',
+            8 => 'восемьсот',
+            9 => 'девятьсот',
+        ];
+
+        $groups = [
+            ['', '', '', false],
+            ['тысяча', 'тысячи', 'тысяч', true],
+            ['миллион', 'миллиона', 'миллионов', false],
+            ['миллиард', 'миллиарда', 'миллиардов', false],
+            ['триллион', 'триллиона', 'триллионов', false],
+        ];
+
+        $result = [];
+        $index = 0;
+
+        while ($number > 0) {
+            $part = $number % 1000;
+
+            if ($part > 0) {
+                $words = [];
+
+                $hundred = intdiv($part, 100);
+
+                if ($hundred) {
+                    $words[] = $hundreds[$hundred];
+                }
+
+                $remainder = $part % 100;
+
+                if ($remainder >= 10 && $remainder <= 19) {
+                    $words[] = $teens[$remainder];
+                } else {
+                    $ten = intdiv($remainder, 10);
+                    $one = $remainder % 10;
+
+                    if ($ten) {
+                        $words[] = $tens[$ten];
+                    }
+
+                    if ($one) {
+                        $ones = $groups[$index][3]
+                            ? $female
+                            : $male;
+
+                        $words[] = $ones[$one];
+                    }
+                }
+
+                if ($index > 0) {
+                    $words[] = $this->plural_form(
+                        $part,
+                        $groups[$index][0],
+                        $groups[$index][1],
+                        $groups[$index][2]
+                    );
+                }
+
+                array_unshift(
+                    $result,
+                    implode(' ', $words)
+                );
+            }
+
+            $number = intdiv($number, 1000);
+            $index++;
+        }
+
+        return implode(' ', $result);
+    }
+
+    private function plural_form(
+        int $number,
+        string $one,
+        string $few,
+        string $many
+    ): string {
+        $number = abs($number) % 100;
+        $last = $number % 10;
+
+        if ($number >= 11 && $number <= 19) {
+            return $many;
+        }
+
+        if (1 === $last) {
+            return $one;
+        }
+
+        if ($last >= 2 && $last <= 4) {
+            return $few;
+        }
+
+        return $many;
+    }
+}
+
+register_activation_hook(
+    __FILE__,
+    ['CC_B2B_Invoices', 'activate']
+);
+
+register_deactivation_hook(
+    __FILE__,
+    ['CC_B2B_Invoices', 'deactivate']
+);
+
+add_action(
+    'plugins_loaded',
+    ['CC_B2B_Invoices', 'instance'],
+    20
+);

@@ -1,0 +1,329 @@
+.wa-otp-settings .wa-otp-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 20px;
+	margin: 20px 0;
+	max-width: 720px;
+}
+.wa-otp-settings .wa-otp-card h2 {
+	margin-top: 0;
+}
+.wa-otp-settings .wa-otp-usage-table td {
+	padding: 4px 12px 4px 0;
+}
+.wa-otp-settings .wa-otp-error {
+	color: #b32d2e;
+}
+.wa-otp-settings .wa-otp-signup-card {
+	border-color: #25D366;
+	background: #f3fbfa;
+}
+
+/* Free-plan upsell: own brand number on Introduction ($5). */
+.wa-otp-settings .wa-otp-brand-banner {
+	display: flex;
+	gap: 24px;
+	align-items: center;
+	border-color: #25D366;
+	background: linear-gradient(135deg, #f3fbfa 0%, #fff 70%);
+}
+.wa-otp-settings .wa-otp-brand-copy {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.wa-otp-settings .wa-otp-brand-tag {
+	display: inline-block;
+	margin-bottom: 8px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: #d7f5e3;
+	color: #0b6b3a;
+	font-size: 12px;
+	font-weight: 600;
+}
+.wa-otp-settings .wa-otp-brand-banner h2 {
+	margin: 0 0 6px;
+}
+.wa-otp-settings .wa-otp-brand-banner ul {
+	margin: 10px 0 14px;
+	padding-left: 0;
+	list-style: none;
+}
+.wa-otp-settings .wa-otp-brand-banner li {
+	position: relative;
+	padding-left: 22px;
+	margin-bottom: 4px;
+}
+.wa-otp-settings .wa-otp-brand-banner li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	color: #1da851;
+	font-weight: 700;
+}
+.wa-otp-settings .wa-otp-brand-actions {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	margin-bottom: 0;
+}
+.wa-otp-settings .wa-otp-brand-preview {
+	flex: 0 0 200px;
+	padding: 12px;
+	border-radius: 10px;
+	background: #efeae2;
+	text-align: center;
+}
+.wa-otp-settings .wa-otp-chat {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	padding: 8px;
+	border-radius: 8px;
+	background: #fff;
+	text-align: left;
+}
+.wa-otp-settings .wa-otp-chat.is-shared {
+	opacity: 0.55;
+}
+.wa-otp-settings .wa-otp-chat.is-own {
+	box-shadow: 0 0 0 2px #25D366;
+}
+.wa-otp-settings .wa-otp-chat-avatar {
+	flex: 0 0 30px;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: #8696a0;
+	color: #fff;
+	font-weight: 700;
+	line-height: 30px;
+	text-align: center;
+}
+.wa-otp-settings .wa-otp-chat.is-own .wa-otp-chat-avatar {
+	background: #128c7e;
+}
+.wa-otp-settings .wa-otp-chat-name {
+	overflow: hidden;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.wa-otp-settings .wa-otp-chat-name small {
+	display: block;
+	color: #667781;
+	font-weight: 400;
+}
+.wa-otp-settings .wa-otp-chat-arrow {
+	display: block;
+	margin: 4px 0;
+	color: #667781;
+}
+.wa-otp-settings .wa-otp-chat-bubble {
+	margin-top: 8px;
+	padding: 6px 8px;
+	border-radius: 0 8px 8px 8px;
+	background: #fff;
+	font-size: 12px;
+	text-align: left;
+}
+@media (max-width: 782px) {
+	.wa-otp-settings .wa-otp-brand-banner {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.wa-otp-settings .wa-otp-brand-preview {
+		flex-basis: auto;
+	}
+}
+
+/* Account card: plan, usage meter, sender, dashboard link. */
+.wa-otp-settings .wa-otp-account-head {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 14px;
+}
+.wa-otp-settings .wa-otp-account-head h2 {
+	margin: 0;
+}
+.wa-otp-settings .wa-otp-account-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+}
+.wa-otp-settings .wa-otp-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 14px;
+	border: 1px solid #ececec;
+	border-radius: 6px;
+	background: #f9fafb;
+}
+.wa-otp-settings .wa-otp-stat-label {
+	color: #646970;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+.wa-otp-settings .wa-otp-stat-value {
+	font-size: 15px;
+}
+.wa-otp-settings .wa-otp-stat .button-link {
+	align-self: flex-start;
+}
+.wa-otp-settings .wa-otp-meter {
+	display: block;
+	height: 6px;
+	border-radius: 999px;
+	background: #e2e4e7;
+	overflow: hidden;
+}
+.wa-otp-settings .wa-otp-meter span {
+	display: block;
+	height: 100%;
+	background: #25D366;
+}
+.wa-otp-settings .wa-otp-meter.is-high span {
+	background: #d63638;
+}
+.wa-otp-settings .wa-otp-account-card > .description,
+.wa-otp-settings .wa-otp-account-card > .wa-otp-error {
+	margin: 12px 0 0;
+}
+
+/* Limited paid plans: upsell to unlimited Starter. */
+.wa-otp-settings .wa-otp-unlimited-banner {
+	border-color: #2271b1;
+	background: linear-gradient(135deg, #f0f6fc 0%, #fff 70%);
+}
+.wa-otp-settings .wa-otp-unlimited-banner .wa-otp-brand-tag {
+	background: #dbe9f7;
+	color: #135e96;
+}
+.wa-otp-settings .wa-otp-unlimited-figure {
+	flex: 0 0 160px;
+	padding: 16px 12px;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 0 0 1px #dbe9f7;
+	text-align: center;
+}
+.wa-otp-settings .wa-otp-unlimited-from {
+	display: block;
+	color: #8c8f94;
+	font-size: 20px;
+	text-decoration: line-through;
+}
+.wa-otp-settings .wa-otp-unlimited-to {
+	display: block;
+	color: #135e96;
+	font-size: 44px;
+	font-weight: 700;
+	line-height: 1;
+}
+.wa-otp-settings .wa-otp-unlimited-figure small {
+	display: block;
+	margin-top: 4px;
+	color: #646970;
+}
+
+/* Settings grouped into cards. */
+.wa-otp-settings .wa-otp-section-intro {
+	margin: -4px 0 4px;
+	color: #646970;
+}
+@media (max-width: 782px) {
+	.wa-otp-settings .wa-otp-account-grid {
+		grid-template-columns: 1fr;
+	}
+	.wa-otp-settings .wa-otp-account-head {
+		flex-wrap: wrap;
+	}
+	.wa-otp-settings .wa-otp-unlimited-figure {
+		flex-basis: auto;
+	}
+}
+
+/* Integrations page. */
+.wa-otp-integrations .wa-otp-integrations-group {
+	margin: 28px 0 4px;
+}
+.wa-otp-integrations .wa-otp-integrations-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 14px;
+	align-items: start;
+	max-width: 1100px;
+	margin-top: 12px;
+}
+.wa-otp-integrations .wa-otp-integration {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+}
+.wa-otp-integrations .wa-otp-integration-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+}
+.wa-otp-integrations .wa-otp-integration-head strong {
+	font-size: 14px;
+}
+.wa-otp-integrations .wa-otp-integration-adds {
+	color: #646970;
+	font-size: 12px;
+}
+.wa-otp-settings .wa-otp-badge {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.wa-otp-settings .wa-otp-badge.is-active {
+	background: #d7f5e3;
+	color: #0b6b3a;
+}
+.wa-otp-settings .wa-otp-badge.is-builtin {
+	background: #dbe9f7;
+	color: #135e96;
+}
+.wa-otp-integrations details {
+	margin-top: 6px;
+}
+.wa-otp-integrations details summary {
+	list-style: none;
+}
+.wa-otp-integrations details summary::-webkit-details-marker {
+	display: none;
+}
+.wa-otp-integrations details[open] summary {
+	margin-bottom: 4px;
+}
+.wa-otp-integrations details ol {
+	margin: 8px 0 0 18px;
+}
+.wa-otp-integrations details li {
+	margin-bottom: 6px;
+}
+.wa-otp-integrations .wa-otp-card {
+	max-width: 1100px;
+	margin-top: 28px;
+}
+.wa-otp-settings .wa-otp-brand-note {
+	margin: 10px 0 0;
+	color: #646970;
+	font-size: 12px;
+}

@@ -1,0 +1,86 @@
+.wa-otp-minimal {
+	max-width: 320px;
+	margin: 14px 0;
+}
+.wa-otp-minimal__title {
+	font-size: 14px;
+	font-weight: 600;
+	margin: 0 0 8px;
+}
+.wa-otp-minimal__body {
+	margin-top: 8px;
+}
+.wa-otp-minimal__input {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 8px 10px;
+	margin-bottom: 8px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 14px;
+}
+.wa-otp-minimal .wa-otp-phone-row {
+	display: flex;
+	gap: 6px;
+}
+.wa-otp-minimal__country-select {
+	width: auto;
+	flex: 0 0 100px;
+	min-width: 0;
+}
+.wa-otp-phone-row .wa-otp-minimal__input.wa-otp-phone {
+	flex: 1;
+	min-width: 0;
+}
+/* No background/color here on purpose — the button/button-primary core
+   classes in the template let the active theme's own button styling
+   (or wp-admin's on the login screen) apply untouched. Only layout lives
+   here. */
+.wa-otp-minimal__btn {
+	padding: 8px 14px;
+	border-radius: 4px;
+	font-size: 13px;
+	cursor: pointer;
+}
+.wa-otp-minimal__btn:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+.wa-otp-minimal__resend {
+	display: inline-block;
+	margin-top: 6px;
+	font-size: 12px;
+}
+.wa-otp-status {
+	font-size: 12px;
+	margin: 8px 0 0;
+	color: #16a34a;
+	min-height: 14px;
+}
+.wa-otp-status--error {
+	color: #dc2626;
+}
+.wa-otp-native-toggle-btn {
+	display: block;
+	margin-top: 10px;
+	background: none;
+	border: none;
+	padding: 0;
+	font-size: 12px;
+	text-decoration: underline;
+	cursor: pointer;
+	color: inherit;
+	opacity: 0.75;
+}
+.wa-otp-native-toggle-btn:hover {
+	opacity: 1;
+}
+.wa-otp-logged-in-notice {
+	max-width: 360px;
+	margin: 16px 0;
+	padding: 12px 14px;
+	border-radius: 8px;
+	background: rgba(127, 127, 127, 0.08);
+	font-size: 13px;
+}

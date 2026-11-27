@@ -1,0 +1,121 @@
+.wa-otp-card-style {
+	max-width: 360px;
+	margin: 16px 0;
+	border-radius: 14px;
+	overflow: hidden;
+	border: 1px solid rgba(127, 127, 127, 0.2);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.wa-otp-card-style__header {
+	background: rgba(127, 127, 127, 0.06);
+	padding: 14px 16px;
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+.wa-otp-card-style__icon {
+	display: inline-flex;
+	opacity: 0.85;
+	margin-top: 2px;
+}
+.wa-otp-card-style__title {
+	display: block;
+	font-weight: 700;
+	font-size: 15px;
+}
+.wa-otp-card-style__desc {
+	margin: 2px 0 0;
+	font-size: 12px;
+	opacity: 0.75;
+}
+.wa-otp-card-style__body {
+	padding: 18px 16px;
+}
+.wa-otp-card-style__label {
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	opacity: 0.75;
+	margin-bottom: 6px;
+}
+.wa-otp-card-style__input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px 12px;
+	border-radius: 8px;
+	border: 1px solid rgba(127, 127, 127, 0.35);
+	font-size: 15px;
+	margin-bottom: 12px;
+}
+.wa-otp-card-style .wa-otp-phone-row {
+	display: flex;
+	gap: 8px;
+}
+.wa-otp-card-style__country-select {
+	width: auto;
+	flex: 0 0 118px;
+	min-width: 0;
+}
+.wa-otp-phone-row .wa-otp-card-style__input.wa-otp-phone {
+	flex: 1;
+	min-width: 0;
+}
+/* No background/color here on purpose — the button/button-primary core
+   classes in the template let the active theme's own button styling
+   (or wp-admin's on the login screen) apply untouched. Only layout lives
+   here. */
+.wa-otp-card-style__btn {
+	width: 100%;
+	padding: 11px;
+	border-radius: 8px;
+	font-size: 14px;
+}
+.wa-otp-card-style__btn:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+.wa-otp-card-style__resend {
+	display: block;
+	width: 100%;
+	background: none;
+	border: none;
+	text-decoration: underline;
+	font-size: 12px;
+	margin-top: 10px;
+	cursor: pointer;
+	text-align: center;
+	opacity: 0.8;
+}
+.wa-otp-status {
+	font-size: 13px;
+	margin: 10px 0 0;
+	color: #16a34a;
+	min-height: 16px;
+}
+.wa-otp-status--error {
+	color: #dc2626;
+}
+.wa-otp-native-toggle-btn {
+	display: block;
+	margin-top: 12px;
+	background: none;
+	border: none;
+	padding: 0;
+	font-size: 13px;
+	text-decoration: underline;
+	cursor: pointer;
+	color: inherit;
+	opacity: 0.75;
+}
+.wa-otp-native-toggle-btn:hover {
+	opacity: 1;
+}
+.wa-otp-logged-in-notice {
+	max-width: 360px;
+	margin: 16px 0;
+	padding: 12px 14px;
+	border-radius: 8px;
+	background: rgba(127, 127, 127, 0.08);
+	font-size: 13px;
+}

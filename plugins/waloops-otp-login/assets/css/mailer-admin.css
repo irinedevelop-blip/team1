@@ -1,0 +1,14 @@
+/* Email delivery picker (WA_OTP_Mailer::render_fields). */
+.wa-otp-mailer select, .wa-otp-mailer input[type="text"], .wa-otp-mailer input[type="email"], .wa-otp-mailer input[type="password"], .wa-otp-mailer input[type="number"] { width: 100%; max-width: 100%; box-sizing: border-box; }
+.wa-otp-mailer [data-mailer="method"] { max-width: 360px; }
+.wa-otp-mailer label { display: inline-block; margin-bottom: 4px; }
+.wa-otp-mailer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.wa-otp-mailer-grid-3 { grid-template-columns: 2fr 1fr 1fr; margin-top: 8px; }
+.wa-otp-mailer-server { margin: 12px 0 4px; }
+.wa-otp-mailer-server > summary { cursor: pointer; color: #646970; }
+.wa-otp-mailer-test input[type="email"] { width: auto; max-width: 280px; }
+.wa-otp-mailer-status { margin-left: 8px; }
+.wa-otp-mailer-status.is-ok { color: #008a20; }
+.wa-otp-mailer-status.is-error { color: #d63638; }
+@media (max-width: 782px) { .wa-otp-mailer-grid, .wa-otp-mailer-grid-3 { grid-template-columns: 1fr; } }
+.wa-otp-mailer [hidden] { display: none !important; }

@@ -1,0 +1,1349 @@
+# Translation of WALoops OTP Login in Indonesian
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WALoops OTP Login\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/waloops-otp-"
+"login\n"
+"POT-Creation-Date: 2026-10-11T05:38:32+00:00\n"
+"Language: id_ID\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: waloops-otp-login\n"
+
+#. Plugin Name of the plugin
+#: waloops-otp-login.php
+msgid "WALoops OTP Login"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: waloops-otp-login.php
+msgid "https://waloops.com/wordpress-otp-login"
+msgstr ""
+
+#. Description of the plugin
+#: waloops-otp-login.php
+msgid ""
+"Add \"Login / Register with WhatsApp OTP\" (or an emailed one-time code) to "
+"your WordPress login, registration and WooCommerce checkout screens, plus "
+"phone verification for Contact Form 7, WPForms, Gravity Forms, and "
+"Formidable Forms, and native Elementor/WPBakery widgets. 100 OTP messages "
+"free every month."
+msgstr ""
+"Tambahkan \"Masuk / Daftar dengan OTP WhatsApp\" (atau kode sekali pakai "
+"lewat email) ke layar login, pendaftaran, dan checkout WooCommerce di "
+"WordPress, plus verifikasi nomor telepon untuk Contact Form 7, WPForms, "
+"Gravity Forms, dan Formidable Forms, serta widget bawaan Elementor/WPBakery. "
+"100 pesan OTP gratis setiap bulan."
+
+#. Author of the plugin
+#: waloops-otp-login.php admin/views/settings-page.php:112
+msgid "WALoops"
+msgstr ""
+
+#. Author URI of the plugin
+#: waloops-otp-login.php
+msgid "https://waloops.com"
+msgstr ""
+
+#: admin/class-wa-otp-form-builder.php:26
+#: admin/class-wa-otp-form-builder.php:27 admin/views/form-builder-page.php:14
+msgid "Form Builder"
+msgstr "Pembuat Formulir"
+
+#: admin/class-wa-otp-form-builder.php:43 admin/class-wa-otp-settings.php:87
+msgid "You do not have permission to do this."
+msgstr "Anda tidak memiliki izin untuk melakukan ini."
+
+#: admin/class-wa-otp-settings.php:38 admin/views/settings-page.php:12
+#: includes/class-wa-otp-elementor.php:21
+#: includes/class-wa-otp-elementor.php:39 includes/class-wa-otp-wpbakery.php:16
+msgid "WhatsApp OTP Login"
+msgstr "Login OTP WhatsApp"
+
+#: admin/class-wa-otp-settings.php:39 admin/views/settings-page.php:138
+#: admin/views/settings-page.php:145
+msgid "WhatsApp OTP"
+msgstr "OTP WhatsApp"
+
+#: admin/class-wa-otp-settings.php:53
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: admin/class-wa-otp-settings.php:71
+msgid "Access Token and Phone Number ID are both required."
+msgstr "Access Token dan Phone Number ID wajib diisi."
+
+#: admin/class-wa-otp-settings.php:72
+msgid "Could not verify this number."
+msgstr "Nomor ini tidak dapat diverifikasi."
+
+#: admin/class-wa-otp-settings.php:73
+msgid "Could not reach the server. Try again."
+msgstr "Tidak dapat menghubungi server. Coba lagi."
+
+#: admin/class-wa-otp-settings.php:74
+msgid "Enter your email address."
+msgstr "Masukkan alamat email Anda."
+
+#: admin/class-wa-otp-settings.php:75 admin/class-wa-otp-settings.php:166
+#: includes/class-wa-otp-auth.php:118 includes/class-wa-otp-auth.php:321
+msgid "Enter a valid WhatsApp number with country code."
+msgstr "Masukkan nomor WhatsApp yang valid dengan kode negara."
+
+#: admin/class-wa-otp-settings.php:76
+msgid "Could not create your account."
+msgstr "Akun Anda tidak dapat dibuat."
+
+#: admin/class-wa-otp-settings.php:77
+msgid "Switched to shared number."
+msgstr "Beralih ke nomor bersama."
+
+#: admin/class-wa-otp-settings.php:78
+msgid "Could not switch."
+msgstr "Tidak dapat beralih."
+
+#: admin/class-wa-otp-settings.php:79
+msgid "Sent."
+msgstr "Terkirim."
+
+#: admin/class-wa-otp-settings.php:80
+msgid "The test failed."
+msgstr "Tes gagal."
+
+#: admin/class-wa-otp-settings.php:126 admin/class-wa-otp-settings.php:156
+#: includes/class-wa-otp-mailer.php:386
+msgid "Permission denied."
+msgstr "Izin ditolak."
+
+#: admin/class-wa-otp-settings.php:141
+msgid "Could not save this number."
+msgstr "Nomor ini tidak dapat disimpan."
+
+#: admin/class-wa-otp-settings.php:163 includes/class-wa-otp-auth.php:123
+#: includes/class-wa-otp-email-auth.php:61
+msgid "Enter a valid email address."
+msgstr "Masukkan alamat email yang valid."
+
+#: admin/class-wa-otp-settings.php:177
+msgid "Could not create your account. Please try again."
+msgstr "Akun Anda tidak dapat dibuat. Silakan coba lagi."
+
+#: admin/views/form-builder-page.php:17
+msgid "Form fields saved."
+msgstr "Kolom formulir disimpan."
+
+#: admin/views/form-builder-page.php:21
+msgid "Login Form"
+msgstr "Formulir Login"
+
+#: admin/views/form-builder-page.php:22 admin/views/form-builder-page.php:33
+msgid "Mobile Number (WhatsApp)"
+msgstr "Nomor HP (WhatsApp)"
+
+#: admin/views/form-builder-page.php:23
+msgid ""
+"The Login form only ever asks for a WhatsApp number — that's all OTP login "
+"needs, so this isn't configurable."
+msgstr ""
+"Formulir login hanya meminta nomor WhatsApp — hanya itu yang dibutuhkan "
+"login OTP, jadi ini tidak dapat diatur."
+
+#: admin/views/form-builder-page.php:30
+msgid "Register Form"
+msgstr "Formulir Pendaftaran"
+
+#: admin/views/form-builder-page.php:31
+msgid ""
+"Mobile Number and Full Name are always collected at registration. Tick any "
+"other fields you'd like to add."
+msgstr ""
+"Nomor HP dan Nama Lengkap selalu diminta saat pendaftaran. Centang kolom "
+"lain yang ingin Anda tambahkan."
+
+#: admin/views/form-builder-page.php:33 admin/views/form-builder-page.php:34
+msgid "always included"
+msgstr "selalu disertakan"
+
+#: admin/views/form-builder-page.php:34
+#: includes/class-wa-otp-form-fields.php:24
+msgid "Full Name"
+msgstr "Nama Lengkap"
+
+#: admin/views/form-builder-page.php:46
+msgid "Save Form Fields"
+msgstr "Simpan Kolom Formulir"
+
+#: admin/views/settings-page.php:15
+msgid "Settings saved."
+msgstr "Pengaturan disimpan."
+
+#: admin/views/settings-page.php:20
+msgid "Get your free API key"
+msgstr "Dapatkan API key gratis Anda"
+
+#: admin/views/settings-page.php:21
+msgid ""
+"100 WhatsApp OTP messages every month, free — sent from our shared WhatsApp "
+"number. No credit card required."
+msgstr ""
+"100 pesan OTP WhatsApp setiap bulan, gratis — dikirim dari nomor WhatsApp "
+"bersama kami. Tanpa kartu kredit."
+
+#: admin/views/settings-page.php:24
+msgid "Email"
+msgstr "Email"
+
+#: admin/views/settings-page.php:28
+msgid "Your WhatsApp number"
+msgstr "Nomor WhatsApp Anda"
+
+#: admin/views/settings-page.php:31 templates/otp-form-card.php:35
+#: templates/otp-form-modern.php:34
+msgid "Mobile number"
+msgstr "Nomor HP"
+
+#: admin/views/settings-page.php:37
+msgid ""
+"Message me on WhatsApp to help me set this up (optional). I can reply STOP "
+"at any time."
+msgstr ""
+"Kirimi saya pesan di WhatsApp untuk membantu pengaturan (opsional). Saya "
+"bisa membalas STOP kapan saja."
+
+#: admin/views/settings-page.php:42
+msgid "Get Free API Key"
+msgstr "Dapatkan API Key Gratis"
+
+#: admin/views/settings-page.php:46
+msgid ""
+"This also creates your WALoops account — we'll email you the password so you "
+"can log in later to upgrade your plan."
+msgstr ""
+"Ini juga membuat akun WALoops Anda — kami akan mengirimkan kata sandi lewat "
+"email agar Anda bisa masuk nanti untuk meningkatkan paket."
+
+#: admin/views/settings-page.php:47
+msgid "Already have an account?"
+msgstr "Sudah punya akun?"
+
+#: admin/views/settings-page.php:52
+msgid "Usage"
+msgstr "Penggunaan"
+
+#: admin/views/settings-page.php:58
+msgid "Plan"
+msgstr "Paket"
+
+#: admin/views/settings-page.php:62
+msgid "Sent this month"
+msgstr "Terkirim bulan ini"
+
+#. translators: %d: OTPs sent
+#: admin/views/settings-page.php:67
+#, php-format
+msgid "%d (unlimited plan)"
+msgstr "%d (paket tanpa batas)"
+
+#: admin/views/settings-page.php:72
+msgid "Sender number"
+msgstr "Nomor pengirim"
+
+#: admin/views/settings-page.php:73
+msgid "Your connected number"
+msgstr "Nomor Anda yang terhubung"
+
+#: admin/views/settings-page.php:73
+msgid "Shared WALoops number"
+msgstr "Nomor WALoops bersama"
+
+#: admin/views/settings-page.php:76
+msgid "Need more OTPs or your own number? View plans →"
+msgstr "Butuh lebih banyak OTP atau nomor sendiri? Lihat paket →"
+
+#: admin/views/settings-page.php:78
+msgid "Could not load usage."
+msgstr "Penggunaan tidak dapat dimuat."
+
+#: admin/views/settings-page.php:83
+msgid "Your Store"
+msgstr "Toko Anda"
+
+#: admin/views/settings-page.php:86
+msgid "Introduction plan · $5/month"
+msgstr "Paket Introduction · $5/bulan"
+
+#: admin/views/settings-page.php:87
+msgid "Send login codes from your own brand number"
+msgstr "Kirim kode login dari nomor merek Anda sendiri"
+
+#: admin/views/settings-page.php:88
+msgid ""
+"Right now your customers get codes from our shared WALoops number. Switch to "
+"your own WhatsApp Business number and they see your name and logo instead, "
+"so they trust the message and finish logging in."
+msgstr ""
+
+#: admin/views/settings-page.php:90
+msgid "Your business name and logo on every code"
+msgstr "Nama dan logo bisnis Anda di setiap kode"
+
+#: admin/views/settings-page.php:91
+msgid "Codes arrive in the same chat as your orders and support"
+msgstr "Kode masuk ke chat yang sama dengan pesanan dan layanan pelanggan Anda"
+
+#. translators: 1: OTPs sent this month, 2: Free plan monthly limit
+#: admin/views/settings-page.php:96
+#, php-format
+msgid "1,000 OTPs a month, 10× Free (you've used %1$d of %2$d this month)"
+msgstr "1.000 OTP per bulan, 10× paket Free (terpakai %1$d dari %2$d bulan ini)"
+
+#: admin/views/settings-page.php:102
+msgid "Not sure how to connect your number? Our team sets it up with you."
+msgstr "Belum tahu cara menghubungkan nomor Anda? Tim kami akan membantu menyiapkannya."
+
+#: admin/views/settings-page.php:105
+msgid "Upgrade for $5/month"
+msgstr "Upgrade seharga $5/bulan"
+
+#: admin/views/settings-page.php:106
+msgid "Compare plans"
+msgstr "Bandingkan paket"
+
+#: admin/views/settings-page.php:112
+msgid "Now"
+msgstr "Sekarang"
+
+#: admin/views/settings-page.php:117
+msgid "With Introduction"
+msgstr "Dengan Introduction"
+
+#: admin/views/settings-page.php:119
+msgid "123456 is your verification code."
+msgstr "123456 adalah kode verifikasi Anda."
+
+#: admin/views/settings-page.php:129
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#: admin/views/settings-page.php:132
+msgid "API Key"
+msgstr "API Key"
+
+#: admin/views/settings-page.php:136
+msgid "Login methods"
+msgstr "Metode login"
+
+#: admin/views/settings-page.php:139
+msgid "Needs an API key (above). Ignored until you add one."
+msgstr "Membutuhkan API key (di atas). Diabaikan sampai Anda menambahkannya."
+
+#: admin/views/settings-page.php:140
+msgid "Email code (OTP)"
+msgstr "Kode email (OTP)"
+
+#: admin/views/settings-page.php:141
+msgid ""
+"Emails a 6-digit code — no API key or WhatsApp needed. A new email address "
+"becomes a new account; an existing one is logged in. Choose how the email is "
+"sent under Email delivery below."
+msgstr ""
+"Mengirim kode 6 digit lewat email — tanpa API key atau WhatsApp. Alamat "
+"email baru menjadi akun baru; alamat yang sudah ada akan langsung masuk. "
+"Pilih cara pengiriman email di Pengiriman email di bawah."
+
+#: admin/views/settings-page.php:143
+msgid "Open on"
+msgstr "Buka di"
+
+#: admin/views/settings-page.php:146 waloops-otp-login.php:209
+msgid "Email code"
+msgstr "Kode email"
+
+#: admin/views/settings-page.php:149
+msgid ""
+"When both are on, visitors get tabs to switch between them; this is the tab "
+"shown first."
+msgstr ""
+"Jika keduanya aktif, pengunjung melihat tab untuk beralih di antara "
+"keduanya; ini adalah tab yang ditampilkan pertama."
+
+#: admin/views/settings-page.php:153
+msgid "Email delivery"
+msgstr "Pengiriman email"
+
+#: admin/views/settings-page.php:157
+msgid "Message style"
+msgstr "Gaya pesan"
+
+#: admin/views/settings-page.php:160
+msgid "Code + \"do not share\" security notice"
+msgstr "Kode + pemberitahuan keamanan \"jangan bagikan\""
+
+#: admin/views/settings-page.php:161
+msgid "Code only (coming soon)"
+msgstr "Hanya kode (segera hadir)"
+
+#: admin/views/settings-page.php:162
+msgid "Code + expiry notice (coming soon)"
+msgstr "Kode + pemberitahuan masa berlaku (segera hadir)"
+
+#: admin/views/settings-page.php:164
+msgid ""
+"WhatsApp only allows pre-approved wording for one-time-passcode messages. "
+"Only one is approved right now; more styles appear here automatically once "
+"additional ones are approved."
+msgstr ""
+"WhatsApp hanya mengizinkan teks yang sudah disetujui untuk pesan kode sekali "
+"pakai. Saat ini baru satu yang disetujui; gaya lain akan muncul di sini "
+"secara otomatis setelah disetujui."
+
+#: admin/views/settings-page.php:168
+msgid "Form style"
+msgstr "Gaya formulir"
+
+#: admin/views/settings-page.php:170
+msgid "Modern"
+msgstr "Modern"
+
+#: admin/views/settings-page.php:171
+msgid "Minimal"
+msgstr "Minimal"
+
+#: admin/views/settings-page.php:172
+msgid "Card"
+msgstr "Kartu"
+
+#: admin/views/settings-page.php:176
+msgid "Show on"
+msgstr "Tampilkan di"
+
+#: admin/views/settings-page.php:179
+msgid "WooCommerce My Account — Login"
+msgstr "WooCommerce Akun Saya — Login"
+
+#: admin/views/settings-page.php:180
+msgid "WooCommerce My Account — Register"
+msgstr "WooCommerce Akun Saya — Daftar"
+
+#: admin/views/settings-page.php:181
+msgid "WooCommerce checkout"
+msgstr "Checkout WooCommerce"
+
+#: admin/views/settings-page.php:183
+msgid "Login page"
+msgstr "Halaman login"
+
+#: admin/views/settings-page.php:184
+msgid "Registration page"
+msgstr "Halaman pendaftaran"
+
+#: admin/views/settings-page.php:186
+msgid "Or place it anywhere with the [wa_otp_login] shortcode."
+msgstr "Atau tempatkan di mana saja dengan shortcode [wa_otp_login]."
+
+#: admin/views/settings-page.php:191
+msgid "WordPress Login Page"
+msgstr "Halaman Login WordPress"
+
+#: admin/views/settings-page.php:193
+msgid "Login (wp-login.php)"
+msgstr "Login (wp-login.php)"
+
+#: admin/views/settings-page.php:194
+msgid "Registration (wp-login.php)"
+msgstr "Pendaftaran (wp-login.php)"
+
+#: admin/views/settings-page.php:195
+msgid ""
+"Off by default — wp-login.php is WordPress's own backend login, typically "
+"used by site staff and admins rather than customers. Turn these on only if "
+"you also want WhatsApp OTP there."
+msgstr ""
+"Nonaktif secara default — wp-login.php adalah login backend bawaan "
+"WordPress, yang biasanya dipakai staf dan admin situs, bukan pelanggan. "
+"Aktifkan hanya jika Anda juga ingin OTP WhatsApp di sana."
+
+#: admin/views/settings-page.php:201
+msgid "Abandoned Cart Reminder"
+msgstr "Pengingat Keranjang Ditinggalkan"
+
+#: admin/views/settings-page.php:203
+msgid ""
+"Send a WhatsApp reminder when a shopper enters a phone number at checkout "
+"and leaves without ordering"
+msgstr ""
+"Kirim pengingat WhatsApp saat pembeli memasukkan nomor telepon di checkout "
+"lalu pergi tanpa memesan"
+
+#: admin/views/settings-page.php:205
+msgid "Wait"
+msgstr "Tunggu"
+
+#: admin/views/settings-page.php:207
+msgid ""
+"minute(s) of inactivity before treating a cart as abandoned. Build the "
+"actual reminder message as a \"Checkout Abandoned\" Connection under "
+"Automation in your WALoops account — this only controls whether WordPress "
+"reports the cart to it."
+msgstr ""
+"menit tanpa aktivitas sebelum keranjang dianggap ditinggalkan. Buat pesan "
+"pengingatnya sebagai Connection \"Checkout Abandoned\" di bawah Automation "
+"di akun WALoops Anda — pengaturan ini hanya menentukan apakah WordPress "
+"melaporkan keranjang tersebut."
+
+#. translators: %s: the site's own wp-cron.php URL
+#: admin/views/settings-page.php:213
+#, php-format
+msgid ""
+"This timer relies on WordPress's own cron, which only runs when someone "
+"visits your site — on a low-traffic store, reminders can go out later than "
+"the wait time above. For reliable, on-time delivery, ask your host to add a "
+"real server cron job calling %s every minute or two (most hosts have a "
+"\"Cron Jobs\" section in their control panel)."
+msgstr ""
+"Timer ini bergantung pada cron bawaan WordPress, yang hanya berjalan saat "
+"ada yang mengunjungi situs Anda — di toko dengan sedikit pengunjung, "
+"pengingat bisa terkirim lebih lambat dari waktu tunggu di atas. Untuk "
+"pengiriman yang andal dan tepat waktu, minta penyedia hosting Anda "
+"menambahkan cron job server sungguhan yang memanggil %s setiap satu atau dua "
+"menit (sebagian besar hosting punya bagian \"Cron Jobs\" di panel "
+"kontrolnya)."
+
+#: admin/views/settings-page.php:222
+msgid "Username & password login"
+msgstr "Login dengan nama pengguna & kata sandi"
+
+#: admin/views/settings-page.php:224
+msgid "Let visitors switch back to the normal username & password fields"
+msgstr "Izinkan pengunjung kembali ke kolom nama pengguna & kata sandi biasa"
+
+#: admin/views/settings-page.php:225
+msgid ""
+"WhatsApp OTP shows as the primary way to log in or register; the site's own "
+"username/password fields are tucked behind a small link. Turn this off to "
+"make WhatsApp OTP the only way in."
+msgstr ""
+"OTP WhatsApp ditampilkan sebagai cara utama untuk masuk atau mendaftar; "
+"kolom nama pengguna/kata sandi situs disembunyikan di balik tautan kecil. "
+"Matikan ini agar OTP WhatsApp menjadi satu-satunya cara masuk."
+
+#: admin/views/settings-page.php:229
+msgid "Save Settings"
+msgstr "Simpan Pengaturan"
+
+#: admin/views/settings-page.php:233
+msgid "Your own WhatsApp number"
+msgstr "Nomor WhatsApp Anda sendiri"
+
+#: admin/views/settings-page.php:235
+msgid "Get an API key first."
+msgstr "Dapatkan API key terlebih dahulu."
+
+#: admin/views/settings-page.php:237
+msgid "The Free plan always sends from our shared WhatsApp number."
+msgstr "Paket Gratis selalu mengirim dari nomor WhatsApp bersama kami."
+
+#: admin/views/settings-page.php:237
+msgid "Upgrade to connect your own number →"
+msgstr "Tingkatkan paket untuk menghubungkan nomor Anda sendiri →"
+
+#: admin/views/settings-page.php:241
+msgid ""
+"Your plan requires your own WhatsApp Business number — enter your Meta Cloud "
+"API credentials below."
+msgstr ""
+"Paket Anda memerlukan nomor WhatsApp Business sendiri — masukkan kredensial "
+"Meta Cloud API Anda di bawah."
+
+#: admin/views/settings-page.php:242
+msgid ""
+"Optional on your plan: connect your own WhatsApp Business number, or keep "
+"using our shared number."
+msgstr ""
+"Opsional di paket Anda: hubungkan nomor WhatsApp Business Anda sendiri, atau "
+"tetap gunakan nomor bersama kami."
+
+#: admin/views/settings-page.php:246
+msgid "Access Token"
+msgstr "Access Token"
+
+#: admin/views/settings-page.php:250
+msgid "Phone Number ID"
+msgstr "Phone Number ID"
+
+#: admin/views/settings-page.php:254
+msgid "WABA ID (optional)"
+msgstr "WABA ID (opsional)"
+
+#: admin/views/settings-page.php:259
+msgid "Save & Verify"
+msgstr "Simpan & Verifikasi"
+
+#: admin/views/settings-page.php:261
+msgid "Use shared number instead"
+msgstr "Gunakan nomor bersama saja"
+
+#: includes/class-wa-otp-api-client.php:121
+msgid "The WhatsApp OTP service returned an unexpected response."
+msgstr "Layanan OTP WhatsApp memberikan respons yang tidak terduga."
+
+#: includes/class-wa-otp-auth.php:91
+msgid "Log in with a one-time code instead"
+msgstr "Masuk dengan kode sekali pakai saja"
+
+#: includes/class-wa-otp-auth.php:92
+msgid "Register with a one-time code instead"
+msgstr "Daftar dengan kode sekali pakai saja"
+
+#: includes/class-wa-otp-auth.php:94
+msgid "Log in with an email code instead"
+msgstr "Masuk dengan kode email saja"
+
+#: includes/class-wa-otp-auth.php:95
+msgid "Register with an email code instead"
+msgstr "Daftar dengan kode email saja"
+
+#: includes/class-wa-otp-auth.php:97
+msgid "Log in with WhatsApp OTP instead"
+msgstr "Masuk dengan OTP WhatsApp saja"
+
+#: includes/class-wa-otp-auth.php:98
+msgid "Register with WhatsApp OTP instead"
+msgstr "Daftar dengan OTP WhatsApp saja"
+
+#: includes/class-wa-otp-auth.php:115
+msgid "Sending code…"
+msgstr "Mengirim kode…"
+
+#: includes/class-wa-otp-auth.php:116
+msgid "Code sent! Check WhatsApp."
+msgstr "Kode terkirim! Cek WhatsApp."
+
+#: includes/class-wa-otp-auth.php:117
+msgid "Verifying…"
+msgstr "Memverifikasi…"
+
+#: includes/class-wa-otp-auth.php:119
+msgid "Please fill in all required fields."
+msgstr "Harap isi semua kolom wajib."
+
+#: includes/class-wa-otp-auth.php:120
+msgid "Something went wrong. Please try again."
+msgstr "Terjadi kesalahan. Silakan coba lagi."
+
+#. translators: %d: seconds remaining before the resend button is enabled again. This string is a JS sprintf-style template — otp-frontend.js does the actual %d substitution.
+#: includes/class-wa-otp-auth.php:122
+#, php-format
+msgid "You can resend in %d s"
+msgstr "Anda bisa kirim ulang dalam %d dtk"
+
+#: includes/class-wa-otp-auth.php:124
+msgid "Code sent! Check your email (and spam folder)."
+msgstr "Kode terkirim! Cek email Anda (dan folder spam)."
+
+#: includes/class-wa-otp-auth.php:125
+msgid "Log in with username & password instead"
+msgstr "Masuk dengan nama pengguna & kata sandi saja"
+
+#: includes/class-wa-otp-auth.php:126
+msgid "Register with username & email instead"
+msgstr "Daftar dengan nama pengguna & email saja"
+
+#: includes/class-wa-otp-auth.php:132
+msgid "WhatsApp number, e.g. +14155552671"
+msgstr "Nomor WhatsApp, mis. +14155552671"
+
+#: includes/class-wa-otp-auth.php:133 templates/otp-form-field.php:20
+#: templates/otp-form-modern.php:48
+msgid "Send Code"
+msgstr "Kirim Kode"
+
+#: includes/class-wa-otp-auth.php:134 templates/otp-form-field.php:24
+msgid "Enter code"
+msgstr "Masukkan kode"
+
+#: includes/class-wa-otp-auth.php:135 templates/otp-form-field.php:25
+#: templates/otp-form-minimal.php:42
+msgid "Verify"
+msgstr "Verifikasi"
+
+#: includes/class-wa-otp-auth.php:136 templates/otp-form-field.php:26
+#: templates/otp-form-minimal.php:43
+msgid "Resend"
+msgstr "Kirim ulang"
+
+#: includes/class-wa-otp-auth.php:137 templates/otp-form-field.php:32
+msgid "Change number"
+msgstr "Ganti nomor"
+
+#: includes/class-wa-otp-auth.php:232 includes/class-wa-otp-elementor.php:50
+#: includes/class-wa-otp-wpbakery.php:27
+msgid "Register"
+msgstr "Daftar"
+
+#: includes/class-wa-otp-auth.php:232 includes/class-wa-otp-elementor.php:49
+#: includes/class-wa-otp-wpbakery.php:26
+msgid "Login"
+msgstr "Masuk"
+
+#: includes/class-wa-otp-auth.php:234
+msgid ""
+"Create your account with a one-time code on WhatsApp or by email — no "
+"password needed."
+msgstr ""
+"Buat akun Anda dengan kode sekali pakai lewat WhatsApp atau email — tanpa "
+"kata sandi."
+
+#: includes/class-wa-otp-auth.php:235
+msgid "Get a one-time code on WhatsApp or by email — no password needed."
+msgstr ""
+"Dapatkan kode sekali pakai lewat WhatsApp atau email — tanpa kata sandi."
+
+#: includes/class-wa-otp-auth.php:237
+msgid "Register with Email"
+msgstr "Daftar dengan Email"
+
+#: includes/class-wa-otp-auth.php:237
+msgid "Login with Email"
+msgstr "Masuk dengan Email"
+
+#: includes/class-wa-otp-auth.php:239
+msgid "Enter your email address to create your account — no password needed."
+msgstr "Masukkan alamat email Anda untuk membuat akun — tanpa kata sandi."
+
+#: includes/class-wa-otp-auth.php:240
+msgid "Enter your email address and we'll send you a one-time code."
+msgstr ""
+"Masukkan alamat email Anda dan kami akan mengirimkan kode sekali pakai."
+
+#: includes/class-wa-otp-auth.php:242
+msgid "Register with WhatsApp"
+msgstr "Daftar dengan WhatsApp"
+
+#: includes/class-wa-otp-auth.php:242
+msgid "Login with WhatsApp"
+msgstr "Masuk dengan WhatsApp"
+
+#: includes/class-wa-otp-auth.php:244
+msgid "Enter your WhatsApp number to create your account — no password needed."
+msgstr "Masukkan nomor WhatsApp Anda untuk membuat akun — tanpa kata sandi."
+
+#: includes/class-wa-otp-auth.php:245
+msgid "Enter your WhatsApp number and we'll send you a one-time code."
+msgstr ""
+"Masukkan nomor WhatsApp Anda dan kami akan mengirimkan kode sekali pakai."
+
+#. translators: %s: the logged-in visitor's display name, wrapped in <strong>.
+#: includes/class-wa-otp-auth.php:300
+#, php-format
+msgid "You are already logged in as %s."
+msgstr "Anda sudah masuk sebagai %s."
+
+#: includes/class-wa-otp-auth.php:306
+msgid "Log out"
+msgstr "Keluar"
+
+#: includes/class-wa-otp-auth.php:330
+msgid "Could not send the code. Please try again."
+msgstr "Kode tidak dapat dikirim. Silakan coba lagi."
+
+#: includes/class-wa-otp-auth.php:345 includes/class-wa-otp-field-verify.php:76
+msgid "Missing phone or code."
+msgstr "Nomor telepon atau kode tidak ada."
+
+#. translators: %s: the missing field's label, e.g. "Full Name".
+#: includes/class-wa-otp-auth.php:363 includes/class-wa-otp-email-auth.php:129
+#, php-format
+msgid "%s is required."
+msgstr "%s wajib diisi."
+
+#: includes/class-wa-otp-auth.php:377 includes/class-wa-otp-field-verify.php:85
+msgid "Incorrect or expired code."
+msgstr "Kode salah atau kedaluwarsa."
+
+#: includes/class-wa-otp-cf7.php:53 includes/class-wa-otp-formidable.php:52
+#: includes/class-wa-otp-gravity-forms.php:55
+#: includes/class-wa-otp-wpforms.php:60 templates/otp-form-minimal.php:26
+#: templates/otp-form-modern.php:31
+msgid "WhatsApp number"
+msgstr "Nomor WhatsApp"
+
+#: includes/class-wa-otp-cf7.php:78 includes/class-wa-otp-formidable.php:73
+#: includes/class-wa-otp-gravity-forms.php:72
+#: includes/class-wa-otp-ninja-forms.php:88
+#: includes/class-wa-otp-wpforms.php:74
+msgid "Please verify your WhatsApp number."
+msgstr "Harap verifikasi nomor WhatsApp Anda."
+
+#: includes/class-wa-otp-country-codes.php:331
+msgid "Country code"
+msgstr "Kode negara"
+
+#: includes/class-wa-otp-elementor.php:45 includes/class-wa-otp-wpbakery.php:23
+msgid "Mode"
+msgstr "Mode"
+
+#: includes/class-wa-otp-email-auth.php:31
+msgid "Email login is not enabled."
+msgstr "Login email tidak diaktifkan."
+
+#: includes/class-wa-otp-email-auth.php:68
+msgid "Too many codes requested. Please try again in a while."
+msgstr "Terlalu banyak permintaan kode. Silakan coba lagi nanti."
+
+#. translators: 1: verification code, 2: site name
+#: includes/class-wa-otp-email-auth.php:80
+#, php-format
+msgid "%1$s is your %2$s verification code"
+msgstr "%1$s adalah kode verifikasi %2$s Anda"
+
+#. translators: 1: verification code, 2: minutes valid, 3: site name
+#: includes/class-wa-otp-email-auth.php:86
+#, php-format
+msgid ""
+"Your verification code is %1$s.\n"
+"\n"
+"It is valid for %2$d minutes. If you didn't try to log in to %3$s, you can "
+"ignore this email."
+msgstr ""
+"Kode verifikasi Anda adalah %1$s.\n"
+"\n"
+"Kode ini berlaku selama %2$d menit. Jika Anda tidak mencoba masuk ke %3$s, "
+"abaikan email ini."
+
+#: includes/class-wa-otp-email-auth.php:93
+msgid "We could not send the email. Please try again."
+msgstr "Kami tidak dapat mengirim email. Silakan coba lagi."
+
+#: includes/class-wa-otp-email-auth.php:106
+msgid "Enter the 6-digit code from your email."
+msgstr "Masukkan kode 6 digit dari email Anda."
+
+#: includes/class-wa-otp-email-auth.php:140
+msgid "That code has expired. Please request a new one."
+msgstr "Kode tersebut sudah kedaluwarsa. Silakan minta kode baru."
+
+#: includes/class-wa-otp-email-auth.php:144
+msgid "Too many wrong attempts. Please request a new code."
+msgstr "Terlalu banyak percobaan yang salah. Silakan minta kode baru."
+
+#: includes/class-wa-otp-email-auth.php:149
+msgid "Incorrect code. Please try again."
+msgstr "Kode salah. Silakan coba lagi."
+
+#: includes/class-wa-otp-email-auth.php:167
+msgid "This account can't log in with an email code. Please use your password."
+msgstr ""
+"Akun ini tidak dapat masuk dengan kode email. Silakan gunakan kata sandi "
+"Anda."
+
+#: includes/class-wa-otp-form-fields.php:30
+msgid "Email Address"
+msgstr "Alamat Email"
+
+#: includes/class-wa-otp-form-fields.php:36
+msgid "Company Name"
+msgstr "Nama Perusahaan"
+
+#: includes/class-wa-otp-form-fields.php:42
+msgid "Address"
+msgstr "Alamat"
+
+#: includes/class-wa-otp-form-fields.php:48
+msgid "City"
+msgstr "Kota"
+
+#: includes/class-wa-otp-form-fields.php:54
+msgid "Date of Birth"
+msgstr "Tanggal Lahir"
+
+#: includes/class-wa-otp-formidable.php:32
+#: includes/class-wa-otp-gravity-forms.php:28
+#: includes/class-wa-otp-ninja-forms.php:40
+#: includes/class-wa-otp-wpforms.php:30
+msgid "WhatsApp OTP Verify"
+msgstr "Verifikasi OTP WhatsApp"
+
+#: includes/class-wa-otp-gravity-forms.php:32
+msgid ""
+"Visitor verifies a WhatsApp number via OTP before the form can be submitted."
+msgstr ""
+"Pengunjung memverifikasi nomor WhatsApp lewat OTP sebelum formulir bisa "
+"dikirim."
+
+#: includes/class-wa-otp-mailer.php:60
+msgid "WordPress default (wp_mail)"
+msgstr "Default WordPress (wp_mail)"
+
+#: includes/class-wa-otp-mailer.php:62
+msgid ""
+"Uses your site's normal email, including any SMTP plugin you already run (WP "
+"Mail SMTP, FluentSMTP, Post SMTP...). Pick this if your store emails already "
+"arrive reliably."
+msgstr ""
+"Menggunakan email biasa situs Anda, termasuk plugin SMTP yang sudah Anda "
+"pakai (WP Mail SMTP, FluentSMTP, Post SMTP...). Pilih ini jika email toko "
+"Anda sudah terkirim dengan baik."
+
+#: includes/class-wa-otp-mailer.php:65
+msgid "PHP mail()"
+msgstr "PHP mail()"
+
+#: includes/class-wa-otp-mailer.php:67
+msgid ""
+"Sends straight from your web server with PHP's mail() function and skips any "
+"SMTP plugin. Nothing to set up, but many hosts' mail lands in spam. Use a "
+"From email on your own domain."
+msgstr ""
+"Mengirim langsung dari server web Anda dengan fungsi mail() PHP dan melewati "
+"plugin SMTP apa pun. Tidak perlu diatur, tetapi email dari banyak hosting "
+"masuk ke spam. Gunakan email pengirim dengan domain Anda sendiri."
+
+#: includes/class-wa-otp-mailer.php:70
+msgid "Gmail / Google Workspace"
+msgstr "Gmail / Google Workspace"
+
+#: includes/class-wa-otp-mailer.php:76
+msgid "Gmail address"
+msgstr "Alamat Gmail"
+
+#: includes/class-wa-otp-mailer.php:78 includes/class-wa-otp-mailer.php:117
+msgid "App password"
+msgstr "Sandi aplikasi"
+
+#: includes/class-wa-otp-mailer.php:79
+msgid "16-character app password"
+msgstr "Sandi aplikasi 16 karakter"
+
+#: includes/class-wa-otp-mailer.php:80
+msgid ""
+"Turn on 2-Step Verification, then create an <a href=\"https://"
+"myaccount.google.com/apppasswords\" target=\"_blank\" rel=\"noopener\">App "
+"Password</a> and paste it below. Your normal Gmail password will not work. "
+"Gmail allows about 500 emails a day (2,000 on Workspace)."
+msgstr ""
+"Aktifkan Verifikasi 2 Langkah, lalu buat <a href=\"https://"
+"myaccount.google.com/apppasswords\" target=\"_blank\" rel=\"noopener\">Sandi "
+"Aplikasi</a> dan tempel di bawah. Kata sandi Gmail biasa tidak akan "
+"berfungsi. Gmail mengizinkan sekitar 500 email per hari (2.000 di Workspace)."
+
+#: includes/class-wa-otp-mailer.php:83
+msgid "Outlook / Microsoft 365"
+msgstr "Outlook / Microsoft 365"
+
+#: includes/class-wa-otp-mailer.php:89
+msgid "Microsoft 365 email address"
+msgstr "Alamat email Microsoft 365"
+
+#: includes/class-wa-otp-mailer.php:91
+msgid "Password or app password"
+msgstr "Kata sandi atau sandi aplikasi"
+
+#: includes/class-wa-otp-mailer.php:92
+msgid "Mailbox password"
+msgstr "Kata sandi kotak surat"
+
+#: includes/class-wa-otp-mailer.php:93
+msgid ""
+"Authenticated SMTP must be allowed for this mailbox (Microsoft 365 admin "
+"center, then Users, Mail, Manage email apps). With multi-factor sign-in, use "
+"an app password."
+msgstr ""
+"SMTP terautentikasi harus diizinkan untuk kotak surat ini (Pusat admin "
+"Microsoft 365, lalu Pengguna, Email, Kelola aplikasi email). Jika memakai "
+"login multifaktor, gunakan sandi aplikasi."
+
+#: includes/class-wa-otp-mailer.php:96
+msgid "Zoho Mail"
+msgstr "Zoho Mail"
+
+#: includes/class-wa-otp-mailer.php:102
+msgid "Zoho email address"
+msgstr "Alamat email Zoho"
+
+#: includes/class-wa-otp-mailer.php:104
+msgid "App-specific password"
+msgstr "Sandi khusus aplikasi"
+
+#: includes/class-wa-otp-mailer.php:105
+msgid "Zoho app password"
+msgstr "Sandi aplikasi Zoho"
+
+#: includes/class-wa-otp-mailer.php:106
+msgid ""
+"Create an app-specific password in Zoho Accounts, then Security. Accounts in "
+"India or Europe use <code>smtp.zoho.in</code> or <code>smtp.zoho.eu</code>. "
+"Change the host under Server settings."
+msgstr ""
+"Buat sandi khusus aplikasi di Zoho Accounts, lalu Security. Akun di India "
+"atau Eropa menggunakan <code>smtp.zoho.in</code> atau <code>smtp.zoho.eu</"
+"code>. Ubah host di Pengaturan server."
+
+#: includes/class-wa-otp-mailer.php:109
+msgid "Yahoo Mail"
+msgstr "Yahoo Mail"
+
+#: includes/class-wa-otp-mailer.php:115
+msgid "Yahoo email address"
+msgstr "Alamat email Yahoo"
+
+#: includes/class-wa-otp-mailer.php:118
+msgid "Yahoo app password"
+msgstr "Sandi aplikasi Yahoo"
+
+#: includes/class-wa-otp-mailer.php:119
+msgid ""
+"Generate an app password in Yahoo Account Security and use it instead of "
+"your normal password."
+msgstr ""
+"Buat sandi aplikasi di Keamanan Akun Yahoo dan gunakan sebagai pengganti "
+"kata sandi biasa Anda."
+
+#: includes/class-wa-otp-mailer.php:130
+msgid "Username"
+msgstr "Nama pengguna"
+
+#: includes/class-wa-otp-mailer.php:132
+msgid "API key"
+msgstr "API key"
+
+#: includes/class-wa-otp-mailer.php:134
+msgid ""
+"Create an API key with <em>Mail Send</em> access in SendGrid, then Settings, "
+"API Keys. The From email must be a verified sender or on an authenticated "
+"domain."
+msgstr ""
+"Buat API key dengan akses <em>Mail Send</em> di SendGrid, lalu Settings, API "
+"Keys. Email pengirim harus berupa pengirim terverifikasi atau berada di "
+"domain yang terautentikasi."
+
+#: includes/class-wa-otp-mailer.php:137
+msgid "Brevo (Sendinblue)"
+msgstr "Brevo (Sendinblue)"
+
+#: includes/class-wa-otp-mailer.php:144
+msgid "SMTP login"
+msgstr "Login SMTP"
+
+#: includes/class-wa-otp-mailer.php:146
+msgid "SMTP key"
+msgstr "Kunci SMTP"
+
+#: includes/class-wa-otp-mailer.php:147
+msgid "Brevo SMTP key"
+msgstr "Kunci SMTP Brevo"
+
+#: includes/class-wa-otp-mailer.php:148
+msgid ""
+"Find the SMTP login and generate an SMTP key in Brevo, then SMTP &amp; API. "
+"The From email must be a verified sender in Brevo."
+msgstr ""
+"Temukan login SMTP dan buat kunci SMTP di Brevo, lalu SMTP &amp; API. Email "
+"pengirim harus berupa pengirim terverifikasi di Brevo."
+
+#: includes/class-wa-otp-mailer.php:157 includes/class-wa-otp-mailer.php:171
+msgid "SMTP username"
+msgstr "Nama pengguna SMTP"
+
+#: includes/class-wa-otp-mailer.php:159 includes/class-wa-otp-mailer.php:173
+#: includes/class-wa-otp-mailer.php:201
+msgid "SMTP password"
+msgstr "Kata sandi SMTP"
+
+#: includes/class-wa-otp-mailer.php:160
+msgid "Mailgun SMTP password"
+msgstr "Kata sandi SMTP Mailgun"
+
+#: includes/class-wa-otp-mailer.php:161
+msgid ""
+"Use the SMTP credentials from Mailgun, then Sending, Domain settings. For an "
+"EU domain, change the host to <code>smtp.eu.mailgun.org</code> under Server "
+"settings."
+msgstr ""
+"Gunakan kredensial SMTP dari Mailgun, lalu Sending, Domain settings. Untuk "
+"domain Uni Eropa, ubah host menjadi <code>smtp.eu.mailgun.org</code> di "
+"Pengaturan server."
+
+#: includes/class-wa-otp-mailer.php:174
+msgid "SES SMTP password"
+msgstr "Kata sandi SMTP SES"
+
+#: includes/class-wa-otp-mailer.php:175
+msgid ""
+"Create SMTP credentials in the SES console under SMTP settings. These are "
+"not your IAM access keys. Change the host to your SES region under Server "
+"settings. The From email must be a verified identity."
+msgstr ""
+"Buat kredensial SMTP di konsol SES pada SMTP settings. Ini bukan access key "
+"IAM Anda. Ubah host ke region SES Anda di Pengaturan server. Email pengirim "
+"harus berupa identitas terverifikasi."
+
+#: includes/class-wa-otp-mailer.php:185 includes/class-wa-otp-mailer.php:186
+msgid "Server API token"
+msgstr "Server API token"
+
+#: includes/class-wa-otp-mailer.php:187
+msgid "Server API token (again)"
+msgstr "Server API token (lagi)"
+
+#: includes/class-wa-otp-mailer.php:188
+msgid "Same token as the username"
+msgstr "Token yang sama dengan nama pengguna"
+
+#: includes/class-wa-otp-mailer.php:189
+msgid ""
+"Use your Postmark Server API token as both the username and the password. "
+"The From email must be a confirmed Sender Signature."
+msgstr ""
+"Gunakan Server API token Postmark Anda sebagai nama pengguna sekaligus kata "
+"sandi. Email pengirim harus berupa Sender Signature yang sudah dikonfirmasi."
+
+#: includes/class-wa-otp-mailer.php:192
+msgid "Other SMTP server"
+msgstr "Server SMTP lain"
+
+#: includes/class-wa-otp-mailer.php:198
+msgid "Username / email address"
+msgstr "Nama pengguna / alamat email"
+
+#: includes/class-wa-otp-mailer.php:200
+msgid "Password"
+msgstr "Kata sandi"
+
+#: includes/class-wa-otp-mailer.php:202
+msgid ""
+"Enter the outgoing mail (SMTP) settings from your email host. Look for "
+"\"SMTP\" or \"Outgoing mail\" in their help pages."
+msgstr ""
+"Masukkan pengaturan email keluar (SMTP) dari penyedia email Anda. Cari "
+"\"SMTP\" atau \"Outgoing mail\" di halaman bantuan mereka."
+
+#: includes/class-wa-otp-mailer.php:229
+msgid ""
+"Email delivery is not set up: fill in the SMTP login and password, or re-"
+"enter the password."
+msgstr ""
+"Pengiriman email belum diatur: isi login dan kata sandi SMTP, atau masukkan "
+"ulang kata sandi."
+
+#: includes/class-wa-otp-mailer.php:264
+msgid "The email could not be sent."
+msgstr "Email tidak dapat dikirim."
+
+#: includes/class-wa-otp-mailer.php:285
+msgid ""
+"PHP mail() refused the message. Your host may have it turned off; pick an "
+"SMTP provider instead."
+msgstr ""
+"PHP mail() menolak pesan. Hosting Anda mungkin menonaktifkannya; pilih "
+"penyedia SMTP saja."
+
+#: includes/class-wa-otp-mailer.php:375
+msgid "Fill in the SMTP login and password."
+msgstr "Isi login dan kata sandi SMTP."
+
+#: includes/class-wa-otp-mailer.php:378
+msgid "Fill in the From email address."
+msgstr "Isi alamat email pengirim."
+
+#: includes/class-wa-otp-mailer.php:390
+msgid "Enter a valid email address to send the test to."
+msgstr "Masukkan alamat email yang valid untuk menerima tes."
+
+#. translators: %s: site name
+#: includes/class-wa-otp-mailer.php:404
+#, php-format
+msgid "Test email from %s"
+msgstr "Email tes dari %s"
+
+#: includes/class-wa-otp-mailer.php:405
+msgid ""
+"This is a test from WALoops OTP Login.\n"
+"\n"
+"Your email settings work. Visitors will get their 6-digit login codes the "
+"same way."
+msgstr ""
+"Ini adalah tes dari WALoops OTP Login.\n"
+"\n"
+"Pengaturan email Anda berfungsi. Pengunjung akan menerima kode login 6 digit "
+"dengan cara yang sama."
+
+#. translators: %s: email address
+#: includes/class-wa-otp-mailer.php:412
+#, php-format
+msgid "Sent to %s. Check the inbox and the spam folder."
+msgstr "Terkirim ke %s. Cek kotak masuk dan folder spam."
+
+#: includes/class-wa-otp-mailer.php:450
+msgid "Send emails through"
+msgstr "Kirim email melalui"
+
+#: includes/class-wa-otp-mailer.php:461
+msgid "Server settings"
+msgstr "Pengaturan server"
+
+#: includes/class-wa-otp-mailer.php:464
+msgid "SMTP host"
+msgstr "Host SMTP"
+
+#: includes/class-wa-otp-mailer.php:468
+msgid "Port"
+msgstr "Port"
+
+#: includes/class-wa-otp-mailer.php:472
+msgid "Security"
+msgstr "Keamanan"
+
+#: includes/class-wa-otp-mailer.php:474
+msgid "STARTTLS (port 587)"
+msgstr "STARTTLS (port 587)"
+
+#: includes/class-wa-otp-mailer.php:475
+msgid "SSL/TLS (port 465)"
+msgstr "SSL/TLS (port 465)"
+
+#: includes/class-wa-otp-mailer.php:476
+msgid "None (port 25)"
+msgstr "Tidak ada (port 25)"
+
+#: includes/class-wa-otp-mailer.php:488
+msgid "Saved. Leave blank to keep it."
+msgstr "Tersimpan. Biarkan kosong untuk mempertahankannya."
+
+#: includes/class-wa-otp-mailer.php:495
+msgid "From email"
+msgstr "Email pengirim"
+
+#: includes/class-wa-otp-mailer.php:499
+msgid "Sender name (optional)"
+msgstr "Nama pengirim (opsional)"
+
+#: includes/class-wa-otp-mailer.php:505
+msgid "Send a test email to"
+msgstr "Kirim email tes ke"
+
+#: includes/class-wa-otp-mailer.php:507
+msgid "Send test"
+msgstr "Kirim tes"
+
+#: includes/class-wa-otp-mailer.php:510
+msgid ""
+"The test uses what is in the form now, so you can try settings before saving."
+msgstr ""
+"Tes menggunakan isi formulir saat ini, jadi Anda bisa mencoba pengaturan "
+"sebelum menyimpannya."
+
+#: includes/class-wa-otp-review-notice.php:89
+msgid "Your visitors are signing in with WhatsApp OTP Login."
+msgstr "Pengunjung Anda masuk dengan WhatsApp OTP Login."
+
+#: includes/class-wa-otp-review-notice.php:90
+msgid ""
+"If it is working well for your store, would you leave a short review on "
+"WordPress.org? It takes a minute and helps other site owners find the plugin."
+msgstr ""
+"Jika plugin ini bekerja dengan baik di toko Anda, maukah Anda memberikan "
+"ulasan singkat di WordPress.org? Hanya butuh satu menit dan membantu pemilik "
+"situs lain menemukan plugin ini."
+
+#: includes/class-wa-otp-review-notice.php:92
+msgid "Leave a review"
+msgstr "Beri ulasan"
+
+#: includes/class-wa-otp-review-notice.php:93
+msgid "Maybe later"
+msgstr "Mungkin nanti"
+
+#: includes/class-wa-otp-review-notice.php:94
+msgid "I already did"
+msgstr "Sudah saya lakukan"
+
+#: includes/class-wa-otp-review-notice.php:103
+msgid "Sorry, you are not allowed to do that."
+msgstr "Maaf, Anda tidak diizinkan melakukan itu."
+
+#: includes/class-wa-otp-user.php:47
+msgid ""
+"No account is linked to this WhatsApp number yet. Please register first."
+msgstr ""
+"Belum ada akun yang terhubung dengan nomor WhatsApp ini. Silakan daftar "
+"terlebih dahulu."
+
+#: includes/class-wa-otp-wpbakery.php:18
+msgid "WhatsApp OTP login/registration form."
+msgstr "Formulir login/pendaftaran OTP WhatsApp."
+
+#: includes/class-wa-otp-wpbakery.php:19
+msgid "Content"
+msgstr "Konten"
+
+#: includes/class-wa-otp-wpforms.php:52
+msgid ""
+"Visitors verify their WhatsApp number here via OTP before they can submit "
+"the form."
+msgstr ""
+"Pengunjung memverifikasi nomor WhatsApp mereka di sini lewat OTP sebelum "
+"dapat mengirim formulir."
+
+#: templates/otp-form-card.php:32
+msgid "WhatsApp Number"
+msgstr "Nomor WhatsApp"
+
+#: templates/otp-form-card.php:49
+msgid "Send OTP"
+msgstr "Kirim OTP"
+
+#: templates/otp-form-card.php:52
+msgid "Verification Code"
+msgstr "Kode Verifikasi"
+
+#: templates/otp-form-card.php:54
+msgid "Verify OTP"
+msgstr "Verifikasi OTP"
+
+#: templates/otp-form-card.php:55
+msgid "Didn't get it? Resend"
+msgstr "Tidak menerima? Kirim ulang"
+
+#: templates/otp-form-email-panel.php:18
+msgid "Email address"
+msgstr "Alamat email"
+
+#: templates/otp-form-email-panel.php:20
+msgid "you@email.com"
+msgstr "anda@email.com"
+
+#: templates/otp-form-email-panel.php:35 templates/otp-form-minimal.php:38
+msgid "Send code"
+msgstr "Kirim kode"
+
+#: templates/otp-form-email-panel.php:40
+msgid "Enter the 6-digit code from your email"
+msgstr "Masukkan kode 6 digit dari email Anda"
+
+#: templates/otp-form-email-panel.php:42 templates/otp-form-minimal.php:41
+msgid "6-digit code"
+msgstr "Kode 6 digit"
+
+#: templates/otp-form-email-panel.php:43 templates/otp-form-modern.php:56
+msgid "Verify & Continue"
+msgstr "Verifikasi & Lanjutkan"
+
+#: templates/otp-form-email-panel.php:44 templates/otp-form-modern.php:57
+msgid "Resend code"
+msgstr "Kirim ulang kode"
+
+#: templates/otp-form-email-panel.php:45
+msgid "Use a different email"
+msgstr "Gunakan email lain"
+
+#: templates/otp-form-modern.php:52
+msgid "Enter the 6-digit code"
+msgstr "Masukkan kode 6 digit"
+
+#: waloops-otp-login.php:206
+msgid "WhatsApp"
+msgstr ""
